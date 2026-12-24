@@ -57,3 +57,7 @@
 
 > Full spec and plan artifacts: https://github.com/michael-conrad/demeo-battlemarked-gamebooks/tree/issues-data/1/
 > Artifacts pointer (AI-facing, branch-relative): `1/` on the `issues-data` branch.
+
+## 11. Operative-truth amendment (2026-12-23, by record 3)
+
+Spec #3 supersedes the submodule install of record 1 (R-8/SC-9 submodule arms): the agent instruction deck is removed from this repository by design (spec: demeo-battlemarked-gamebooks#3); store provisioning stays as delivered (trunk main before issues-data) and store operations route through the platform CLI.
