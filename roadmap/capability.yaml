@@ -1,0 +1,19 @@
+# (YAML)
+track: capability
+items:
+  - id: deploy-verify-tools
+    status: active
+    description: deploy/verify/lint tooling for the authoring loop
+    links: ["demeo-battlemarked-gamebooks#1"]
+  - id: docs-full-coverage
+    status: proposed
+    description: complete DSL quickref (all 42 statements) + constructs coverage growth as encounters are exercised
+    links: ["../docs/open-questions.md"]
+  - id: placement-tables
+    status: proposed
+    description: per-LevelDefinition validated spawn-square tables (sourced from shipped/sample usage) for collision-free placement
+    links: ["../lessons-learned/session-2026-12-23/README.md"]
+  - id: metadata-tooling
+    status: watch
+    description: IL2CPP metadata v39 parser hardening; public dump tools do not yet parse v39
+    links: ["../docs/internals/engine-surface.md"]

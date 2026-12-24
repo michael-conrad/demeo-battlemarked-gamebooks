@@ -1,0 +1,14 @@
+encounter piece_1 on interact() {                           // @0,0
+
+    if flags(flags: [AgentPrototypeCleared]) goto end;      // @100,20
+    flags(set: [AgentPrototypeCleared]);                    // @100,60
+    if flags(flags: [AgentPrototypeWolfDown]) goto _popup3; // @100,100
+    goto end;                                               // @100,140
+
+    _popup3: {                                              // @100,180
+        popup {                                             // @120,200
+            page(text: "AGENT-BUILT INTERACT: you are reading .enc text the agent hand-wrote for this campaign. Round-trip plus from-scratch authoring both confirmed.");
+        }
+        end;
+    }
+}

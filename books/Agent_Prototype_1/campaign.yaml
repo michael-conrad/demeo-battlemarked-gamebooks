@@ -1,0 +1,108 @@
+schemaVersion: 24
+guid: 439cdaa0a8a44621bfed0cf4103fa96c
+revision: 0
+displayName: Agent Prototype 1
+description: A campaign written entirely by an AI agent using the inventoried DSL.
+  One room, one wolf, one agent-authored chest with a popup. Marker texts everywhere.
+language: en
+loadingScreen: Campaign_1_Embers_Of_Chaos_0
+mapScene: Assets/RG/Scenes/C01_Scenes/CampaignScenes/C01_AGreenPeace_MapScene.unity
+launchSettings:
+- displayName: Agent Prototype 1
+  sortOrder: 0
+flags:
+- id: AgentPrototypeWolfDown
+  displayName: AgentPrototypeWolfDown
+  scope: Campaign
+  description: Set by the victory popup when the wolf is defeated. Completes the agent
+    quest.
+- id: AgentPrototypeCleared
+  displayName: AgentPrototypeCleared
+  scope: Campaign
+  description: Set by the victory popup when the wolf is defeated. Completes the agent
+    quest.
+quests:
+- id: quest_1
+  questType: MainQuest
+  questName: Agent-Built Quest
+  questDescription: Defeat the wolf, then interact with the Agent Stone.
+  objectiveGroups:
+  - id: stage1
+    objectives:
+    - type: Flag
+      text: Defeat the wolf
+      count: 1
+      appendsProgressToText: true
+      flag: AgentPrototypeWolfDown
+  completionActions:
+  - type: StartQuest
+    set: true
+    quest: quest_2
+- id: quest_2
+  questType: SideQuest
+  questName: Read the Stone
+  questDescription: Interact with the Agent Stone to finish.
+  objectiveGroups:
+  - id: stage1
+    objectives:
+    - type: Flag
+      text: Interact with the Agent Stone
+      count: 1
+      appendsProgressToText: true
+      flag: AgentPrototypeCleared
+pieces:
+- id: piece_1
+  displayName: Agent Stone
+  nameNumber: 1
+  kind: interactable
+  preset: object
+  overrideStats: false
+  overrideCards: false
+  view: BoulderBarricad
+  size: Medium
+  showBaseplate: true
+  visualScale: 0.75
+  hp: 1
+  attack: 0
+  movementRange: 0
+  interactionFile: encounters/pieces/piece_1.enc
+scenarios:
+- id: scenario_1
+  displayName: Agent Grounds
+  description: One agent-authored room. Everything here was written as text by an
+    AI agent.
+  mapPos:
+    x: 0.5
+    y: 0.5
+  markerKind: mainQuest
+  markerIcon: MapMarkersIcon_Tavern
+  steps:
+  - id: PrototypeRoom
+    type: level
+    displayName: Prototype Room
+    level: LevelDefinition_C99_01_BasicTutorial
+    enableAiDirector: false
+    friendlyArea: true
+    spawn:
+      static:
+        heroSpawns:
+        - - 18
+          - 21
+        - - 18
+          - 23
+        - - 19
+          - 20
+        - - 19
+          - 22
+        enemies:
+        - at:
+          - 20
+          - 19
+          piece: DireWolf
+          rotation: 0
+        - at:
+          - 22
+          - 20
+          piece: piece_1
+          rotation: 90
+    encountersFile: encounters/scenario_1.Prototype.enc

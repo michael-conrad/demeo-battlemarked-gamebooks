@@ -1,0 +1,10 @@
+# (YAML)
+track: books
+items:
+  - id: agent-prototype-1
+    status: active
+    description: seed book (validated 2026-12-23) — polish quests/encounters; first deployable corpus entry
+    links: ["demeo-battlemarked-gamebooks#1"]
+  - id: book-original-1
+    status: proposed
+    description: first from-scratch full book (multi-map, quest-driven) exercising the whole DSL surface

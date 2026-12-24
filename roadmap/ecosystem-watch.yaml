@@ -1,0 +1,12 @@
+# (YAML)
+track: ecosystem-watch
+items:
+  - id: schema-migrations
+    status: watch
+    description: game patches migrate campaign schema (19 to 24 observed); docs re-verification on each patch
+  - id: publication-feature
+    status: watch
+    description: Resolution's official campaign publication is roadmap-only; when it ships, revisit share/deploy strategy and hosting posture
+  - id: mark-recheck
+    status: watch
+    description: re-check BATTLEMARKED USPTO presence before any promotion of repo visibility

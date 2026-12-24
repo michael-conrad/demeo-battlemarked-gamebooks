@@ -1,0 +1,17 @@
+encounter ProtoIntro "ProtoIntro" on startRound(round: 1) {   // @-100,50
+
+    popup {                                                 // @200,60
+        page(text: "AGENT-BUILT CAMPAIGN. This intro encounter was authored by an AI agent directly as .enc text. Your quest: defeat the wolf, then read the Agent Stone.");
+    }
+    startQuest(quest: quest_1);                          // @200,300
+    end;
+}
+
+encounter ProtoIntroVictory "Wolf down" on allEnemiesDead(round: 1) {   // @-100,200
+
+    popup {                                                 // @200,220
+        page(text: "AGENT-BUILT WIN: the wolf is defeated. Your quest text should now advance (flag AgentPrototypeWolfDown set from .enc flags()).");
+    }
+    flags(set: [AgentPrototypeWolfDown]);                   // @200,260
+    end;
+}
