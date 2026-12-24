@@ -121,6 +121,15 @@
 - **Condition**: a session works this repo without prior context. **Expected behavior**: AGENTS.md pointer + installed deck bootstrap deck governance and the local store; lessons catalog read at session start. **Resolution**: R-6/R-8.
 - **Condition**: an operator names a tracked book that was renamed in-repo but still exists under the old name on the instance. **Expected behavior**: deploy creates the new folder and leaves the old one untouched (tracked-books-only surface) — stale instance folders are an operator cleanup, never automatic deletion. **Resolution**: named as the tool's stated behavior in docs (R-4's report names the copied set).
 
+## 11. Operative-truth amendment (2026-12-23, by record 3)
+
+Spec #3 supersedes the submodule install: R-8's ".opencode submodule" provision and SC-9's submodule-resolver arm are superseded (the agent instruction deck is removed from this repository by design; issue-store provisioning stays as delivered — trunk main before issues-data — and store operations route through the platform CLI). AGENTS.md remains, de-pointed per record 3. Traceability rows for the affected SCs updated below.
+
+| Requirement | SCs |
+|-------------|-----|
+| R-8 (as amended) | store: `issues-data` provisioned and root-date ordering verified (delivered); submodule arms removed |
+
+
 ## 10. Completion gate
 
 Every success criterion passes before this deliverable is complete; partial implementation is not permitted.
