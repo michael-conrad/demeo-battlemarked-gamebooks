@@ -1,6 +1,3 @@
-# AGENTS.md — pointer only
+# AGENTS.md
 
-The agent instruction floor is [floor.md](floor.md) (the `.opencode` submodule).
-This file exists because the platform auto-loads AGENTS.md — it must stay a
-pointer and carry no rules. Project-local agent infrastructure lives in the
-issue-store worktree (issues-data branch) and `lessons-learned/`.
+No agent instruction deck is carried in this repository. Issue tracking is tracker-first (GitHub issues; the store's `issues-data` branch holds record artifacts, preserved). Project-local agent data: `lessons-learned/`.
