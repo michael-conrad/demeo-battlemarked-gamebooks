@@ -1,0 +1,120 @@
+# (YAML)
+spec:
+  rounds:
+    - round: 1
+      date: 2026-12-23
+      verdict: FAIL
+      findings:
+        - class: layout non-conformance
+          detail: six-field preamble field 6 (User Intent) absent; Not Included absent; Traceability table absent; field labels off-standard
+        - class: traceability
+          detail: prongs without SCs — R-2 framing/MUST-NOTs, R-4 all-tracked mode, R-10 paywall+churn prongs, R-11 repo-state
+        - class: internal contradiction
+          detail: R-11 "no branches" vs R-8 provisioning creating branches
+        - class: internal contradiction
+          detail: promotion destination docs/tooling (Approach) vs docs-only (R-6)
+        - class: cross-reference sufficiency
+          detail: owner typo michael-conraud (3 places) vs michael-conrad
+        - class: incapable instrument
+          detail: SC-9 store-order instrument not executable as stated
+        - class: fabricated claims
+          detail: uncited — load-summary marker format, levels/ layout, stray-probe lesson, PROJECT_DIR walk-up
+        - class: internal contradiction
+          detail: two-research-cards count in Problem vs three rows in Documentation Sources
+      remediation_note: full-body rewrite remediating all eight; round-2 record follows below the same history
+    - round: 2
+      date: 2026-12-23
+      verdict: FAIL
+      findings:
+        - class: incapable instrument
+          detail: SC-9 earliest-commit instrument fetched branch tips not roots (gh api newest-first); recurs round-1 class on same criterion
+        - class: incapable instrument
+          detail: SC-13 comparison lacked recorded description comparator
+        - class: layout non-conformance
+          detail: SC-13 class labeled behavioral for a fact-decidable field comparison
+        - class: traceability
+          detail: R-10 row mapped SC-13 which verifies none of its prongs
+        - class: cross-reference sufficiency
+          detail: bracket-tag [UserCampaigns] cited to a card not recording the token
+        - class: cross-reference sufficiency
+          detail: docs-source row 4 over-attributed (provisioning order not in local-issues source)
+        - class: layout non-conformance
+          detail: docs-source row 5 verification undated and source unresolvable
+        - class: layout non-conformance
+          detail: cost-frame SC-9 row priced the deliverable execution
+        - class: fabricated claims
+          detail: developer-saved Fort_Bab_1 instance claim uncited
+      remediation_note: nine-for-nine targeted amendments; loop history continues at /tmp/opencode/dmbg/validation-history.yaml
+      adjudication_note: seven of eight round-1 findings verified genuinely remediated by the reviewer; class-5 recurrence on SC-9
+    - round: 3
+      date: 2026-12-23
+      verdict: FAIL
+      findings:
+        - class: layout non-conformance + cross-reference sufficiency
+          detail: live-instance/Player.log grounding row misfiled into dependencies with a malformed four-cell row; R-4 dangles to it
+        - class: cross-reference sufficiency
+          detail: loaded-guid-from-path string over-attributed to the feasibility card
+        - class: cross-reference sufficiency
+          detail: cost-frame row attributed a number-divergence class neither #2792 nor any cited record carries
+        - class: fabricated claims + cross-reference sufficiency
+          detail: book-folder encounters/ layout asserted without cited ground (census card outside the artifact's sources)
+      remediation_note: targeted fixes pending round 4; structural re-evaluation run before the cycle-4 dispatch
+  structural_re_evaluation:
+    - date: 2026-12-23
+      trigger: count trigger (cycle four re-fires)
+      verdict: Sound
+      grounds: single-repo scope contained, single coherent deliverable, layout conformant, no fat or scope defects; all round-3 findings are citation-ground precision, in-place fixable; loop continues on the unchanged artifact shape
+
+
+    - round: 4
+      date: 2026-12-23
+      verdict: FAIL
+      findings:
+        - class: internal contradiction
+          detail: section-1 card count three vs four research-typed source rows (recurred under round-1 label after the census citation)
+        - class: incapable instrument
+          detail: SC-3 sweep did not evidence the credentials prong
+      remediation_note: count reconciled to four; SC-3 sweep extended with the credential-pattern check
+    - round: 5
+      date: 2026-12-23
+      verdict: FAIL
+      findings:
+        - class: traceability
+          detail: R-3 per-machine-path documentation prong without SC arm
+        - class: traceability
+          detail: R-5 Player.log-behaviors prong without SC arm or comparator
+        - class: internal contradiction
+          detail: dependency inventory enumerated three cards against the four cited
+      remediation_note: SC-6 extended with two arms and a three-card comparator set; census card added as its own dependency row
+    - round: 6
+      date: 2026-12-23
+      verdict: FAIL
+      findings:
+        - class: traceability
+          detail: R-3 per-machine arm landed in SC-6 but traceability row not extended (consumer omission)
+        - class: cross-reference sufficiency
+          detail: census-row companionship attributed to wrong card
+        - class: cross-reference sufficiency
+          detail: Wizards template glyph form differs from its cited ground (c) vs (c-with-glyph)
+        - class: cross-reference sufficiency
+          detail: dependency row misattributed SC-5's read target
+        - class: cross-reference sufficiency / omission
+          detail: open-questions set narrower than the cited card's gaps list
+        - class: traceability
+          detail: R-4 verify prong enumerates three surfaces; SC-5 lists two
+      remediation_note: six-for-six banked; ESCALATION recorded per the loop rule — traceability family recurred twice since the structural re-evaluation (its one further remediation cycle spent) — validation paused awaiting developer direction
+    - round: 7
+      date: 2026-12-23
+      verdict: FAIL
+      findings:
+        - class: traceability
+          detail: SC-5 attached the tag but not the third surface's line family (loaded <guid> from <path>) by name
+        - class: traceability
+          detail: R-11 clause 3 (instance non-repo books untouched) mapped to SC-13 which cannot observe it; unnamed arm
+      remediation_note: SC-5 criterion names all three surfaces; SC-15 added (write surface bounded by construction, source-read instrument); R-11/R-4 traceability rows mapped
+    - round: 8
+      date: 2026-12-23
+      verdict: PASS
+      findings: []
+      adjudication_note: zero-finding verdict; both round-7 remediations verified genuinely remediated; full sweep clean; loop exits clean
+
