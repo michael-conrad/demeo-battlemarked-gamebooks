@@ -1,6 +1,6 @@
 title: '[SPEC] Repo setup: books corpus mirror, docs (progressive disclosure), lessons-learned
   infra, roadmap, deploy/verify tooling, deck+store provisioning'
-status: open
+status: closed
 labels:
 - spec
 - approved-for-implementation
