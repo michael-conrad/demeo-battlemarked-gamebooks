@@ -1,0 +1,3 @@
+# Lessons-learned — governance
+
+Per-session correction catalogs for this repo's map-development work. **Write** at or after a session in which authoring/verification tripped on something; **read** at every session start in this repo; **lifecycle**: open → promoted (into docs/ or tools/ by agent judgment — reference truths to docs, tooling insights to tools; the decision is agent judgment, never keyword- or count-driven) → `consumed: YYYY-MM-DD` marker; or retired with grounds. **Boundary**: lessons are evidence trails, not reference storage — a fact that belongs in the docs belongs in the docs (single-sourcing); the lesson record survives as the dated promotion evidence.
