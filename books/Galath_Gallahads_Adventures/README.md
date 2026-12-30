@@ -44,13 +44,14 @@ TempleFloor           LevelDefinition_C01_09_Hotenow_10            ← piece_4 d
   philosophy as the gates.
 - Houses: raised wall rings + roof plates at storey height (floors digit '1'
   walls + '1' plates; temple at '2'), per lessons L43.
-- **Ground is `stone_ground_moss_aitw`** (corpus-proven: DMC Six_Doors ships it
-  under 898 roof-plate cells). Roof plates render with the ground texture, so
-  stone ground = stone roofs — this replaced the shipped grass_02b whose plates
-  read as grass floating in the air (2026-12-30 user verdict). True peaked
-  roofs are under evaluation on TerrainProbe_1's PeakRoof scene (sculpted
-  terrain pyramids + a mirrored stairs gable); the wallKitsAbove roof path is
-  dead (loader rejects our authored shape — KitProbe verdict).
+- **Roof paint is per-building via `groundLayers`** (L60 verdict: the paint
+  reaches storey plates corner-exact) — apoth `stone_ground_moss_aitw`,
+  scroll `wood_tiling_planks`, smithy `tiling_stone_01a`, temple
+  `stone_ground_moss_aitw_mossy_stone`; ground stays `grass_02b` (grass on
+  ground is correct — user verdict). Plate roofs verified on screen
+  2026-12-30: flat slabs hover at storey height, no terrain mounds in town
+  (hills rejected), and the `wallKitsAbove` roof path is dead (loader rejects
+  even the editor's own storey layers — KitProbe/PeakRoof verdicts).
 - Prop dressing is parked behind `ENABLE_PROPS` until live prop names arrive
   from the editor's Assets tabs (lessons L37).
 
