@@ -133,3 +133,7 @@ Spec #3 supersedes the submodule install: R-8's ".opencode submodule" provision 
 ## 10. Completion gate
 
 Every success criterion passes before this deliverable is complete; partial implementation is not permitted.
+
+## 12. Operative-truth amendment (2026-12-30, by record 7)
+
+Spec #7 supersedes the one-way deploy posture (R-4/R-10 one-way arms; §2 "Two-way sync tooling … returns as a spec if the editor becomes a first-class authoring surface"): the editor has become the developer's authoring surface, so two-way sync is now a standing rule (repo ↔ live Campaigns folder; AGENTS.md; docs/deployment.md absorb→repair→validate→deploy-back). Deploy remains repo-authoritative and never deletes; instance-side editor saves are absorbed wholesale and repaired (E14 digit rows) before redeploy.
