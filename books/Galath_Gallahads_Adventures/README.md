@@ -42,16 +42,20 @@ TempleFloor           LevelDefinition_C01_09_Hotenow_10            ← piece_4 d
   the corpus name `Dungeon Doorway2U 01` is loader-dead). Shop entry stays
   marker-carried (the door piece popup), the same interaction-carried
   philosophy as the gates.
-- Houses: raised wall rings + roof plates at storey height (floors digit '1'
-  walls + '1' plates; temple at '2'), per lessons L43.
+- Houses: SOLID 1-storey wall mass under the whole footprint with the roof
+  plate flush at the wall top ('0' walls + '0' plates) — verified on screen
+  as solid stone buildings (L62). The floors digit lifts plates ONLY; tall
+  grid walls are unavailable (multi-storey wall pairs ride on the loader-
+  rejected wallKitsAbove mechanism).
 - **Roof paint is per-building via `groundLayers`** (L60 verdict: the paint
   reaches storey plates corner-exact) — apoth `stone_ground_moss_aitw`,
   scroll `wood_tiling_planks`, smithy `tiling_stone_01a`, temple
-  `stone_ground_moss_aitw_mossy_stone`; ground stays `grass_02b` (grass on
-  ground is correct — user verdict). Plate roofs verified on screen
-  2026-12-30: flat slabs hover at storey height, no terrain mounds in town
-  (hills rejected), and the `wallKitsAbove` roof path is dead (loader rejects
-  even the editor's own storey layers — KitProbe/PeakRoof verdicts).
+  `stone_ground_moss_aitw_mossy_stone`; ground stays `grass_02b`. Plate
+  roofs verified on screen 2026-12-30; no terrain mounds in town (hills
+  rejected), and the `wallKitsAbove` roof path is dead (loader rejects even
+  the editor's own storey layers — KitProbe/PeakRoof verdicts). Tall
+  storeys, if ever wanted, go via prefab wall pieces (Dock Wall Corner 1u 01,
+  6 m, is the known live candidate).
 - Prop dressing is parked behind `ENABLE_PROPS` until live prop names arrive
   from the editor's Assets tabs (lessons L37).
 

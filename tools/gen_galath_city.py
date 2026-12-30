@@ -129,33 +129,53 @@ def build_city():
     g.vline(0, 1, L.G - 2, *S)
     g.vline(L.G - 1, 1, L.G - 2, *S, gaps=L.GATE_COLS_ROWS["east"])
 
-    # ---- shop buildings: SOLID wall mass under the whole footprint, plates
-    # FLUSH at the wall top ('0' walls + '0' plates = a 1-storey house with a
-    # flat roof sitting on it — the only wall/plate pairing verified to touch;
-    # the corpus's multi-storey pairs ride on wallKitsAbove, which the loader
-    # rejects, so tall grid walls are unavailable). Temple keeps its greater
-    # footprint as the grand mass. Mouths cut 2-wide at the door markers.
+    # ---- shop buildings: SOLID wall mass under the whole footprint with a
+    # PEAKED GABLED TERRAIN ROOF riding the mass (dev verdicts: peaked, not
+    # flat; wooden, not stone). Terrain pair encoding: dv(a) whole storeys +
+    # dv(b)/20 fraction, so a straight-line slope from a 1-storey eaves line
+    # (20) up the ridge is smooth and STEEP — a gable, not the rejected broad
+    # domes. Eaves drop vertically to 0 at the facade/back lines (a real
+    # overhang edge). All roofs painted wood (wood_tiling_planks); ridge
+    # heights vary per building for skyline variety. Mouths cut 2-wide.
+    nc = nr = 2 * L.G + 1
+    DV = "0123456789abcdefghij"
+    terrain = [[".."] * nc for _ in range(nr)]
     layers = []
+    RIDGES = {"apoth": 40, "scroll": 40, "smithy": 45, "temple": 45}
     for b in L.BUILDINGS:
         x0, x1, y0, y1 = b["x0"], b["x1"], b["y0"], b["y1"]
         for yy in range(y0, y1 + 1):
             for xx in range(x0, x1 + 1):
                 g.put(xx, yy, "0", "0")         # solid mass (kit stone)
-                floors[yy][xx] = "0"            # roof flush at wall top
+                floors[yy][xx] = "0"            # eaves plate flush at wall top
+
+        def enc(v):
+            return ".." if v <= 0 else DV[v // 20] + DV[v % 20]
+
+        RIDGE = RIDGES[b["name"]]
+        c0, c1 = 2 * y0, 2 * y1 + 2             # corner rows spanned
+        mid, half = (c0 + c1) / 2, (c1 - c0) / 2
+        for cy in range(c0 + 1, c1):            # eaves line at wall top 20
+            slope = RIDGE - (RIDGE - 20) * abs(cy - mid) / half
+            for cx in range(2 * x0 + 1, 2 * x1 + 1):   # gable ENDs drop too
+                terrain[cy][cx] = enc(round(max(20, slope)))
+        for cy in (c0, c1):                     # eave edge: wall-top at the rim
+            for cx in range(2 * x0 + 1, 2 * x1 + 1):
+                terrain[cy][cx] = enc(20)
+        # gable end walls (x0/x1 columns): terrain rises straight along them
+        mask = [["."] * nc for _ in range(nr)]
+        for cy in range(c0, c1 + 1):
+            for cx in range(2 * x0, 2 * x1 + 2):
+                mask[cy][cx] = "z"
+        layers.append({"texture": "wood_tiling_planks",
+                       "rows": ["".join(r) for r in mask]})
         front = y1 if y1 < L.G // 2 else y0     # facade faces the street
         for x in (b["marker"][0], b["marker"][0] + 1):
             g.clear(x, front)                   # 2-wide storefront mouth
             floors[front][x] = "."
-        tex = {"apoth": "stone_ground_moss_aitw",
-               "scroll": "wood_tiling_planks",
-               "smithy": "tiling_stone_01a",
-               "temple": "stone_ground_moss_aitw_mossy_stone"}.get(b["name"])
-        if tex:                                     # paint-reach A/B
-            rows = [["."] * nc for _ in range(nr)]
-            for cy in range(2 * y0, 2 * y1 + 1):
-                for cx in range(2 * x0, 2 * x1 + 1):
-                    rows[cy][cx] = "z"
-            layers.append({"texture": tex, "rows": ["".join(r) for r in rows]})
+            for cy in (c0, c1) if front == y0 else (c1, c0):
+                for cx in range(2 * (b["marker"][0]), 2 * (b["marker"][0]) + 5):
+                    terrain[cy][cx] = ".."      # mouth cuts the eave line
 
     # ---- plain walls stand 1 storey ('0') where no roof has claimed the cell
     for y in range(L.G):
@@ -163,11 +183,11 @@ def build_city():
             if g.walls[y][x] == S[0] and floors[y][x] == ".":
                 floors[y][x] = "0"
     w, k = g.dump()
-    return w, k, ["".join(r) for r in floors], layers
+    return w, k, ["".join(r) for r in floors], layers, ["".join(r) for r in terrain]
 
 
 def scene(name, size_x, size_y, walls, kits, floors=None, texture="grass_02b",
-          prefabs=None, placements=None, ground_layers=None):
+          prefabs=None, placements=None, ground_layers=None, terrain=None):
     d = {
         "version": 13, "name": name,
         "kits": ["PlebDungeon"],
@@ -176,6 +196,8 @@ def scene(name, size_x, size_y, walls, kits, floors=None, texture="grass_02b",
         "floors": floors if floors is not None else ["." * size_x] * size_y,
         "walls": walls, "wallKits": kits,
     }
+    if terrain:
+        d["terrain"] = terrain
     if ground_layers:
         d["groundLayers"] = ground_layers
     if prefabs:
@@ -186,14 +208,14 @@ def scene(name, size_x, size_y, walls, kits, floors=None, texture="grass_02b",
 
 
 def main():
-    walls, kits, floors, layers = build_city()
+    walls, kits, floors, layers, terrain = build_city()
     print(f"city wall cells: {sum(1 for r in walls for c in r if c != '.')}, "
           f"floored cells: {sum(1 for r in floors for c in r if c != '.')}")
     p = BOOK / "levels" / "GalathCrossing.lvl"
     # CRLF worktree contract (L40): the generator's yaml.dump writes LF; the
     # worktree artifact is CRLF (index stays LF via .gitattributes eol=crlf).
     yaml.dump(scene("GalathCrossing", L.G, L.G, walls, kits, floors,
-                    texture="grass_02b", ground_layers=layers),
+                    texture="grass_02b", ground_layers=layers, terrain=terrain),
               open(p, "w", newline="\r\n"), sort_keys=False, width=1000)
     print(f"wrote {p}")
 
