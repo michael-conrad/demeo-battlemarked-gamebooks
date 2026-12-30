@@ -1,0 +1,68 @@
+# Session 2026-12-30 — lesson catalog
+
+*(Numbering continues from session-2026-12-24, which ended at L46.)*
+
+## L47 — dev-32 shipped without its own documented storefronts (contract drift)
+The layout contract (galath_layout docstring + L42/L43 intent) claimed "2-wide
+door bays on facades" and house doors "aligned to the compound bay" — but the
+dev-32 generator's `rect()` draws solid rings, so the facades shipped as
+unbroken walls with the boulder door markers standing on the street in front
+of blank stone. User verdict: "the map does not show store fronts or look
+like buildings." Fix: cut the 2-wide facade mouths (rows 12/19 at the door
+bays) + matching house doors (rows 9/22) — physical mouths of the exact class
+the gate-mouth fix established; the shop interaction stays marker-carried.
+Rule: when a generator re-ships a "documented" feature, diff the artifact
+against the contract text, not just the validator.
+ground: this session's board dump vs galath_layout.py text; user verdict.
+
+## L48 — roof plates render with the GROUND texture (grass roofs root cause)
+User verdict: "one has grass floating in the air as the roof." Mechanism: the
+floors digit on an OPEN cell (roof/ceiling plate) renders with the level's
+ground texture — grass_02b ground → grass slabs floating over the houses
+(most visible on the 3-storey temple). The fix lever is the ground texture:
+the town ground moved to `stone_ground_moss_aitw` (corpus-proven pairing —
+DMC Level_2 ships it under 898 open-cell plate cells), giving stone roofs +
+a paved-town ground in one field. Textures are one-field flippable if the
+user wants a different stone. ground: user verdict + DMC corpus pairing.
+
+## L49 — wallKitsAbove, our authored shape, FAILS THE LOADER (verdict)
+KitProbe_1's load failure was the verdict itself — loader string:
+"wallKitsAbove storey 1: row 24 column 16: unknown cell '0'" — the layer
+parses (`[{storey: N, rows: [...]}]` is accepted) but our wall glyph '0' is an
+UNKNOWN CELL in that layer's alphabet, so every authored row rejects. The
+layer's real glyph alphabet is undecoded; upper-storey roof/facade walls via
+wallKitsAbove are retired for us (verdict stands in this lesson +
+levels-lvl.md). The probe rows were removed so the rest of the board (7 kit
+swatches, storey ladders) loads for the kit verdict.
+ground: KitProbe_1 not-loading lines in Player.log + retirement diff.
+
+## L50 — roof mechanisms for user levels, ranked by evidence
+1. **Terrain-corner sculpted peaks** — the terrain heightfield is pure per-corner
+   height data (base-20 pairs, 0..399): a pyramid profile needs NO piece names,
+   so it is immune to the prop-name aging that killed the furniture pass. Render
+   behavior still UNVERIFIED (T2 pending since L21) and the unit scale is
+   unknown → PeakRoof probe (TerrainProbe_1) ships bare/ringed pyramids at apex
+   20/30/40 for the one-boot verdict.
+2. **Stairs prefabs as sloped roofs** — corpus-proven grammar: `Dungeon Stair2U 02`
+   carries per-cell heights (0.57→2.25 gradient, with within-row variation
+   `2.25 2 2 2.25`), so a custom heightfield can express a gable/pyramid. Risk:
+   the stairs names are legacy-library (absent from the live Assets census, L38)
+   and the look is stepped, not smooth → one mirrored-pair probe placement.
+3. **Floor plates** — shipped mechanism, texture-bound to the ground (L48).
+ground: corpus prefab dumps; TerrainProbe PeakRoof scene authored this session.
+
+## L51 — probe generators must preserve the book guid
+gen_kitprobe.py minted a fresh `uuid4()` guid on every regeneration — the book
+identity churned on a content-only change (and would re-key the instance). Fixed
+to read the existing campaign.yaml's guid when present (same pattern
+build_galath_campaign.py already uses). Rule: any generator that rewrites a
+book's campaign.yaml preserves guid (and revision churn is editor-only).
+ground: this session's KitProbe regeneration diff.
+
+## L52 — probe spawns obey the two-frame rule like any other placement
+PeakRoof's first spawn attempt put heroSpawns/exit at (17..18, 9..12) — open in
+the editor frame but mirrored onto the P3 ring's east wall in the game frame
+(`y' = sizeY-1-y`). E9/E12 caught all four errors exactly; relocated to the
+both-frames-open strip west of the rings (cols 6..7). The two-frame discipline
+(E13 model) applies to probe boards as much as to the town.
+ground: validator error transcript before/after the relocation.

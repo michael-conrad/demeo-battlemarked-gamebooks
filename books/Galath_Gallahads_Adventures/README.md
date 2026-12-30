@@ -6,7 +6,7 @@ exercise the schema, they never prove engine behavior. Built by
 `tools/gen_galath_city.py` (board) + `tools/galath_layout.py` (layout contract) +
 `tools/build_galath_campaign.py` (campaign.yaml + encounters).
 
-## Current structure (spec #7 era)
+## Current structure (spec #9 merchant/gate/storefront pass)
 
 One scenario (`scenario_1` — Galath's Crossing) with a 9-step circuit; the city
 board is the generated **dev-32** (`custom/GalathCrossing`, 32×32, mirror-symmetric
@@ -30,24 +30,57 @@ TempleFloor           LevelDefinition_C01_09_Hotenow_10            ← piece_4 d
 
 ## The dev-32 city map (`tools/gen_galath_city.py`, layout in `galath_layout.py`)
 
-- Ring wall with 2-wide gate gaps (N/S avenues + east street); avenue x15..16,
-  street y15..16 (the self-mirror band — spawns there are both-frame-safe); lanes
-  x13..14/17..18 + y13..14/17..18; four shop-compound rings with 2-wide door bays.
-- Houses: floor plates at storey height over raised wall rings (floors digit '1'
+- Ring wall with three 2-wide gate mouths physically cut (north/south rows 0/31
+  at x15..16, east col 31 at rows 15..16); the gate `2x2Exit` markers stand just
+  inside the mouths. Avenue x15..16, street y15..16 (the self-mirror band —
+  spawns there are both-frame-safe); lanes x13..14/17..18 + y13..14/17..18.
+- Four shop-compound rings, each with a **2-wide storefront mouth cut in the
+  facade** (rows 12/19 at the door bays) and the matching 2-wide door in the
+  house wall behind it — the entrance sightline runs street → bay → yard →
+  house door. Shop entry stays marker-carried (the door piece popup), the same
+  interaction-carried philosophy as the gates.
+- Houses: raised wall rings + roof plates at storey height (floors digit '1'
   walls + '1' plates; temple at '2'), per lessons L43.
-- Ground painting via `groundLayers` (heather moor on the gardens) — editor-proven
-  grammar (lessons L41). Prop dressing is parked behind `ENABLE_PROPS` until live
-  prop names arrive from the editor's Assets tabs (lessons L37).
+- **Ground is `stone_ground_moss_aitw`** (corpus-proven: DMC Six_Doors ships it
+  under 898 roof-plate cells). Roof plates render with the ground texture, so
+  stone ground = stone roofs — this replaced the shipped grass_02b whose plates
+  read as grass floating in the air (2026-12-30 user verdict). True peaked
+  roofs are under evaluation on TerrainProbe_1's PeakRoof scene (sculpted
+  terrain pyramids + a mirrored stairs gable); the wallKitsAbove roof path is
+  dead (loader rejects our authored shape — KitProbe verdict).
+- Prop dressing is parked behind `ENABLE_PROPS` until live prop names arrive
+  from the editor's Assets tabs (lessons L37).
 
 ## City life
 
+- Spawned on the street: the four door markers, the four shopfront merchants
+  (below), Barrow, Corvin, the rogues and the city-life creatures. The only
+  authored-but-unspawned pieces are the shrines (`piece_9` Moon Shrine,
+  `piece_10` Coin Shrine) — temple-precinct content for Yara's twin-shrine
+  round.
 - `piece_13` Cutpurse (SkittishScrapper), `piece_14` Alley Thug (BuffingBrawler) —
   slum rogues; `piece_15` Market Loafer (FollowPlayer), `piece_16` Shy Vendor
   (**Skittish — a live probe of an unproven enum value, not evidence**),
   `piece_17` Temple Spirit, `piece_18` Alley Rat, `piece_19` Temple Warden.
-- Counters (`piece_5..10`) sit unspawned — their popups survive in the piece files;
-  resurrect by spawning them on the shipped scenes once their coords are learned
-  in-editor (lessons L44).
+
+## Shopfront merchants
+
+Every CityStreets step spawns all four merchants on the street band, flanking
+their shops' door bays (campaign coords; layout coords are `(x, 31−y)`):
+
+| piece | merchant | campaign coords | sells / interaction |
+|---|---|---|---|
+| `piece_5` | Marla, Apothecary of Galath | (5, 16) | Potion of Healing (50 gold), Potion of Magic (75 gold) |
+| `piece_11` | Brakka the Smith | (9, 15) | FrostJavelin (200 gold), upgrade chatter |
+| `piece_6` | Vellum, Scrollwright | (21, 16) | FrostJavelin (75 gold) |
+| `piece_8` | Custodian Yara, Keeper of the Twin Shrines | (21, 15) | flavour — twin-shrine guidance, no goods |
+
+- **The frost bargain is written flavour, not a bug**: Vellum and Brakka sell
+  the same FrostJavelin at 75 vs 200 gold, and Vellum's own text names it "the
+  frost bargain" — the price gap is part of the joke. Declared, not repaired.
+- Merchant popups bind per-piece (`pieces[].interactionFile`), so the street
+  spawns need no new encounter files — pure spawn data of the class already
+  proven by Barrow/Corvin (lessons L44).
 
 ## Wiring — the key learnings (all proven, not probe)
 
@@ -64,8 +97,17 @@ TempleFloor           LevelDefinition_C01_09_Hotenow_10            ← piece_4 d
 ## Notes / next steps
 
 - Play-verify list: door-porch orientation, Cutpurse hostility assumptions, the
-  Skittish vendor probe verdict, `2x2Exit` custom-interaction behavior.
-- The 128×128 township lives in git history; the layout contract keys stay stable
-  so painting/props plug back in when named.
+  Skittish vendor probe verdict, `2x2Exit` custom-interaction behavior, the
+  gate/bay mouths in play.
+- Pending verdicts (probe boards deployed): TerrainProbe PeakRoof — do sculpted
+  terrain pyramids render, and do they read as peaked roofs (apex 20/30/40)?
+  Is the corpus stairs piece (Dungeon Stair2U 02) alive, and does the mirrored
+  gable read as a sloped roof? KitProbe — which of the 7 kits reads most like
+  a house wall (PlebDungeon currently reads as "walls and rocks")?
+- Parked rounds (kept): shrine spawns (Yara's twin-shrine round), interior
+  counter spawns on the shipped scenes (needs in-editor coordinate harvest —
+  lessons L44), prop dressing (blocked by the live library — lessons L37/L38),
+  ground painting (groundLayers grammar is editor-proven, lessons L41), the
+  128×128 township (git history).
 - Interiors: Apothocary.lvl is the user's editor-authored save (do not regenerate);
   ScrollEmporium/Smithy/TempleOfTheGods are generated.
