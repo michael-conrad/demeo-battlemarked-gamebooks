@@ -2,7 +2,8 @@ schemaVersion: 24
 guid: 098f044be49c454c8f9d14febd97bd0d
 revision: 0
 displayName: Kit Probe (disposable)
-description: Which kit family reads as a building; how storeys and wallKitsAbove render.
+description: 'Which kit family reads as a building; how storeys render. wallKitsAbove
+  retired: loader rejects our glyphs (unknown cell).'
 language: en
 loadingScreen: Campaign_1_Embers_Of_Chaos_0
 mapScene: Assets/RG/Scenes/C01_Scenes/CampaignScenes/C01_AGreenPeace_MapScene.unity

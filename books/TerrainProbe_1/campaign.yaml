@@ -2,7 +2,7 @@ schemaVersion: 24
 guid: 2ae6d858f13941f6be627318f66429f2
 revision: 1
 displayName: Terrain Probes (disposable)
-description: 'Throwaway: 2 levels probing the terrain-height .lvl encoding (flat control + one raised pad). Delete after decode.'
+description: 'Throwaway: 3 levels probing the terrain-height .lvl encoding (flat control + raised pad + sculpted roof peaks and a mirrored stairs gable). Delete after decode.'
 language: en
 loadingScreen: Campaign_1_Embers_Of_Chaos_0
 mapScene: Assets/RG/Scenes/C01_Scenes/CampaignScenes/C01_AGreenPeace_MapScene.unity
@@ -19,6 +19,10 @@ scenes:
 - version: 13
   file: levels/TerrainProbe2.lvl
   sizeX: 16
+  sizeY: 16
+- version: 13
+  file: levels/PeakRoof.lvl
+  sizeX: 20
   sizeY: 16
 scenarios:
 - id: scenario_1
@@ -72,3 +76,28 @@ scenarios:
           rotation: 0
           interaction: T2Exit
     encountersFile: encounters/scenario_1.T2.enc
+  - id: PeakRoof
+    type: level
+    displayName: Peaked roofs
+    level: custom/PeakRoof
+    enableAiDirector: false
+    friendlyArea: false
+    spawn:
+      static:
+        heroSpawns:
+        - - 6
+          - 11
+        - - 7
+          - 11
+        - - 6
+          - 12
+        - - 7
+          - 12
+        enemies:
+        - at:
+          - 6
+          - 9
+          piece: 2x2Exit
+          rotation: 0
+          interaction: PeakExit
+    encountersFile: encounters/scenario_1.PeakRoof.enc
