@@ -1,7 +1,7 @@
 encounter PeakIntro "Peaked roofs" on startRound(round: 1) {   // @0,0
 
     popup {                                                  // @120,20
-        page(text: "TOP row: 3 sculpted terrain peaks - bare (apex 60), in a 1-storey ring (apex 150), in a 2-storey ring (apex 300). Any mounds visible here or in play? At which apex does height show?");  // @140,60
+        page(text: "Bare grass hill; stone slate roof (flat crest); WOOD PLANK roof (crest 4); STONE TILE roof (crest 5). flagstones and grass_04_flagstones fell back to grass - which textures actually bind? Which is the best roof?");  // @140,60
     }
     end;                                                     // @120,180
 }

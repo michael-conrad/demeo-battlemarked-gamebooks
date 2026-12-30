@@ -52,11 +52,18 @@ wallKitsAbove:            # storey-keyed upper wall layers: [{storey: N, rows: [
                           # ("unknown cell '0'" — KitProbe_1 load failure); glyph
                           # alphabet undecoded; roofs come from floors plates
 terrain:                  # corner-grid heightfield: 2*sizeY+1 rows of 2*(2*sizeX+1)
-- '..................'    # chars — one two-char base-20 pair per corner
-                          # (dv '0'-'9'=0..9, 'a'-'j'=10..19; value = dv(a)*20+dv(b));
-                          # '..' = flat. Loader-proven row/char counts. [community corpus]
+- '..................'    # chars — one two-char pair per corner: dv(a) whole storeys
+                          # + dv(b)/20 fraction ('0'-'9'=0..9, 'a'-'j'=10..19);
+                          # '..' = flat. Rendering: smooth mounds textured with
+                          # the GROUND texture (PeakRoof probe). '90' (9 storeys)
+                          # rejected "unknown height" — cap consistent with the
+                          # floors 0..8 storey range [probe: PeakRoof verdicts]
 groundLayers:             # ground painting: [{rows: (2*sizeY+1)-per-corner masks,
 - {rows: [...], texture: tiling_heather_01b_moor}]   # texture: <path texture>}]
+                          # Paint covers FLAT ground AND terrain-mound surfaces
+                          # (PeakRoof verdict). Texture names must be corpus-live:
+                          # flagstones / grass_04_flagstones fell back silently
+                          # to the base ground on mounds (PeakRoof probe).
 marks:                    # terrain-brush bookkeeping grid, 'x' = painted cell [corpus]
 prefabs:                  # reusable placed-object defs (ids are content hashes)
 - id: 358f407ff7ff6494fa5544fb923f0b1e

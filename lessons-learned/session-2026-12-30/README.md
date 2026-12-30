@@ -42,10 +42,21 @@ ground: KitProbe_1 not-loading lines in Player.log + retirement diff.
    so it is immune to the prop-name aging that killed the furniture pass. Render
    behavior still UNVERIFIED (T2 pending since L21) and the unit scale is
    unknown → PeakRoof probe (TerrainProbe_1) ships bare/ringed pyramids for the
-   one-boot verdict. VERDICT PROGRESS (2026-12-30 editor boot): peaks at apex
-   20/30/40 are NOT visible in the editor 3D view (grass shows only its normal
-   mottling); board loads clean, rings render (1-storey grey, 2-storey darker).
-   Re-probed at apex 60/150/300 to settle "does terrain height render at all".
+   one-boot verdict. VERDICT (2026-12-30 editor boots): terrain RENDERS —
+    smooth, ground-textured mounds (a grass pillar towered above a 1-storey
+    ring). Height decode: pair = dv(a) whole storeys + dv(b)/20 fraction;
+    3.0/4.5/6.0 parse, 9.0 ('90') rejects "unknown height" — cap consistent
+    with the floors 0..8 storey range. Re-aimed at roof-look profiles (crests
+    2 storeys above the rings) for the roof verdict.
+   ROOF TEXTURES (2026-12-30 editor round, screenshot-driven): groundLayers
+   paint reaches mound tops AND the flats around them. Corpus-live textures
+   bind on mounds: stone_ground_moss_aitw (dark slate — best roof look, flat
+   crest), wood_tiling_planks (wood shingles), tiling_stone_01a (grey stone
+   tiles), dirt_01_mud (dirt mound, not a roof). flagstones /
+   grass_04_flagstones fell back to grass (green blends or unsupported).
+   Profiles: edge meeting the wall top + low plateau crest reads as a cottage
+   roof; tall pointy crests read as spires/tents; the bare cone reads as a
+   hill (grass = correct for hills).
 2. **Stairs prefabs as sloped roofs** — corpus-proven grammar: `Dungeon Stair2U 02`
    carries per-cell heights (0.57→2.25 gradient, with within-row variation
    `2.25 2 2 2.25`), so a custom heightfield can express a gable/pyramid. VERDICT
