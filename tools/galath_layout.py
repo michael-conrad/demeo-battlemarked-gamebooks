@@ -17,10 +17,24 @@ SOUTH_LANE_Y = (17, 18)
 APPROACH_W_X = (1, 2)          # west approach street (ring col 0 → lane 13)
 APPROACH_E_X = (29, 30)        # east approach street (to the east gate)
 
-# ---- shop compounds: mirror-symmetric rings; each facade carries a 2-wide
-# door bay (physical mouth, same class as the gate mouths) with the door
-# marker standing just outside on the street band — the interaction carries
-# shop entry; the matching 2-wide house door stands behind the bay.
+# ---- shop buildings (the storefronts themselves): wall rings raised to
+# 2-3 storeys fronting the street, 2-wide mouths in the facade (physical
+# mouths, same class as the gate mouths), the door marker standing just
+# outside on the street band; the interaction carries shop entry. Each
+# building carries a GABLED terrain roof — edge at the wall-top storey,
+# ridge (+1.5 storeys) along the facade axis — painted its own corpus-live
+# texture via groundLayers. The compound rings are gone: the buildings ARE
+# the street-facing constructs, no hill-in-a-walled-yard.
+BUILDINGS = [
+    dict(name="apoth",  marker=(7, 15),  x0=4,  x1=11, y0=7,  y1=12,  storeys="1",
+         roof="stone_ground_moss_aitw"),
+    dict(name="scroll", marker=(23, 15), x0=20, x1=27, y0=7,  y1=12,  storeys="1",
+         roof="wood_tiling_planks"),
+    dict(name="smithy", marker=(7, 16),  x0=4,  x1=11, y0=19, y1=24,  storeys="1",
+         roof="tiling_stone_01a"),
+    dict(name="temple", marker=(23, 16), x0=20, x1=27, y0=19, y1=24,  storeys="2",
+         roof="stone_ground_moss_aitw_mossy_stone"),
+]
 APOTH  = dict(name="apoth",  x0=3,  x1=12, y0=3,  y1=12,  marker=(7, 15))
 SCROLL = dict(name="scroll", x0=19, x1=28, y0=3,  y1=12,  marker=(23, 15))
 SMITHY = dict(name="smithy", x0=3,  x1=12, y0=19, y1=28,  marker=(7, 16))

@@ -300,6 +300,114 @@ prefabs:
   - w
   heights:
   - 1.07
+- id: 363b65ad617244b889fd6d5c0e36c8ae
+  name: Ythryn Doorway1U 01
+  kind: door
+  spawn: door
+  piece: Door1U
+  x: 0
+  y: 0
+  cells:
+  - wdw
+- id: 9218aa47c3a9497c84999ea327559c94
+  name: Ythryn Doorway2U 01
+  kind: door
+  spawn: door
+  piece: Door2U
+  x: 0
+  y: 0
+  cells:
+  - wddw
+- id: d2883c07bab8432480f21446f7078452
+  name: Dungeon Door1U 01
+  kind: door
+  spawn: door
+  piece: Door1U
+  x: 0
+  y: 0
+  cells:
+  - wdw
+- id: 3c70387f36954d3b859c07fdf6df2bd4
+  name: Dungeon Door2U 01
+  kind: door
+  spawn: door
+  piece: Door2U
+  x: 0
+  y: 0
+  cells:
+  - wddw
+- id: cbd989b789b34a6e9f1f7a35b070ea05
+  name: Dungeon Doorway1U 01
+  kind: door
+  spawn: door
+  piece: Door1U
+  x: 0
+  y: 0
+  cells:
+  - wdw
+- id: 7b3c218791714b0ca99bfb3bd1514354
+  name: Frost Keep Doorway1U 01
+  kind: door
+  spawn: door
+  piece: Door1U
+  x: 0
+  y: 0
+  cells:
+  - wdw
+- id: 64b93929390f4af0adb8aa49719454cc
+  name: Frost Keep Door2U 01
+  kind: door
+  spawn: door
+  piece: Door2U
+  x: 0
+  y: 0
+  cells:
+  - wddw
+- id: 007733855efd4a15a7474f5256c88226
+  name: Dungeon Mossy Doorway1U 01
+  kind: door
+  spawn: door
+  piece: Door1U
+  x: 0
+  y: 0
+  cells:
+  - wdw
+- id: 2dac3557eb6047cf9fcfbab39ac08fab
+  name: Hotenow Doorway2U 01
+  kind: door
+  spawn: door
+  piece: Door2U
+  x: 0
+  y: 0
+  cells:
+  - wddw
+- id: 2baa0913c26142ea8728f49c1cea997e
+  name: Tower Of Twilight Door2U 01
+  kind: door
+  spawn: door
+  piece: Door2U
+  x: 0
+  y: 0
+  cells:
+  - wddw
+- id: 7a532c523efd4f1daac85207223c1fb5
+  name: Dungeon Of Death Doorway1U 01
+  kind: door
+  spawn: door
+  piece: Door1U
+  x: 0
+  y: 0
+  cells:
+  - wdw
+- id: 97f9cd0e6fd540439486c6b97b7f21d9
+  name: Dungeon Of Death Door2U 01
+  kind: door
+  spawn: door
+  piece: Door2U
+  x: 0
+  y: 0
+  cells:
+  - wddw
 placements:
 - prefab: 766559256cfe2e34d8ce5ee7dc9b147b
   id: d3d28612-091c-4634-92e3-e4b42175a5a5
@@ -451,6 +559,66 @@ placements:
 - prefab: 361b95a878a989946877fc46f26e12bc
   x: 0
   y: 1
+  level: 0
+  turns: 0
+- prefab: 363b65ad617244b889fd6d5c0e36c8ae
+  x: 2
+  y: 12
+  level: 0
+  turns: 0
+- prefab: 9218aa47c3a9497c84999ea327559c94
+  x: 6
+  y: 12
+  level: 0
+  turns: 0
+- prefab: d2883c07bab8432480f21446f7078452
+  x: 10
+  y: 12
+  level: 0
+  turns: 0
+- prefab: 3c70387f36954d3b859c07fdf6df2bd4
+  x: 14
+  y: 12
+  level: 0
+  turns: 0
+- prefab: cbd989b789b34a6e9f1f7a35b070ea05
+  x: 18
+  y: 12
+  level: 0
+  turns: 0
+- prefab: 7b3c218791714b0ca99bfb3bd1514354
+  x: 22
+  y: 12
+  level: 0
+  turns: 0
+- prefab: 64b93929390f4af0adb8aa49719454cc
+  x: 2
+  y: 13
+  level: 0
+  turns: 0
+- prefab: 007733855efd4a15a7474f5256c88226
+  x: 6
+  y: 13
+  level: 0
+  turns: 0
+- prefab: 2dac3557eb6047cf9fcfbab39ac08fab
+  x: 10
+  y: 13
+  level: 0
+  turns: 0
+- prefab: 2baa0913c26142ea8728f49c1cea997e
+  x: 14
+  y: 13
+  level: 0
+  turns: 0
+- prefab: 7a532c523efd4f1daac85207223c1fb5
+  x: 18
+  y: 13
+  level: 0
+  turns: 0
+- prefab: 97f9cd0e6fd540439486c6b97b7f21d9
+  x: 22
+  y: 13
   level: 0
   turns: 0
 decorations:

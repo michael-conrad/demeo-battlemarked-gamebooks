@@ -189,3 +189,18 @@ discriminating sample; the flipped frame always puts holes on walls. The
 town now carries 8 door placements (2 per mouth, file-frame) with the live
 Ythryn Door1U piece. ground: this session's editor screenshot + corpus
 placement cross-reference.
+
+## L59 — no door survives the loader (yet) — the batch probe
+Galath's Problems panel (5 per-step warnings): **`Ythryn Door1U 01` is ALSO
+loader-dead** — the level-editor picker name does not resolve at load. The
+earlier probe panel was scrolled below the fold and the warning was missed
+(screenshot-reading discipline: check the WHOLE panel). Both door-name
+families are dead so far (corpus "Doorway2U" + picker "Door1U"). Galath's
+doors stripped (warnings cleared); a 12-name batch probe is placed on
+PeakRoof rows 12-13 — one boot flags the dead (per-name warnings) and shows
+the live: Ythryn/Dungeon Doorway1U+2U, Dungeon Door1U/2U, Frost Keep
+Doorway1U/Door2U, Dungeon Mossy Doorway1U, Hotenow Doorway2U, Tower Of
+Twilight Door2U, Dungeon Of Death Doorway1U/2U. Also decoded off this
+round's screenshot: the dead-name warning fires PER STEP for one level+name
+(5 steps = 5 rows). Properties General "X/36" readout still undecoded.
+ground: Galath editor screenshot; door probes deployed.
