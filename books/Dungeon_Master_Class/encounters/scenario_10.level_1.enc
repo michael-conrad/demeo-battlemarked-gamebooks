@@ -1,0 +1,570 @@
+encounter event_1 "Arrive" on startRound(round: 1, letterbox: false) { // @44,46
+
+    spawnTileEffect(tileEffect: SecretTwinkle_HiddenInFoW) { // @292,46
+        tile(at: [36, 23]);
+        tile(at: [15, 12]);
+    }
+    end;
+}
+
+encounter event_2 "Maintenance (Every Turn)" on repeatingRound(round: 1, every: 1, letterbox: false) { // @44,46
+
+    if random() {                                           // @292,46
+        movePieces(teleport: true) {                        // @540,46
+            move(actorId: Giggler1, at: [[15, 17]]);
+        }
+        goto _conditionalRandom3;
+    }
+    movePieces(teleport: true) {                            // @540,180.730865
+        move(actorId: Giggler1, at: [[26, 2]]);
+    }
+    goto _conditionalRandom3;
+
+    _conditionalRandom3: {
+        if random() {                                       // @788,46
+            movePieces(teleport: true) {                    // @1036,46
+                move(actorId: Giggler2, at: [[24, 16]]);
+            }
+            goto _conditionalRandom6;
+        }
+        movePieces(teleport: true) {                        // @1036,180.7309
+            move(actorId: Giggler2, at: [[14, 27]]);
+        }
+        goto _conditionalRandom6;
+    }
+
+    _conditionalRandom6: {
+        if random() {                                       // @1282.793,46.16037
+            movePieces(teleport: true) {                    // @1530.793,46.16037
+                move(actorId: Giggler3, at: [[15, 2]]);
+            }
+            end;
+        }
+        movePieces(teleport: true) {                        // @1530.793,180.891266
+            move(actorId: Giggler3, at: [[25, 19]]);
+        }
+        end;
+    }
+}
+
+encounter interaction1 on interact() {                      // @44,46
+
+    popup {                                                 // @292,46
+        page(text: "Inside the chest is the Jewel Symal.");
+        option(text: "Identify it.", check: ability, ability: Intelligence, dc: 10) {
+            popup {                                         // @536.4,-105.599945
+                page(text: "The Jewel Symal is reknowned for its power of protection against magic (Deflect Magic).");
+                option(text: "Take it.") {
+                    goto _applyStatusEffects1;
+                }
+                option(text: "Leave it.") {
+                    end;
+                }
+            }
+        } else {
+            popup {                                         // @535.6095,294.288849
+                page(text: "You accidentally activate it.");
+            }
+            goto _applyStatusEffects1;
+        }
+        option(text: "Take it.") {
+            goto _applyStatusEffects1;
+        }
+        option(text: "Leave it.") {
+            end;
+        }
+    }
+
+    _applyStatusEffects1: {
+        applyStatusEffects(effects: [DeflectSpell], actors: [HeroMain], duration: rounds, rounds: 9); // @776,46
+        playVfx(vfx: VFXD_CharacterLevelUp, actor: InteractingPiece, waitForFinish: true); // @1024,46
+        playPieceAnimation(timeline: PTL_SpellNonProjectile, actor: InteractedPiece); // @1272,46
+        wait(seconds: 0.2);                                 // @1520,46
+        despawnPiece(actor: InteractedPiece, vfx: VFXD_Impact_SmokeBomb); // @1768,46
+        end;
+    }
+}
+
+encounter interaction2 on interact() {                      // @44,46
+
+    popup {                                                 // @293.600037,48.0000076
+        page(text: "You found a Ful bomb.");
+        option(text: "Take it.") {
+            giveCard(cards: [Fireball]);                    // @541.600037,48.0000076
+            playPieceAnimation(timeline: PTL_SpellNonProjectile, actor: InteractedPiece); // @781.6001,50.0000534
+            wait(seconds: 0.2);                             // @1029.6001,50.0000534
+            despawnPiece(actor: InteractedPiece, vfx: VFXD_Impact_SmokeBomb); // @1277.6001,50.0000534
+            end;
+        }
+        option(text: "Leave it.") {
+            end;
+        }
+    }
+}
+
+encounter interaction3 on interact() {                      // @44,46
+
+    popup {                                                 // @347.2,53.6000137
+        page(text: "You found a magical box.");
+        option(text: "Take it.") {
+            giveCard(cards: [HoldMonster]);                 // @595.2,53.6000137
+            playPieceAnimation(timeline: PTL_SpellNonProjectile, actor: InteractedPiece); // @835.2001,55.60006
+            wait(seconds: 0.2);                             // @1083.20007,55.60006
+            despawnPiece(actor: InteractedPiece, vfx: VFXD_Impact_SmokeBomb); // @1331.20007,55.60006
+            end;
+        }
+        option(text: "Leave it.") {
+            end;
+        }
+    }
+}
+
+encounter interaction4 on interact() {                      // @44,46
+
+    popup {                                                 // @302.400024,202.799957
+        page(text: "Inside the chest is the Mace of Order.");
+        option(text: "Identify it.", check: ability, ability: Intelligence, dc: 10) {
+            popup {                                         // @546.800049,51.2000122
+                page(text: "The Mace of Order is a powerful weapon that enhances the strength of the wielder.");
+                option(text: "Take it.") {
+                    goto _applyStatusEffects3;
+                }
+                option(text: "Leave it.") {
+                    end;
+                }
+            }
+        } else {
+            popup {                                         // @546.0095,259.088837
+                page(text: "You're not really sure, but you know this is no normal mace.");
+                option(text: "Take it.") {
+                    goto _applyStatusEffects3;
+                }
+                option(text: "Leave it.") {
+                    end;
+                }
+            }
+        }
+        option(text: "Take it.") {
+            goto _applyStatusEffects3;
+        }
+        option(text: "Leave it.") {
+            end;
+        }
+    }
+
+    _applyStatusEffects3: {
+        applyStatusEffects(effects: [Strength], actors: [HeroMain], duration: indefinite); // @550.3999,464.799927
+        playVfx(vfx: VFXD_CharacterLevelUp, actor: InteractingPiece, waitForFinish: true); // @798.3999,464.799927
+        playPieceAnimation(timeline: PTL_SpellNonProjectile, actor: InteractedPiece); // @1046.3999,464.799927
+        wait(seconds: 0.2);                                 // @1294.3999,464.799927
+        despawnPiece(actor: InteractedPiece, vfx: VFXD_Impact_SmokeBomb); // @1542.3999,464.799927
+        end;
+    }
+}
+
+encounter event_3 "Lucky" on tileEntered(round: 1, tiles: [[36, 23]]) { // @44,46
+
+    popup {                                                 // @292,46
+        page(text: "On the floor is a lucky rabbit's foot on a chain. You pick it up.");
+    }
+    applyStatusEffects(effects: [UncannyDodge], actors: [HeroMain]); // @540,46
+    end;
+}
+
+encounter event_4 "Solid Key" on tileEntered(round: 1, tiles: [[15, 12]]) { // @44,46
+
+    popup {                                                 // @292,46
+        page(text: "You found a skeleton key.");
+    }
+    flags(set: [flag_169]);                                 // @540,46
+    applyStatusEffects(effects: [QuestKeyHolder], actors: [HeroMain], duration: indefinite); // @788,46
+    end;
+}
+
+encounter interaction5 on interact() {                      // @44,46
+
+    popup {                                                 // @292,46
+        page(text: "There is a lever here.");
+        option(text: "Check for traps.", check: ability, ability: Wisdom, dc: 10, requires: card, cards: [Stealth], cardCheck: All, cardPresence: Present, cardOwner: Hero, showWhenLocked: false) {
+            popup {                                         // @540,46
+                page(text: "It seems safe.");
+                option(text: "Pull it.") {
+                    goto _popup3;
+                }
+                option(text: "Leave it.") {
+                    end;
+                }
+            }
+        } else {
+            popup {                                         // @540,249.070862
+                page(text: "It's hard to say....");
+                option(text: "Pull it.") {
+                    goto _popup3;
+                }
+                option(text: "Leave it.") {
+                    end;
+                }
+            }
+        }
+        option(text: "Pull it.") {
+            goto _popup3;
+        }
+        option(text: "Leave it.") {
+            end;
+        }
+    }
+
+    _popup3: {
+        popup {                                             // @791.3557,155.355728
+            page(text: "The top of each tower emits a snapping sound, one after another.");
+        }
+        despawnPiece(actor: Sentry6, vfx: VFXD_SmokeBomb_Impact_Small); // @1039.35571,155.355728
+        wait(seconds: 0.5);                                 // @1287.35571,155.355728
+        despawnPiece(actor: Sentry5, vfx: VFXD_SmokeBomb_Impact_Small); // @1040.47632,306.484833
+        wait(seconds: 0.5);                                 // @1288.47632,306.484833
+        despawnPiece(actor: Sentry4, vfx: VFXD_SmokeBomb_Impact_Small); // @1040.47632,457.8216
+        wait(seconds: 0.5);                                 // @1288.47632,457.8216
+        despawnPiece(actor: Sentry3, vfx: VFXD_SmokeBomb_Impact_Small); // @1045.81775,610.938965
+        wait(seconds: 0.5);                                 // @1293.81775,610.938965
+        despawnPiece(actor: Sentry2, vfx: VFXD_SmokeBomb_Impact_Small); // @1036.91553,774.738647
+        wait(seconds: 0.5);                                 // @1284.91553,774.738647
+        despawnPiece(actor: Sentry1, vfx: VFXD_SmokeBomb_Impact_Small); // @1038.69592,917.1733
+        end;
+    }
+}
+
+encounter interaction6 on interact() {                      // @44,46
+
+    popup {                                                 // @292,46
+        page(text: "A skeleton key is needed to unlock this door.");
+        option(text: "Listen through the door.", check: ability, ability: Wisdom, dc: 10, requires: card, cards: [Stealth], cardCheck: All, cardPresence: Present, cardOwner: Hero, showWhenLocked: false) {
+            if flags(flags: [flag_170]) goto _popup5;       // @540,46
+            popup {                                         // @789.340637,-67.95438
+                page(text: "The faint clattering of bone and metal tells you there are skeletons beyond this door.");
+            }
+            goto _flags3;
+        } else {
+            if flags(flags: [flag_170]) goto _popup5;       // @542.4,174.400024
+            popup {                                         // @790.4,127.386246
+                page(text: "It sounds safe to proceed.");
+            }
+            goto _flags3;
+        }
+        option(text: "Pick the lock.", check: ability, ability: Dexterity, dc: 19, requires: card, cards: [Stealth], cardCheck: All, cardPresence: Present, cardOwner: Hero, showWhenLocked: false) {
+            if flags(flags: [flag_171]) goto _popup5;       // @546.5858,307.925262
+            popup {                                         // @794.5858,321.38623
+                page(text: "You picked the lock!");
+            }
+            flags(set: [flag_171]);                         // @1042.58582,321.38623
+            despawnPiece(actor: InteractedPiece);           // @1290.58582,321.38623
+            end;
+        } else {
+            if flags(flags: [flag_171]) goto _popup5;       // @549.092346,444.832764
+            popup {                                         // @797.092346,515.3862
+                page(text: "This lock is too difficult to bypass.");
+            }
+            flags(set: [flag_171]);                         // @1049.70557,525.1537
+            end;
+        }
+        option(text: "Open it.", requires: flags, flags: [flag_169], flagCheck: All, flagState: Set, showWhenLocked: false) {
+            popup {                                         // @548,720
+                page(text: "You use the skeleton key, which vanishes in the lock. The door blows open.");
+            }
+            despawnPiece(actor: InteractedPiece, vfx: VFXD_GustOfWind); // @796,720
+            flags(unset: [flag_169]);                       // @1057.10876,720
+            openDoor(at: [33, 18]);                         // @1329.40613,719.1414
+            end;
+        }
+        option(text: "Leave it.") {
+            end;
+        }
+    }
+
+    _popup5: {
+        popup {                                             // @1040.49158,132.420349
+            page(text: "It's the same as before.");
+        }
+        end;
+    }
+
+    _flags3: {
+        flags(set: [flag_170]);                             // @1034.65942,-66.61372
+        end;
+    }
+}
+
+encounter interaction7 on interact() {                      // @44,46
+
+    popup {                                                 // @292,46
+        page(text: "You find a single potion of magic.");
+        option(text: "Take it.") {
+            giveCard(cards: [PotionOfMagic]);               // @540,46
+            playPieceAnimation(timeline: PTL_SpellNonProjectile, actor: InteractedPiece); // @788,46
+            wait(seconds: 0.2);                             // @1036,46
+            despawnPiece(actor: InteractedPiece, vfx: VFXD_Impact_SmokeBomb); // @1284,46
+            end;
+        }
+        option(text: "Leave it.") {
+            end;
+        }
+    }
+}
+
+encounter interaction8 on interact() {                      // @44,46
+
+    popup {                                                 // @302.400024,50.7999573
+        page(text: "Inside the chest is the Staff Of Manar.");
+        option(text: "Identify it.", check: ability, ability: Intelligence, dc: 10) {
+            popup {                                         // @546.800049,-100.799988
+                page(text: "The Staff of Manar produces a Fire Shield on whomever weilds it.");
+                option(text: "Take it.") {
+                    goto _applyStatusEffects3;
+                }
+                option(text: "Leave it.") {
+                    end;
+                }
+            }
+        } else {
+            popup {                                         // @546.0095,107.088837
+                page(text: "It's part of a loom, maybe.");
+                option(text: "Take it.") {
+                    goto _applyStatusEffects3;
+                }
+                option(text: "Leave it.") {
+                    end;
+                }
+            }
+        }
+        option(text: "Take it.") {
+            goto _applyStatusEffects3;
+        }
+        option(text: "Leave it.") {
+            end;
+        }
+    }
+
+    _applyStatusEffects3: {
+        applyStatusEffects(effects: [FireShield], actors: [HeroMain], duration: indefinite); // @550.3999,312.799927
+        playVfx(vfx: VFXD_FireShield_Start, actor: InteractingPiece, waitForFinish: true); // @798.3999,312.799927
+        playPieceAnimation(timeline: PTL_SpellNonProjectile, actor: InteractedPiece); // @1046.3999,312.799927
+        wait(seconds: 0.2);                                 // @1294.3999,312.799927
+        despawnPiece(actor: InteractedPiece, vfx: VFXD_Impact_SmokeBomb); // @1542.3999,312.799927
+        end;
+    }
+}
+
+encounter interaction9 on interact() {                      // @44,46
+
+    popup {                                                 // @297.600037,44.0000076
+        page(text: "You find a single potion of speed.");
+        option(text: "Take it.") {
+            giveCard(cards: [PotionOfSpeed]);               // @545.600037,44.0000076
+            playPieceAnimation(timeline: PTL_SpellNonProjectile, actor: InteractedPiece); // @793.600037,44.0000076
+            wait(seconds: 0.2);                             // @1041.6001,44.0000076
+            despawnPiece(actor: InteractedPiece, vfx: VFXD_Impact_SmokeBomb); // @1289.6001,44.0000076
+            end;
+        }
+        option(text: "Leave it.") {
+            end;
+        }
+    }
+}
+
+encounter interaction10 on interact() {                     // @44,46
+
+    popup {                                                 // @328.8,56.0000076
+        page(text: "You find a single potion of strength.");
+        option(text: "Take it.") {
+            giveCard(cards: [PotionOfStrength]);            // @576.8,56.0000076
+            playPieceAnimation(timeline: PTL_SpellNonProjectile, actor: InteractedPiece); // @824.8,56.0000076
+            wait(seconds: 0.2);                             // @1072.8,56.0000076
+            despawnPiece(actor: InteractedPiece, vfx: VFXD_Impact_SmokeBomb); // @1320.8,56.0000076
+            end;
+        }
+        option(text: "Leave it.") {
+            end;
+        }
+    }
+}
+
+encounter event_5 "Giggler Generator" on tileEntered(round: 1, tiles: [[15, 37], [14, 37], [13, 37], [12, 36], [13, 36], [14, 36], [15, 36], [16, 36], [17, 36], [18, 36], [18, 37], [17, 37], [16, 37], [17, 35], [16, 35], [15, 35], [14, 35], [13, 35], [12, 35], [11, 35], [11, 34], [12, 34], [13, 34], [14, 34], [15, 34]]) { // @44,46
+
+    spawnPiece {                                            // @292,46
+        spawn(id: Giggler3, piece: piece_57, at: [16, 26], facing: fixed, rotation: 225);
+    }
+    end;
+}
+
+encounter event_6 "Giant Skeleton Ambush" on tileEntered(round: 1, tiles: [[21, 10], [22, 10], [21, 9], [22, 9], [23, 9], [24, 9], [25, 9], [26, 9], [27, 9], [28, 9], [29, 9], [21, 8], [22, 8], [23, 8], [24, 8], [25, 8], [26, 8], [27, 8], [28, 8], [29, 8], [21, 7], [22, 7], [23, 7], [24, 7], [25, 7], [26, 7], [27, 7], [28, 7], [29, 7], [21, 6], [22, 6], [23, 6], [24, 6], [25, 6], [26, 6], [27, 6], [28, 6], [29, 6], [21, 5], [22, 5], [23, 5], [24, 5], [22, 4], [23, 4], [23, 3]]) { // @44,46
+
+    spawnPiece(spawnDelay: 0.5) {                           // @292,46
+        spawn(piece: piece_58, at: [19, 13], facing: fixed, rotation: 225);
+        spawn(piece: piece_58, at: [28, 14], facing: fixed, rotation: 180);
+        spawn(piece: piece_58, at: [7, 9], facing: fixed, rotation: 90);
+    }
+    end;
+}
+
+encounter event_7 "False Door" on tileEntered(round: 1, tiles: [[28, 32]]) { // @44,46
+
+    popup {                                                 // @292,46
+        page(text: "This door has been walled up. A magical glyph flares up in front of you.");
+        option(text: "Deactivate the glyph.", check: ability, ability: Intelligence, dc: 15) {
+            goto _popup5;
+        } else {
+            goto _spawnTileEffect2;
+        }
+        option(text: "Cast a counterspell to neutralize it.", requires: card, cards: [GlyphOfWarding], cardCheck: All, cardPresence: Present, cardOwner: Hero, showWhenLocked: false) {
+            playVfx(vfx: VFXD_Impact_CounterSpell, at: tile, tile: [28, 32]); // @292.4867,458.067352
+            removeCard(cards: [GlyphOfWarding]);            // @292.19278,591.717
+            goto _popup5;
+        }
+        option(text: "Leap away.", check: ability, ability: Dexterity, dc: 12) {
+            movePieces(teleport: true) {                    // @542.4751,371.4377
+                move(actorId: HeroMain, at: [[30, 32]]);
+            }
+            goto _spawnTileEffect2;
+        } else {
+            goto _spawnTileEffect2;
+        }
+        option(text: "Slam the door.", check: ability, ability: Strength, dc: 10) {
+            popup {                                         // @543.7127,507.890076
+                page(text: "It seems you didn't affect the glyph at all.");
+            }
+            closeDoor(at: [27, 32]);                        // @786.1878,509.724976
+            goto _spawnTileEffect2;
+        } else {
+            end;
+        }
+    }
+
+    _popup5: {
+        popup {                                             // @539.9999,47.19532
+            page(text: "The glyph fades, leaving nothing but stone behind.");
+        }
+        end;
+    }
+
+    _spawnTileEffect2: {
+        spawnTileEffect(tileEffect: GlyphOfWarding) {       // @776.3752,235.347687
+            tile(at: [28, 32]);
+        }
+        end;
+    }
+}
+
+encounter interaction11 on interact() {                     // @44,46
+
+    giveCard(cards: [PotionOfFireImmunity], target: AllHeroes); // @292,46
+    end;
+}
+
+encounter event_8 "Scrolls" on tileEntered(round: 1, tiles: [[26, 37]]) { // @44,46
+
+    popup {                                                 // @292,46
+        page(text: "It looks like someone missed these scrolls on top of the shelf. Now, what do we have here...");
+        option(text: "Peruse the scrolls.", check: ability, ability: Intelligence, dc: 15) {
+            popup {                                         // @540,46
+                page(text: "You found some alchemical formulae for the four basic potions of enhancement. Not useful now, but maybe worth something to someone.");
+            }
+            giveGold(amount: 250);                          // @788,46
+            end;
+        } else {
+            popup {                                         // @541.5316,231.756287
+                page(text: "It's like a different language. You don't make any sense of the scratchings.");
+            }
+            end;
+        }
+        option(text: "Leave them.") {
+            end;
+        }
+    }
+}
+
+encounter event_9 "Piercer 1" on tileEntered(round: 1, tiles: [[17, 25], [17, 26], [16, 26], [16, 27], [17, 27], [16, 25], [15, 25], [15, 26], [18, 26], [16, 24], [14, 26]]) { // @44,46
+
+    parallel {                                              // @45.063858,188.429108
+        lane {
+            playVfx(vfx: VFXD_Tile_RockFall1, at: tile, tile: [16, 27]); // @291.770935,229.58606
+        }
+        lane {
+            playVfx(vfx: VFXD_Tile_RockFall1, at: tile, tile: [17, 26]); // @293.371063,360.878845
+        }
+        lane {
+            playVfx(vfx: VFXD_Tile_RockFall1, at: tile, tile: [16, 25]); // @294.9711,492.078857
+        }
+        lane {
+            playVfx(vfx: VFXD_Tile_RockFall1, at: tile, tile: [15, 26]); // @295.7711,622.4789
+        }
+    }
+    popup {                                                 // @292,46
+        page(text: "Stalactite-shaped creatures drop around you from the ceiling. These piercers are no longer a threat, and squirm around looking for their meal.");
+    }
+    end;
+}
+
+encounter event_10 "Piercer 2" on tileEntered(round: 1, tiles: [[22, 23], [22, 22], [21, 23], [23, 23], [23, 21], [24, 22], [23, 25], [23, 24], [24, 24], [22, 24], [24, 23], [25, 23]]) { // @44,46
+
+    parallel {                                              // @286.400024,49.62912
+        lane {
+            playVfx(vfx: VFXD_Tile_RockFall1, at: tile, tile: [23, 24]); // @533.1071,90.78607
+        }
+        lane {
+            playVfx(vfx: VFXD_Tile_RockFall1, at: tile, tile: [24, 23]); // @534.7072,222.078857
+        }
+        lane {
+            playVfx(vfx: VFXD_Tile_RockFall1, at: tile, tile: [23, 23]); // @536.307251,353.2789
+        }
+        lane {
+            playVfx(vfx: VFXD_Tile_RockFall1, at: tile, tile: [22, 23]); // @537.107239,483.678925
+        }
+    }
+    popup {                                                 // @533.3362,-92.79998
+        page(text: "Stalactite-shaped creatures drop around you from the ceiling. These piercers are no longer a threat, and squirm around looking for their meal.");
+    }
+    end;
+}
+
+encounter event_11 "Piercer 3" on tileEntered(round: 1, tiles: [[18, 18], [17, 17], [17, 18], [16, 18], [16, 19], [16, 20], [19, 14], [20, 14], [21, 14], [18, 14], [18, 17]]) { // @44,46
+
+    parallel {                                              // @298.4001,47.2290955
+        lane {
+            playVfx(vfx: VFXD_Tile_RockFall1, at: tile, tile: [17, 18]); // @545.1072,88.38605
+        }
+        lane {
+            playVfx(vfx: VFXD_Tile_RockFall1, at: tile, tile: [18, 17]); // @546.7073,219.678833
+        }
+        lane {
+            playVfx(vfx: VFXD_Tile_RockFall1, at: tile, tile: [19, 14]); // @548.3074,350.8788
+        }
+        lane {
+            playVfx(vfx: VFXD_Tile_RockFall1, at: tile, tile: [20, 14]); // @549.1073,481.278839
+        }
+    }
+    popup {                                                 // @545.336243,-95.20001
+        page(text: "Stalactite-shaped creatures drop around you from the ceiling. These piercers are no longer a threat, and squirm around looking for their meal.");
+    }
+    end;
+}
+
+encounter event_12 "Piercer 4" on tileEntered(round: 1, tiles: [[7, 9], [7, 10], [7, 11], [7, 12], [8, 11], [8, 10], [8, 9], [6, 9], [6, 11], [6, 10], [5, 10], [9, 10]]) { // @44,46
+
+    parallel {                                              // @296.800049,48.0291
+        lane {
+            playVfx(vfx: VFXD_Tile_RockFall1, at: tile, tile: [7, 9]); // @543.507141,89.18605
+        }
+        lane {
+            playVfx(vfx: VFXD_Tile_RockFall1, at: tile, tile: [8, 10]); // @545.1073,220.478836
+        }
+        lane {
+            playVfx(vfx: VFXD_Tile_RockFall1, at: tile, tile: [6, 10]); // @546.7073,351.678833
+        }
+        lane {
+            playVfx(vfx: VFXD_Tile_RockFall1, at: tile, tile: [7, 11]); // @547.5073,482.078857
+        }
+    }
+    popup {                                                 // @543.7362,-94.4
+        page(text: "Stalactite-shaped creatures drop around you from the ceiling. These piercers are no longer a threat, and squirm around looking for their meal.");
+    }
+    end;
+}

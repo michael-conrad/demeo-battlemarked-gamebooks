@@ -1,0 +1,1254 @@
+encounter event_3 "Step Puzzle Sign" on tileEntered(round: 1, tiles: [[18, 21], [17, 21], [16, 21]], letterbox: false) { // @44,46
+
+    popup {                                                 // @292,46
+        page(text: "Words etched by this door read:\n\n\"Find what is needed.\n Burn what is not.\"");
+    }
+    end;
+}
+
+encounter event_1 "Step Puzzle 1" on tileEntered(round: 1, tiles: [[15, 23]]) { // @44,46
+
+    playVfx(vfx: VFXD_Status_Torch_Looping, at: tile, tile: [15, 23]); // @292,-96
+    flags(set: [flag_118]);                                 // @540,-96
+    spawnTileEffect(tileEffect: Fire) {                     // @292,46
+        tile(at: [14, 23]);
+        tile(at: [15, 24]);
+        tile(at: [16, 23]);
+    }
+    wait(seconds: 0.1);                                     // @540,46
+    spawnTileEffect(tileEffect: Fire) {                     // @290.519073,190.234
+        tile(at: [13, 23]);
+        tile(at: [15, 25]);
+        tile(at: [17, 23]);
+    }
+    wait(seconds: 0.1);                                     // @545.548,190.233963
+    spawnTileEffect(tileEffect: Fire) {                     // @294.427551,336.802246
+        tile(at: [15, 26]);
+        tile(at: [18, 23]);
+    }
+    wait(seconds: 0.1);                                     // @542.427551,336.802246
+    spawnTileEffect(tileEffect: Fire) {                     // @293.894,483.917572
+        tile(at: [19, 23]);
+        tile(at: [15, 27]);
+    }
+    wait(seconds: 0.1);                                     // @541.894043,483.917572
+    spawnTileEffect(tileEffect: Fire) {                     // @293.448059,637.227356
+        tile(at: [20, 23]);
+        tile(at: [15, 28]);
+    }
+    wait(seconds: 0.1);                                     // @542.8812,638.4207
+    spawnTileEffect(tileEffect: Fire) {                     // @287.480743,797.1508
+        tile(at: [21, 23]);
+        tile(at: [15, 29]);
+    }
+    wait(seconds: 0.1);                                     // @545.268066,797.1508
+    spawnTileEffect(tileEffect: Fire) {                     // @288.674255,964.235168
+        tile(at: [22, 23]);
+        tile(at: [15, 30]);
+    }
+    wait(seconds: 0.1);                                     // @545.2682,970.202454
+    spawnTileEffect(tileEffect: Fire) {                     // @295.835083,1116.99792
+        tile(at: [15, 31]);
+    }
+    wait(seconds: 0.1);                                     // @547.654968,1127.73914
+    spawnTileEffect(tileEffect: Fire) {                     // @293.448151,1285.27588
+        tile(at: [15, 32]);
+    }
+    triggerEncounter(target: event_12);                     // @541.4481,1285.27588
+    end;
+}
+
+encounter event_2 "Step Puzzle 2" on tileEntered(round: 1, tiles: [[13, 24]]) { // @44,46
+
+    playVfx(vfx: VFXD_Status_Torch_Looping, at: tile, tile: [13, 24]); // @291.5502,-112.139008
+    flags(set: [flag_120]);                                 // @539.5502,-112.139008
+    spawnTileEffect(tileEffect: Fire) {                     // @294.399933,45.6000137
+        tile(at: [13, 23]);
+        tile(at: [14, 24]);
+        tile(at: [13, 25]);
+    }
+    wait(seconds: 0.1);                                     // @542.3999,45.6000137
+    spawnTileEffect(tileEffect: Fire) {                     // @294.4,184.799988
+        tile(at: [15, 24]);
+        tile(at: [13, 26]);
+    }
+    wait(seconds: 0.1);                                     // @542.399963,184.799988
+    spawnTileEffect(tileEffect: Fire) {                     // @299.199951,328.8
+        tile(at: [16, 24]);
+        tile(at: [13, 27]);
+    }
+    wait(seconds: 0.1);                                     // @547.199951,328.8
+    spawnTileEffect(tileEffect: Fire) {                     // @293.199951,488.8
+        tile(at: [17, 24]);
+        tile(at: [13, 28]);
+    }
+    wait(seconds: 0.1);                                     // @541.199951,488.8
+    spawnTileEffect(tileEffect: Fire) {                     // @293.199951,646.8
+        tile(at: [18, 24]);
+        tile(at: [13, 29]);
+    }
+    wait(seconds: 0.1);                                     // @541.199951,646.8
+    spawnTileEffect(tileEffect: Fire) {                     // @287.199951,818.8
+        tile(at: [19, 24]);
+        tile(at: [13, 30]);
+    }
+    wait(seconds: 0.1);                                     // @535.199951,818.8
+    spawnTileEffect(tileEffect: Fire) {                     // @291.199951,980.799866
+        tile(at: [20, 24]);
+        tile(at: [13, 31]);
+    }
+    wait(seconds: 0.1);                                     // @539.199951,980.799866
+    spawnTileEffect(tileEffect: Fire) {                     // @293.199951,1124.79993
+        tile(at: [21, 24]);
+        tile(at: [13, 32]);
+    }
+    wait(seconds: 0.1);                                     // @541.199951,1124.79993
+    spawnTileEffect(tileEffect: Fire) {                     // @289.199951,1270.8
+        tile(at: [22, 24]);
+    }
+    triggerEncounter(target: event_12);                     // @552.453735,1290.42676
+    end;
+}
+
+encounter event_4 "Step Puzzle 3" on tileEntered(round: 1, tiles: [[17, 25]]) { // @44,46
+
+    playVfx(vfx: VFXD_Status_Torch_Looping, at: tile, tile: [17, 25]); // @284.3539,-103.254364
+    flags(set: [flag_121]);                                 // @532.353943,-103.254364
+    spawnTileEffect(tileEffect: Fire) {                     // @289.6,45.6
+        tile(at: [17, 24]);
+        tile(at: [16, 25]);
+        tile(at: [17, 26]);
+        tile(at: [18, 25]);
+    }
+    wait(seconds: 0.1);                                     // @537.6,45.6
+    spawnTileEffect(tileEffect: Fire) {                     // @289.199951,210.799988
+        tile(at: [17, 23]);
+        tile(at: [15, 25]);
+        tile(at: [17, 27]);
+        tile(at: [19, 25]);
+    }
+    wait(seconds: 0.1);                                     // @537.199951,210.799988
+    spawnTileEffect(tileEffect: Fire) {                     // @287.199951,368.799927
+        tile(at: [20, 25]);
+        tile(at: [17, 28]);
+        tile(at: [14, 25]);
+    }
+    wait(seconds: 0.1);                                     // @535.199951,368.799927
+    spawnTileEffect(tileEffect: Fire) {                     // @289.199951,530.7999
+        tile(at: [21, 25]);
+        tile(at: [17, 29]);
+        tile(at: [13, 25]);
+    }
+    wait(seconds: 0.1);                                     // @537.199951,530.7999
+    spawnTileEffect(tileEffect: Fire) {                     // @289.199951,684.7999
+        tile(at: [22, 25]);
+        tile(at: [17, 30]);
+    }
+    wait(seconds: 0.1);                                     // @537.199951,684.7999
+    spawnTileEffect(tileEffect: Fire) {                     // @289.199951,840.7998
+        tile(at: [17, 31]);
+    }
+    wait(seconds: 0.1);                                     // @537.199951,840.7998
+    spawnTileEffect(tileEffect: Fire) {                     // @289.199951,986.7998
+        tile(at: [17, 32]);
+    }
+    triggerEncounter(target: event_12);                     // @535.6,995.999939
+    end;
+}
+
+encounter event_5 "Step Puzzle 4" on tileEntered(round: 1, tiles: [[18, 26]]) { // @44,46
+
+    playVfx(vfx: VFXD_Status_Torch_Looping, at: tile, tile: [18, 26]); // @293.560822,-109.413994
+    flags(set: [flag_122]);                                 // @541.5608,-109.413994
+    spawnTileEffect(tileEffect: Fire) {                     // @292.000031,44.7999954
+        tile(at: [19, 26]);
+        tile(at: [18, 27]);
+        tile(at: [17, 26]);
+        tile(at: [18, 25]);
+    }
+    wait(seconds: 0.1);                                     // @540,44.7999954
+    spawnTileEffect(tileEffect: Fire) {                     // @292.800018,191.199951
+        tile(at: [20, 26]);
+        tile(at: [18, 28]);
+        tile(at: [16, 26]);
+        tile(at: [18, 24]);
+    }
+    wait(seconds: 0.1);                                     // @540.8,191.199951
+    spawnTileEffect(tileEffect: Fire) {                     // @294.400024,337.599976
+        tile(at: [21, 26]);
+        tile(at: [18, 29]);
+        tile(at: [15, 26]);
+        tile(at: [18, 23]);
+    }
+    wait(seconds: 0.1);                                     // @542.4,337.599976
+    spawnTileEffect(tileEffect: Fire) {                     // @296.9417,478.996521
+        tile(at: [22, 26]);
+        tile(at: [18, 30]);
+        tile(at: [14, 26]);
+    }
+    wait(seconds: 0.1);                                     // @544.9417,478.996521
+    spawnTileEffect(tileEffect: Fire) {                     // @298.399475,629.139038
+        tile(at: [18, 31]);
+        tile(at: [13, 26]);
+    }
+    wait(seconds: 0.1);                                     // @546.3994,629.139038
+    spawnTileEffect(tileEffect: Fire) {                     // @301.314728,777.077759
+        tile(at: [18, 32]);
+    }
+    triggerEncounter(target: event_12);                     // @552.7999,778.399963
+    end;
+}
+
+encounter event_6 "Step Puzzle 5" on tileEntered(round: 1, tiles: [[21, 27]]) { // @44,46
+
+    playVfx(vfx: VFXD_Status_Torch_Looping, at: tile, tile: [21, 27]); // @274.7118,-132.173767
+    flags(set: [flag_123]);                                 // @522.7118,-132.173767
+    spawnTileEffect(tileEffect: Fire) {                     // @291.199982,50.4
+        tile(at: [22, 27]);
+        tile(at: [21, 28]);
+        tile(at: [20, 27]);
+        tile(at: [21, 26]);
+    }
+    wait(seconds: 0.1);                                     // @539.199951,50.4
+    spawnTileEffect(tileEffect: Fire) {                     // @293.600037,196
+        tile(at: [21, 29]);
+        tile(at: [19, 27]);
+        tile(at: [21, 25]);
+    }
+    wait(seconds: 0.1);                                     // @541.6,196
+    spawnTileEffect(tileEffect: Fire) {                     // @294.913574,347.247223
+        tile(at: [21, 30]);
+        tile(at: [18, 27]);
+        tile(at: [21, 24]);
+    }
+    wait(seconds: 0.1);                                     // @542.9135,347.247223
+    spawnTileEffect(tileEffect: Fire) {                     // @298.1875,499.7963
+        tile(at: [21, 31]);
+        tile(at: [17, 27]);
+        tile(at: [21, 23]);
+    }
+    wait(seconds: 0.1);                                     // @546.187439,499.7963
+    spawnTileEffect(tileEffect: Fire) {                     // @298.134033,650.9956
+        tile(at: [21, 32]);
+        tile(at: [16, 27]);
+    }
+    wait(seconds: 0.1);                                     // @546.134,650.9956
+    spawnTileEffect(tileEffect: Fire) {                     // @298.133972,796.7651
+        tile(at: [15, 27]);
+    }
+    wait(seconds: 0.1);                                     // @546.1339,796.7651
+    spawnTileEffect(tileEffect: Fire) {                     // @303.964722,941.076965
+        tile(at: [14, 27]);
+    }
+    wait(seconds: 0.1);                                     // @551.9647,941.076965
+    spawnTileEffect(tileEffect: Fire) {                     // @299.591736,1094.13489
+        tile(at: [13, 27]);
+    }
+    triggerEncounter(target: event_12);                     // @549.9272,1097.68164
+    end;
+}
+
+encounter event_7 "Step Puzzle 6" on tileEntered(round: 1, tiles: [[22, 28]]) { // @44,46
+
+    playVfx(vfx: VFXD_Status_Torch_Looping, at: tile, tile: [22, 28]); // @298.0819,-118.572083
+    flags(set: [flag_124]);                                 // @546.0819,-118.572083
+    spawnTileEffect(tileEffect: Fire) {                     // @297.6,49.6000137
+        tile(at: [22, 27]);
+        tile(at: [21, 28]);
+        tile(at: [22, 29]);
+    }
+    wait(seconds: 0.1);                                     // @545.6,49.6000137
+    spawnTileEffect(tileEffect: Fire) {                     // @299.999969,195.999969
+        tile(at: [22, 26]);
+        tile(at: [20, 28]);
+        tile(at: [22, 30]);
+    }
+    wait(seconds: 0.1);                                     // @547.999939,195.999969
+    spawnTileEffect(tileEffect: Fire) {                     // @305.219116,342.296753
+        tile(at: [22, 25]);
+        tile(at: [19, 28]);
+        tile(at: [22, 31]);
+    }
+    wait(seconds: 0.1);                                     // @553.2191,342.296753
+    spawnTileEffect(tileEffect: Fire) {                     // @306.845245,488.093536
+        tile(at: [22, 24]);
+        tile(at: [18, 28]);
+        tile(at: [22, 32]);
+    }
+    wait(seconds: 0.1);                                     // @554.8452,488.093536
+    spawnTileEffect(tileEffect: Fire) {                     // @309.232117,636.0826
+        tile(at: [22, 23]);
+        tile(at: [17, 28]);
+    }
+    wait(seconds: 0.1);                                     // @557.2321,636.0826
+    spawnTileEffect(tileEffect: Fire) {                     // @310.425537,790.0389
+        tile(at: [16, 28]);
+    }
+    wait(seconds: 0.1);                                     // @558.425537,790.0389
+    spawnTileEffect(tileEffect: Fire) {                     // @312.8125,929.6736
+        tile(at: [15, 28]);
+    }
+    wait(seconds: 0.1);                                     // @560.8125,929.6736
+    spawnTileEffect(tileEffect: Fire) {                     // @309.232147,1068.11487
+        tile(at: [14, 28]);
+    }
+    wait(seconds: 0.1);                                     // @557.2321,1068.11487
+    spawnTileEffect(tileEffect: Fire) {                     // @316.392944,1212.52356
+        tile(at: [13, 28]);
+    }
+    triggerEncounter(target: event_12);                     // @563.8119,1216.17273
+    end;
+}
+
+encounter event_8 "Step Puzzle 7" on tileEntered(round: 1, tiles: [[20, 29]]) { // @44,46
+
+    playVfx(vfx: VFXD_Status_Torch_Looping, at: tile, tile: [20, 29]); // @304.352173,-117.58902
+    flags(set: [flag_125]);                                 // @552.3522,-117.58902
+    spawnTileEffect(tileEffect: Fire) {                     // @302.4,43.1999969
+        tile(at: [21, 29]);
+        tile(at: [20, 30]);
+        tile(at: [19, 29]);
+        tile(at: [20, 28]);
+    }
+    wait(seconds: 0.1);                                     // @550.4,43.1999969
+    spawnTileEffect(tileEffect: Fire) {                     // @303.4589,198.021942
+        tile(at: [22, 29]);
+        tile(at: [20, 31]);
+        tile(at: [18, 29]);
+        tile(at: [20, 27]);
+    }
+    wait(seconds: 0.1);                                     // @551.4589,198.021942
+    spawnTileEffect(tileEffect: Fire) {                     // @307.019745,351.13913
+        tile(at: [20, 32]);
+        tile(at: [17, 29]);
+        tile(at: [20, 26]);
+    }
+    wait(seconds: 0.1);                                     // @555.0198,351.13913
+    spawnTileEffect(tileEffect: Fire) {                     // @310.580444,497.134521
+        tile(at: [16, 29]);
+        tile(at: [20, 25]);
+    }
+    wait(seconds: 0.1);                                     // @558.580444,497.134521
+    spawnTileEffect(tileEffect: Fire) {                     // @314.141357,644.910339
+        tile(at: [15, 29]);
+        tile(at: [20, 24]);
+    }
+    wait(seconds: 0.1);                                     // @562.141357,644.910339
+    spawnTileEffect(tileEffect: Fire) {                     // @314.141357,801.5885
+        tile(at: [14, 29]);
+        tile(at: [20, 23]);
+    }
+    wait(seconds: 0.1);                                     // @562.141357,801.5885
+    spawnTileEffect(tileEffect: Fire) {                     // @315.9218,963.6079
+        tile(at: [13, 29]);
+    }
+    triggerEncounter(target: event_12);                     // @562.6467,970.7999
+    end;
+}
+
+encounter event_9 "Step Puzzle 8" on tileEntered(round: 1, tiles: [[19, 30]]) { // @44,46
+
+    playVfx(vfx: VFXD_Status_Torch_Looping, at: tile, tile: [19, 30]); // @303.923218,-124.3699
+    flags(set: [flag_126]);                                 // @551.9232,-124.3699
+    spawnTileEffect(tileEffect: Fire) {                     // @303.999969,46.40001
+        tile(at: [19, 31]);
+        tile(at: [18, 30]);
+        tile(at: [19, 29]);
+        tile(at: [20, 30]);
+    }
+    wait(seconds: 0.1);                                     // @551.999939,46.40001
+    spawnTileEffect(tileEffect: Fire) {                     // @307.2,191.199951
+        tile(at: [19, 32]);
+        tile(at: [17, 30]);
+        tile(at: [19, 28]);
+        tile(at: [21, 30]);
+    }
+    wait(seconds: 0.1);                                     // @555.199951,191.199951
+    spawnTileEffect(tileEffect: Fire) {                     // @310.499634,339.484619
+        tile(at: [16, 30]);
+        tile(at: [19, 27]);
+        tile(at: [22, 30]);
+    }
+    wait(seconds: 0.1);                                     // @558.499634,339.484619
+    spawnTileEffect(tileEffect: Fire) {                     // @311.9574,498.3735
+        tile(at: [15, 30]);
+        tile(at: [19, 26]);
+    }
+    wait(seconds: 0.1);                                     // @559.9574,498.3735
+    spawnTileEffect(tileEffect: Fire) {                     // @316.3304,648.5159
+        tile(at: [14, 30]);
+        tile(at: [19, 25]);
+    }
+    wait(seconds: 0.1);                                     // @564.330444,648.5159
+    spawnTileEffect(tileEffect: Fire) {                     // @313.4151,814.693237
+        tile(at: [13, 30]);
+        tile(at: [19, 24]);
+    }
+    wait(seconds: 0.1);                                     // @561.4151,814.693237
+    spawnTileEffect(tileEffect: Fire) {                     // @311.9574,959.005066
+        tile(at: [19, 23]);
+    }
+    triggerEncounter(target: event_12);                     // @566.399963,966.7999
+    end;
+}
+
+encounter event_10 "Step Puzzle 9" on tileEntered(round: 1, tiles: [[16, 31]]) { // @44,46
+
+    playVfx(vfx: VFXD_Status_Torch_Looping, at: tile, tile: [16, 31]); // @288.4076,-102.090271
+    flags(set: [flag_127]);                                 // @536.4076,-102.090271
+    spawnTileEffect(tileEffect: Fire) {                     // @297.6,48.7999878
+        tile(at: [16, 32]);
+        tile(at: [15, 31]);
+        tile(at: [16, 30]);
+        tile(at: [17, 31]);
+    }
+    wait(seconds: 0.1);                                     // @545.6,48.7999878
+    spawnTileEffect(tileEffect: Fire) {                     // @301.2999,192.080429
+        tile(at: [14, 31]);
+        tile(at: [16, 29]);
+        tile(at: [18, 31]);
+    }
+    wait(seconds: 0.1);                                     // @549.299866,192.080429
+    spawnTileEffect(tileEffect: Fire) {                     // @305.673065,334.9345
+        tile(at: [13, 31]);
+        tile(at: [16, 28]);
+        tile(at: [19, 31]);
+    }
+    wait(seconds: 0.1);                                     // @553.673035,334.9345
+    spawnTileEffect(tileEffect: Fire) {                     // @310.046143,479.246338
+        tile(at: [16, 27]);
+        tile(at: [20, 31]);
+    }
+    wait(seconds: 0.1);                                     // @558.046143,479.246338
+    spawnTileEffect(tileEffect: Fire) {                     // @312.961517,620.642761
+        tile(at: [16, 26]);
+        tile(at: [21, 31]);
+    }
+    wait(seconds: 0.1);                                     // @560.961548,620.642761
+    spawnTileEffect(tileEffect: Fire) {                     // @304.2153,767.87
+        tile(at: [16, 25]);
+        tile(at: [22, 31]);
+    }
+    wait(seconds: 0.1);                                     // @552.215332,767.87
+    spawnTileEffect(tileEffect: Fire) {                     // @311.503754,912.1818
+        tile(at: [16, 24]);
+    }
+    wait(seconds: 0.1);                                     // @557.854065,915.301
+    spawnTileEffect(tileEffect: Fire) {                     // @314.419281,1055.03589
+        tile(at: [16, 23]);
+    }
+    triggerEncounter(target: event_12);                     // @561.547668,1062.91162
+    end;
+}
+
+encounter event_11 "Step Puzzle 10" on tileEntered(round: 1, tiles: [[14, 32]]) { // @44,46
+
+    playVfx(vfx: VFXD_Status_Torch_Looping, at: tile, tile: [14, 32]); // @290.400024,-91.9999847
+    flags(set: [flag_119]);                                 // @538.4,-91.9999847
+    spawnTileEffect(tileEffect: Fire) {                     // @292.000031,47.2000046
+        tile(at: [13, 32]);
+        tile(at: [14, 31]);
+        tile(at: [15, 32]);
+    }
+    wait(seconds: 0.1);                                     // @540,47.2000046
+    spawnTileEffect(tileEffect: Fire) {                     // @295.805054,186.054535
+        tile(at: [14, 30]);
+        tile(at: [16, 32]);
+    }
+    wait(seconds: 0.1);                                     // @543.805054,186.054535
+    spawnTileEffect(tileEffect: Fire) {                     // @302.036865,327.017944
+        tile(at: [14, 29]);
+        tile(at: [17, 32]);
+    }
+    wait(seconds: 0.1);                                     // @550.036865,327.017944
+    spawnTileEffect(tileEffect: Fire) {                     // @292.674377,470.750824
+        tile(at: [14, 28]);
+        tile(at: [18, 32]);
+    }
+    wait(seconds: 0.1);                                     // @540.6744,470.750824
+    spawnTileEffect(tileEffect: Fire) {                     // @290.674438,616.750854
+        tile(at: [14, 27]);
+        tile(at: [19, 32]);
+    }
+    wait(seconds: 0.1);                                     // @538.674438,616.750854
+    spawnTileEffect(tileEffect: Fire) {                     // @286.674377,744.750732
+        tile(at: [14, 26]);
+        tile(at: [20, 32]);
+    }
+    wait(seconds: 0.1);                                     // @534.6744,744.750732
+    spawnTileEffect(tileEffect: Fire) {                     // @298.674438,882.750732
+        tile(at: [14, 25]);
+        tile(at: [21, 32]);
+    }
+    wait(seconds: 0.1);                                     // @546.674438,882.750732
+    spawnTileEffect(tileEffect: Fire) {                     // @308.674438,1020.75073
+        tile(at: [14, 24]);
+        tile(at: [22, 32]);
+    }
+    wait(seconds: 0.1);                                     // @556.674438,1020.75073
+    spawnTileEffect(tileEffect: Fire) {                     // @306.6745,1164.75073
+        tile(at: [14, 23]);
+    }
+    triggerEncounter(target: event_12);                     // @549.0586,1173.99988
+    end;
+}
+
+encounter event_12 "Step Puzzle Check" on custom(round: 1, letterbox: false) { // @44,46
+
+    if flags(flags: [flag_118, flag_119, flag_120, flag_121, flag_127]) { // @292,46
+        removeTileEffect(tileEffect: AntiMagicField, at: tiles) { // @540,46
+            tile(at: [12, 32]);
+        }
+        despawnPiece(actor: StepPuzzle1, vfx: "VFXD_Summon Myconid Melee"); // @783.546631,46
+    }
+    if flags(flags: [flag_122, flag_123, flag_124, flag_125, flag_126]) { // @294.6391,197.018463
+        removeTileEffect(tileEffect: AntiMagicField, at: tiles) { // @542.6391,197.018463
+            tile(at: [23, 32]);
+        }
+        despawnPiece(actor: StepPuzzle2, vfx: "VFXD_Summon Myconid Melee"); // @789.902039,197.255875
+        end;
+    }
+    end;
+}
+
+encounter event_13 "Arrive" on startRound(round: 1, letterbox: false) { // @44,46
+
+    spawnTileEffect(tileEffect: Gold, amount: 10) {         // @292,46
+        tile(at: [18, 26]);
+    }
+    playVfx(vfx: VFXD_FrostmournBonfire_Blue, at: tile, tile: [6, 16]); // @540,46
+    playVfx(vfx: VFXD_FrostmournBonfire_Blue, at: tile, tile: [10, 16]); // @562.846741,75.83066
+    playVfx(vfx: VFXD_FrostmournBonfire_Blue, at: tile, tile: [6, 13]); // @599.3681,133.93277
+    playVfx(vfx: VFXD_FrostmournBonfire_Blue, at: tile, tile: [7, 13]); // @624.269,170.454056
+    playVfx(vfx: VFXD_FrostmournBonfire_Blue, at: tile, tile: [7, 14]); // @647.5098,198.674988
+    playVfx(vfx: VFXD_FrostmournBonfire_Blue, at: tile, tile: [9, 13]); // @664.110352,226.895935
+    playVfx(vfx: VFXD_FrostmournBonfire_Blue, at: tile, tile: [6, 15]); // @685.691162,255.117
+    playVfx(vfx: VFXD_FrostmournBonfire_Blue, at: tile, tile: [10, 14]); // @718.892334,288.3181
+    playVfx(vfx: VFXD_FrostmournBonfire_Blue, at: tile, tile: [11, 13]); // @745.4533,323.179352
+    playVfx(vfx: VFXD_FrostmournBonfire_Blue, at: tile, tile: [11, 15]); // @768.6941,349.740234
+    playVfx(vfx: VFXD_FrostmournBonfire_Blue, at: tile, tile: [8, 18]); // @788.6147,379.621338
+    playVfx(vfx: VFXD_FrostmournBonfire_Blue, at: tile, tile: [8, 14]); // @815.754,417.802734
+    playVfx(vfx: VFXD_FrostmournBonfire_Blue, at: tile, tile: [11, 18]); // @846.730042,454.245056
+    playVfx(vfx: VFXD_FrostmournBonfire_Blue, at: tile, tile: [10, 17]); // @865.862244,494.331726
+    playVfx(vfx: VFXD_FrostmournBonfire_Blue, at: tile, tile: [9, 18]); // @885.441162,535.5825
+    playVfx(vfx: VFXD_FrostmournBonfire_Blue, at: tile, tile: [6, 18]); // @907.1875,564.124451
+    playVfx(vfx: VFXD_FrostmournBonfire_Blue, at: tile, tile: [7, 17]); // @923.497253,594.0256
+    playVfx(vfx: VFXD_FrostmournBonfire_Blue, at: tile, tile: [8, 16]); // @954.7574,644.313843
+    playVfx(vfx: VFXD_FrostmournBonfire_Blue, at: tile, tile: [9, 15]); // @975.1445,671.496643
+    playVfx(vfx: VFXD_FrostmournBonfire_Blue, at: tile, tile: [7, 15]); // @992.8133,701.397766
+    playVfx(vfx: VFXD_FrostmournBonfire_Blue, at: tile, tile: [6, 12]); // @1018.39996,738.4
+    playVfx(vfx: VFXD_FrostmournBonfire_Blue, at: tile, tile: [11, 17]); // @1044.237,766.567749
+    playVfx(vfx: VFXD_FrostmournBonfire_Blue, at: tile, tile: [11, 17]); // @1067.66064,794.3097
+    popup {                                                 // @929.6606,46.30974
+        page(text: "The stairs end at an intersection. The side passage is labeled with a sign:\n\n\"Treasure stores\"");
+    }
+    spawnTileEffect(tileEffect: SecretTwinkle_HiddenInFoW) { // @1177.66064,46.30974
+        tile(at: [20, 11]);
+        tile(at: [30, 1]);
+        tile(at: [18, 34]);
+        tile(at: [6, 9]);
+    }
+    playVfx(vfx: VFXD_SonshaBossPortalTransformation, at: tile, tile: [37, 3]); // @1425.66064,46.30974
+    playVfx(vfx: VFXD_SonshaBossPortalTransformation, at: tile, tile: [22, 34]); // @1454.18274,135.599854
+    end;
+}
+
+encounter event_14 "Maintenance (every turn)" on repeatingRound(round: 1, every: 1, letterbox: false) { // @44,46
+
+    if flags(flags: [flag_118, flag_119, flag_120, flag_121, flag_127]) goto _conditionalFlags2; // @292,46
+    spawnTileEffect(tileEffect: AntiMagicField) {           // @540,46
+        tile(at: [12, 32]);
+    }
+    goto _conditionalFlags2;
+
+    _conditionalFlags2: {
+        if flags(flags: [flag_122, flag_123, flag_124, flag_125, flag_126]) goto end; // @294.3645,192.315781
+        spawnTileEffect(tileEffect: AntiMagicField) {       // @542.3645,192.315781
+            tile(at: [23, 32]);
+        }
+        end;
+    }
+}
+
+encounter event_15 "Exit Slime" on tileEntered(round: 1, tiles: [[6, 23], [7, 23], [7, 24], [7, 25], [7, 26], [7, 27], [7, 28]], letterbox: false) { // @44,46
+
+    spawnPiece {                                            // @292,46
+        spawn(piece: piece_46, at: [4, 12], facing: fixed, rotation: 0);
+        spawn(piece: piece_46, at: [3, 12], facing: fixed, rotation: 0);
+    }
+    end;
+}
+
+encounter interaction2 on interact(letterbox: false) {      // @44,46
+
+    movePieces(teleport: true) {                            // @292,46
+        move(actorId: InteractingPiece, at: [[10, 13]]);
+    }
+    if flags(flags: [flag_128]) goto end;                   // @540,46
+    flags(set: [flag_128]);                                 // @788,46
+    playVfx(vfx: VFXD_FrostmournBonfire, at: tile, tile: [11, 17]); // @1036,46
+    end;
+}
+
+encounter interaction3 on interact(letterbox: false) {      // @44,46
+
+    movePieces(teleport: true) {                            // @300.000031,43.1999969
+        move(actorId: InteractingPiece, at: [[10, 18]]);
+    }
+    if flags(flags: [flag_129]) goto end;                   // @589.639038,36.0000458
+    flags(set: [flag_129]);                                 // @837.639038,36.0000458
+    playVfx(vfx: VFXD_FrostmournBonfire, at: tile, tile: [11, 13]); // @1085.63916,36.0000458
+    end;
+}
+
+encounter interaction4 on interact(letterbox: false) {      // @44,46
+
+    movePieces(teleport: true) {                            // @308.8,45.5999756
+        move(actorId: InteractingPiece, at: [[6, 17]]);
+    }
+    if flags(flags: [flag_130]) goto end;                   // @573.6,41.5999756
+    flags(set: [flag_130]);                                 // @821.6,41.5999756
+    playVfx(vfx: VFXD_FrostmournBonfire, at: tile, tile: [9, 18]); // @1069.6,41.5999756
+    end;
+}
+
+encounter interaction5 on interact(letterbox: false) {      // @44,46
+
+    movePieces(teleport: true) {                            // @299.2,48.7999878
+        move(actorId: InteractingPiece, at: [[8, 15]]);
+    }
+    if flags(flags: [flag_131]) goto end;                   // @570.4,46.3999939
+    flags(set: [flag_131]);                                 // @818.4,46.3999939
+    playVfx(vfx: VFXD_FrostmournBonfire, at: tile, tile: [6, 16]); // @1066.4,46.3999939
+    end;
+}
+
+encounter interaction6 on interact(letterbox: false) {      // @44,46
+
+    movePieces(teleport: true) {                            // @292.8,53.59999
+        move(actorId: InteractingPiece, at: [[7, 18]]);
+    }
+    if flags(flags: [flag_132]) goto end;                   // @565.6,52.0000153
+    flags(set: [flag_132]);                                 // @813.6,52.0000153
+    playVfx(vfx: VFXD_FrostmournBonfire, at: tile, tile: [8, 16]); // @1061.6,52.0000153
+    end;
+}
+
+encounter interaction7 on interact(letterbox: false) {      // @44,46
+
+    movePieces(teleport: true) {                            // @303.2,43.2000046
+        move(actorId: InteractingPiece, at: [[6, 11]]);
+    }
+    if flags(flags: [flag_133]) goto end;                   // @568,56.7999878
+    flags(set: [flag_133]);                                 // @816,56.7999878
+    playVfx(vfx: VFXD_FrostmournBonfire, at: tile, tile: [8, 18]); // @1064,56.7999878
+    end;
+}
+
+encounter interaction8 on interact(letterbox: false) {      // @44,46
+
+    movePieces(teleport: true) {                            // @306.400024,36.7999878
+        move(actorId: InteractingPiece, at: [[6, 14]]);
+    }
+    end;
+}
+
+encounter interaction9 on interact(letterbox: false) {      // @44,46
+
+    movePieces(teleport: true) {                            // @320.799927,48
+        move(actorId: InteractingPiece, at: [[13, 16]]);
+    }
+    end;
+}
+
+encounter interaction10 on interact(letterbox: false) {     // @44,46
+
+    movePieces(teleport: true) {                            // @293.599976,44.7999878
+        move(actorId: InteractingPiece, at: [[6, 14]]);
+    }
+    end;
+}
+
+encounter interaction11 on interact(letterbox: false) {     // @44,46
+
+    movePieces(teleport: true) {                            // @303.199951,46.4
+        move(actorId: InteractingPiece, at: [[13, 16]]);
+    }
+    end;
+}
+
+encounter interaction12 on interact(letterbox: false) {     // @44,46
+
+    movePieces(teleport: true) {                            // @292,46
+        move(actorId: InteractingPiece, at: [[13, 16]]);
+    }
+    end;
+}
+
+encounter interaction13 on interact(letterbox: false) {     // @44,46
+
+    movePieces(teleport: true) {                            // @292,46
+        move(actorId: InteractingPiece, at: [[13, 16]]);
+    }
+    end;
+}
+
+encounter interaction14 on interact(letterbox: false) {     // @44,46
+
+    movePieces(teleport: true) {                            // @292,46
+        move(actorId: InteractingPiece, at: [[6, 14]]);
+    }
+    end;
+}
+
+encounter interaction15 on interact(letterbox: false) {     // @44,46
+
+    movePieces(teleport: true) {                            // @292,46
+        move(actorId: InteractingPiece, at: [[13, 16]]);
+    }
+    end;
+}
+
+encounter interaction16 on interact(letterbox: false) {     // @44,46
+
+    movePieces(teleport: true) {                            // @292,46
+        move(actorId: InteractingPiece, at: [[8, 13]]);
+    }
+    end;
+}
+
+encounter interaction17 on interact(letterbox: false) {     // @44,46
+
+    movePieces(teleport: true) {                            // @292,46
+        move(actorId: InteractingPiece, at: [[13, 16]]);
+    }
+    end;
+}
+
+encounter interaction18 on interact(letterbox: false) {     // @44,46
+
+    movePieces(teleport: true) {                            // @292,46
+        move(actorId: InteractingPiece, at: [[6, 14]]);
+    }
+    end;
+}
+
+encounter interaction19 on interact(letterbox: false) {     // @44,46
+
+    playVfx(vfx: VFXD_FrostmournBonfire_Blue, at: tile, tile: [7, 15]); // @295.2,48.7999878
+    end;
+}
+
+encounter interaction20 on interact(letterbox: false) {     // @44,46
+
+    movePieces(teleport: true) {                            // @292,46
+        move(actorId: InteractingPiece, at: [[13, 16]]);
+    }
+    end;
+}
+
+encounter interaction21 on interact(letterbox: false) {     // @44,46
+
+    movePieces(teleport: true) {                            // @286.399963,66.4000244
+        move(actorId: InteractingPiece, at: [[8, 15]]);
+    }
+    end;
+}
+
+encounter interaction22 on interact(letterbox: false) {     // @44,46
+
+    movePieces(teleport: true) {                            // @288.799927,40.7999954
+        move(actorId: InteractingPiece, at: [[6, 14]]);
+    }
+    end;
+}
+
+encounter interaction23 on interact(letterbox: false) {     // @44,46
+
+    movePieces(teleport: true) {                            // @297.599976,45.6
+        move(actorId: InteractingPiece, at: [[13, 16]]);
+    }
+    end;
+}
+
+encounter event_16 "Secret Button" on tileEntered(round: 1, tiles: [[20, 11]], letterbox: false) { // @44,46
+
+    popup {                                                 // @292,46
+        page(text: "You found a secret switch in the wall. You press it, and hear a noise behind you.");
+    }
+    despawnPiece(actor: ForceBarrierX);                     // @540,46
+    end;
+}
+
+encounter event_17 "Mirror of Dawn" on tileEntered(round: 1, tiles: [[6, 9]], letterbox: false) { // @44,46
+
+    popup {                                                 // @292,46
+        page(text: "You found the Mirror of Dawn!");
+    }
+    flags(set: [flag_134]);                                 // @540,46
+    end;
+}
+
+encounter event_18 "Store Rooms" on tileEntered(round: 1, tiles: [[9, 9], [9, 10], [9, 11]], letterbox: false) { // @44,46
+
+    popup {                                                 // @292,46
+        page(text: "A sign above the door reads:\n\n\"Store rooms\"");
+    }
+    end;
+}
+
+encounter interaction24 on interact(letterbox: false) {     // @44,46
+
+    popup {                                                 // @301.600037,46.4000168
+        page(text: "There is a single potion of magic.");
+        option(text: "Take it.") {
+            giveCard(cards: [PotionOfMagic]);               // @549.600037,46.4000168
+            playPieceAnimation(timeline: PTL_SpellNonProjectile, actor: InteractedPiece); // @797.600037,46.4000168
+            wait(seconds: 0.2);                             // @1045.6001,46.4000168
+            despawnPiece(actor: InteractedPiece, vfx: VFXD_SmokeBomb_Impact_Small); // @1293.6001,46.4000168
+            end;
+        }
+        option(text: "Leave it.") {
+            end;
+        }
+    }
+}
+
+encounter interaction25 on interact(letterbox: false) {     // @44,46
+
+    if flags(flags: [flag_145]) {                           // @179.999969,197.2
+        flags(set: [flag_135]);                             // @314.400024,47.1999969
+        removeStatusEffects(effects: [PoisonImmunity, Trait_CombatMagic], actors: [HeroMain, HeroSubA, HeroSubB, HeroSubC]); // @562.4001,49.9999847
+        goToNextStep();                                     // @811.2,50.39998
+        end;
+    }
+    popup {                                                 // @427.999969,197.2
+        page(text: "Something is repelling you from the exit. There must be a way to turn it off.");
+    }
+    end;
+}
+
+encounter event_19 "Setup" on startRound(round: 1, letterbox: false) { // @44,46
+
+    if flags(flags: [flag_31]) {                            // @323.2,48.4000549
+        popup {                                             // @608.785339,48.6429138
+            page(text: "The soul of Chani grants you poison immunity.");
+        }
+        applyStatusEffects(effects: [PoisonImmunity], actors: [HeroMain, HeroSubA, HeroSubB, HeroSubC], duration: indefinite); // @868.851135,44.7433472
+    }
+    if flags(flags: [flag_33]) {                            // @326.8446,259.455139
+        popup {                                             // @612.429932,259.698
+            page(text: "The soul of Boris grants you a magic boost.");
+        }
+        applyStatusEffects(effects: [Trait_CombatMagic], actors: [HeroMain, HeroSubA, HeroSubB, HeroSubC], duration: indefinite); // @872.495667,255.798447
+        end;
+    }
+    end;
+}
+
+encounter interaction26 on interact() {                     // @44,46
+
+    popup {                                                 // @292,46
+        page(text: "You found a blue gem among the odds and sods.");
+    }
+    flags(set: [flag_136]);                                 // @540,46
+    playPieceAnimation(timeline: PTL_SpellNonProjectile, actor: InteractedPiece); // @418.5423,353.8228
+    wait(seconds: 0.2);                                     // @666.542358,353.8228
+    despawnPiece(actor: InteractedPiece, vfx: VFXD_SmokeBomb_Impact_Small); // @914.542358,353.8228
+    end;
+}
+
+encounter interaction27 on interact() {                     // @44,46
+
+    popup {                                                 // @315.599945,48.8000336
+        page(text: "You found a blue gem among the odds and sods.");
+    }
+    flags(set: [flag_137]);                                 // @563.6,48.8000336
+    spawnPiece {                                            // @811.6,48.8000336
+        spawn(piece: piece_47, at: [17, 14], facing: fixed, rotation: 180);
+        spawn(piece: piece_46, at: [16, 6], facing: fixed, rotation: 90);
+    }
+    playPieceAnimation(timeline: PTL_SpellNonProjectile, actor: InteractedPiece); // @1062.79968,46.00006
+    wait(seconds: 0.2);                                     // @1310.7998,46.00006
+    despawnPiece(actor: InteractedPiece, vfx: VFXD_SmokeBomb_Impact_Small); // @1558.7998,46.00006
+    end;
+}
+
+encounter event_20 "Button 1" on tileEntered(round: 1, tiles: [[30, 1]]) { // @44,46
+
+    popup {                                                 // @292,187.999969
+        page(text: "You found a secret button in the stone wall. You click it. What did that do?");
+    }
+    spawnTileEffect(tileEffect: SecretTwinkle_HiddenInFoW) { // @306.4,45.99997
+        tile(at: [30, 4]);
+    }
+    end;
+}
+
+encounter event_21 "Button 2" on tileEntered(round: 1, tiles: [[30, 4]]) { // @44,46
+
+    spawnTileEffect(tileEffect: SecretTwinkle_HiddenInFoW) { // @292,46
+        tile(at: [27, 1]);
+    }
+    end;
+}
+
+encounter event_22 "Button 3" on tileEntered(round: 1, tiles: [[27, 1]]) { // @44,46
+
+    spawnTileEffect(tileEffect: SecretTwinkle_HiddenInFoW) { // @296.800049,47.2000046
+        tile(at: [27, 4]);
+    }
+    end;
+}
+
+encounter event_23 "Button 4" on tileEntered(round: 1, tiles: [[27, 4]]) { // @44,46
+
+    movePieces(teleport: true) {                            // @292,46
+        move(actorId: HeroMain, at: [[34, 4]]);
+    }
+    end;
+}
+
+encounter interaction28 on interact() {                     // @44,46
+
+    popup {                                                 // @332.8,79.2000046
+        page(text: "There is a single potion of strength.");
+        option(text: "Take it.") {
+            giveCard(cards: [PotionOfStrength]);            // @580.8,79.2000046
+            playPieceAnimation(timeline: PTL_SpellNonProjectile, actor: InteractedPiece); // @828.8,79.2000046
+            wait(seconds: 0.2);                             // @1076.8,79.2000046
+            despawnPiece(actor: InteractedPiece, vfx: VFXD_SmokeBomb_Impact_Small); // @1324.8,79.2000046
+            end;
+        }
+        option(text: "Leave it.") {
+            end;
+        }
+    }
+}
+
+encounter interaction29 on interact() {                     // @44,46
+
+    popup {                                                 // @311.2,50.3999939
+        page(text: "You have found the Gem of Ages.");
+    }
+    applyStatusEffects(effects: [MagicDamage], actors: [HeroMain]); // @559.2,50.3999939
+    playPieceAnimation(timeline: PTL_SpellNonProjectile, actor: InteractedPiece); // @807.2,50.3999939
+    wait(seconds: 0.2);                                     // @1055.20007,50.3999939
+    despawnPiece(actor: InteractedPiece, vfx: VFXD_SmokeBomb_Impact_Small); // @1303.20007,50.3999939
+    end;
+}
+
+encounter interaction30 on interact() {                     // @44,46
+
+    popup {                                                 // @303.199951,48.80001
+        page(text: "You found an Illumulet, which will provide magical light. Once we get access to campaign 3 assets, anyhow.");
+        option(text: "Take it.") {
+            applyStatusEffects(effects: [GlyphOfWarding], actors: [HeroMain]); // @551.199951,48.80001
+            playVfx(vfx: VFXD_Status_Torch_Looping, actor: InteractingPiece, anchorTag: Head); // @600.953552,226.035248
+            playPieceAnimation(timeline: PTL_SpellNonProjectile, actor: InteractedPiece); // @799.199951,48.80001
+            wait(seconds: 0.2);                             // @1047.2,48.80001
+            despawnPiece(actor: InteractedPiece, vfx: VFXD_SmokeBomb_Impact_Small); // @1295.2,48.80001
+            end;
+        }
+        option(text: "Leave it.") {
+            end;
+        }
+    }
+}
+
+encounter event_24 "Open Secret Room" on tileEntered(round: 1, tiles: [[18, 34]], letterbox: false) { // @44,46
+
+    popup {                                                 // @292,46
+        page(text: "You stepped on a pressure plate, but it has no obvious effect.");
+    }
+    movePieces(teleport: true) {                            // @540,46
+        move(actorId: SecretChest1, at: [[29, 15]]);
+    }
+    spawnTileEffect(tileEffect: Gold, amount: 100) {        // @788,46
+        tile(at: [25, 24]);
+        tile(at: [26, 25]);
+        tile(at: [26, 24]);
+        tile(at: [25, 25]);
+    }
+    spawnInteractable(piece: Chest, at: [24, 26], facing: fixed, rotation: 135); // @540,181.999985
+    spawnInteractable(piece: PotionRack, at: [24, 23], facing: fixed, rotation: 45, interaction: interaction31); // @788,188
+    spawnPiece {                                            // @540,318.400024
+        spawn(piece: piece_47, at: [24, 25], facing: fixed, rotation: 90);
+        spawn(piece: piece_47, at: [24, 24], facing: fixed, rotation: 90);
+    }
+    end;
+}
+
+encounter interaction31 on interact(letterbox: false) {     // @44,46
+
+    popup {                                                 // @306.400024,50.3999939
+        page(text: "There is a single potion of speed.");
+        option(text: "Take it.") {
+            giveCard(cards: [PotionOfSpeed]);               // @554.4,50.3999939
+            playPieceAnimation(timeline: PTL_SpellNonProjectile, actor: InteractedPiece); // @802.4,50.3999939
+            wait(seconds: 0.2);                             // @1050.40015,50.3999939
+            despawnPiece(actor: InteractedPiece, vfx: VFXD_SmokeBomb_Impact_Small); // @1298.4,50.3999939
+            end;
+        }
+        option(text: "Leave it.") {
+            end;
+        }
+    }
+}
+
+encounter interaction32 on interact() {                     // @44,46
+
+    popup {                                                 // @299.0127,44.9631424
+        page(text: "You found the Staff of Claws. This is an effective weapon against the undead.");
+        option(text: "Take it.") {
+            giveCard(cards: [StarLantern]);                 // @547.0127,44.9631424
+            playPieceAnimation(timeline: PTL_SpellNonProjectile, actor: InteractedPiece); // @795.0127,44.9631424
+            wait(seconds: 0.2);                             // @1043.01282,44.9631424
+            despawnPiece(actor: InteractedPiece, vfx: VFXD_SmokeBomb_Impact_Small); // @1291.01282,44.9631424
+            end;
+        }
+        option(text: "Leave it.") {
+            end;
+        }
+    }
+}
+
+encounter interaction33 on interact() {                     // @44,46
+
+    popup {                                                 // @304,52.7999954
+        page(text: "There is a gas bomb in here.");
+        option(text: "Take it.") {
+            giveCard(cards: [GasBomb]);                     // @552,52.7999954
+            playPieceAnimation(timeline: PTL_SpellNonProjectile, actor: InteractedPiece); // @800,52.7999954
+            wait(seconds: 0.2);                             // @1048,52.7999954
+            despawnPiece(actor: InteractedPiece, vfx: VFXD_SmokeBomb_Impact_Small); // @1296,52.7999954
+            end;
+        }
+        option(text: "Leave it.") {
+            end;
+        }
+    }
+}
+
+encounter interaction34 on interact() {                     // @-193.6,54
+
+    if flags(flags: [flag_146]) goto _popup1;               // @50.3999939,52.00003
+    popup {                                                 // @53.5999146,190.000061
+        page(text: "You found a common short bow. Might as well hold onto it.");
+    }
+    flags(set: [flag_146]);                                 // @53.5999146,379.2
+    goto _popup1;
+
+    _popup1: {
+        popup {                                             // @288,48.7999954
+            page(text: "There is a Ful bomb in here. It's as pwerful as any Fireball spell.");
+            option(text: "Take it.") {
+                giveCard(cards: [Fireball]);                // @536,48.7999954
+                playPieceAnimation(timeline: PTL_SpellNonProjectile, actor: InteractedPiece); // @784,48.7999954
+                wait(seconds: 0.2);                         // @1032,48.7999954
+                despawnPiece(actor: InteractedPiece, vfx: VFXD_SmokeBomb_Impact_Small); // @1280,48.7999954
+                end;
+            }
+            option(text: "Leave it.") {
+                end;
+            }
+        }
+    }
+}
+
+encounter interaction35 on interact() {                     // @44,46
+
+    if flags(flags: [flag_139]) goto _popup5;               // @288.8,46.8000031
+    popup {                                                 // @291.9999,184.800018
+        page(text: "You found a blue gem!");
+    }
+    flags(set: [flag_139]);                                 // @291.9999,374
+    goto _popup5;
+
+    _popup5: {
+        popup {                                             // @540,45.59999
+            page(text: "There is a magical box in here. It will paralyse an enemy.");
+            option(text: "Take it.") {
+                giveCard(cards: [HoldMonster]);             // @547.480347,243.527573
+                playPieceAnimation(timeline: PTL_SpellNonProjectile, actor: InteractedPiece); // @790.399963,48.7999954
+                wait(seconds: 0.2);                         // @1038.3999,48.7999954
+                despawnPiece(actor: InteractedPiece, vfx: VFXD_SmokeBomb_Impact_Small); // @1286.3999,48.7999954
+                end;
+            }
+            option(text: "Leave it.") {
+                end;
+            }
+        }
+    }
+}
+
+encounter interaction36 on interact() {                     // @44,46
+
+    movePieces(teleport: true) {                            // @292,46
+        move(actorId: InteractingPiece, at: [[17, 11]]);
+    }
+    end;
+}
+
+encounter interaction37 on interact() {                     // @44,46
+
+    movePieces(teleport: true) {                            // @312,42.4000168
+        move(actorId: InteractingPiece, at: [[17, 11]]);
+    }
+    end;
+}
+
+encounter interaction38 on interact() {                     // @44,46
+
+    popup {                                                 // @292,46
+        page(text: "There is a secret door here, but it's a one-way trip. Will you go through?");
+        option(text: "Take the secret door.") {
+            movePieces(teleport: true) {                    // @540,46
+                move(actorId: InteractingPiece, at: [[4, 23]]);
+            }
+            end;
+        }
+        option(text: "Stay here.") {
+            end;
+        }
+    }
+}
+
+encounter interaction39 on interact(letterbox: false) {     // @44,46
+
+    popup {                                                 // @292,46
+        page(text: "Etched around the sacrificial altar are the words:\n\n\"A golden head and tail but no body\"");
+        option(text: "Sacrifice a gold coin.", requires: gold, gold: 1, goldComparison: EqualOrGreaterThan, goldOwner: Hero, showWhenLocked: false) {
+            playVfx(vfx: VFXD_ActionSurge, at: tile, tile: [2, 2]); // @540,-96
+            playVfx(vfx: VFXD_Turn_Indicator_Looping_Yellow, at: tile, tile: [2, 2]); // @540,46
+            flags(set: [flag_140]);                         // @788,46
+            triggerEncounter(target: event_25);             // @1036,46
+            end;
+        }
+        option(text: "Leave it.") {
+            end;
+        }
+    }
+}
+
+encounter event_25 "Riddle Puzzle Check" on custom(round: 1) { // @47.2928619,-97.78865
+
+    if flags(flags: [flag_140, flag_141, flag_142, flag_143]) { // @292,-96
+        popup {                                             // @540,-96
+            page(text: "You are rewarded for your final sacrifice with an iron key.");
+        }
+        flags(set: [flag_148]);                             // @788,-96
+        applyStatusEffects(effects: [QuestKeyHolder], actors: [HeroMain], duration: indefinite); // @1036,-96
+        end;
+    }
+    if flags(flags: [flag_140, flag_141, flag_142]) goto _popup1; // @292,46
+    if flags(flags: [flag_140, flag_141, flag_143]) goto _popup1; // @293.189484,179.186386
+    if flags(flags: [flag_140, flag_143, flag_142]) goto _popup1; // @294.287048,326.267975
+    if flags(flags: [flag_143, flag_141, flag_142]) goto _popup1; // @293.189453,475.544678
+    end;
+
+    _popup1: {
+        popup {                                             // @543.9408,132.603165
+            page(text: "The exit has opened!");
+        }
+        flags(set: [flag_145]);                             // @791.9408,132.603165
+        playVfx(vfx: VFXD_BeholderAttackRelease, at: tile, tile: [10, 6]); // @1039.9408,132.603165
+        end;
+    }
+}
+
+encounter interaction40 on interact(letterbox: false) {     // @44,46
+
+    popup {                                                 // @298.400055,49.59999
+        page(text: "Etched around the sacrificial altar are the words:\n\n\"Hard as rocks\n Blue as sky\n Twinkle in a\n Woman's eye\"");
+        option(text: "Sacrifice a blue gem.", requires: flags, flags: [flag_136, flag_137, flag_139], flagCheck: Any, flagState: Set, showWhenLocked: false) {
+            playVfx(vfx: VFXD_ActionSurge, at: tile, tile: [2, 6]); // @546.4,-92.40001
+            playVfx(vfx: VFXD_Turn_Indicator_Looping_Blue, at: tile, tile: [2, 6]); // @546.4,49.59999
+            if flags(flags: [flag_136]) {                   // @584,266.8
+                flags(unset: [flag_136]);                   // @832,266.8
+                goto _flags7;
+            }
+            if flags(flags: [flag_137]) {                   // @608.7999,402.400055
+                flags(unset: [flag_137]);                   // @856.7999,402.400055
+                goto _flags7;
+            }
+            flags(unset: [flag_139]);                       // @888.7999,536.800049
+            goto _flags7;
+        }
+        option(text: "Leave it.") {
+            end;
+        }
+    }
+
+    _flags7: {
+        flags(set: [flag_141]);                             // @1114.87793,46.039093
+        triggerEncounter(target: event_25);                 // @1362.87793,46.039093
+        end;
+    }
+}
+
+encounter interaction41 on interact(letterbox: false) {     // @44,46
+
+    popup {                                                 // @283.999969,48.0000076
+        page(text: "Etched around the sacrificial altar are the words:\n\n\"I arch yet have no back\"");
+        option(text: "Sacrifice the bow you found.", requires: flags, flags: [flag_146], flagCheck: All, flagState: Set, showWhenLocked: false) {
+            playVfx(vfx: VFXD_ActionSurge, at: tile, tile: [6, 6]); // @532,-93.99999
+            playVfx(vfx: VFXD_Turn_Indicator_Looping_Orange, at: tile, tile: [6, 6]); // @531.999939,48.0000076
+            flags(set: [flag_142]);                         // @779.999939,48.0000076
+            triggerEncounter(target: event_25);             // @1028,48.0000076
+            end;
+        }
+        option(text: "Leave it.") {
+            end;
+        }
+    }
+}
+
+encounter interaction42 on interact(letterbox: false) {     // @44,46
+
+    popup {                                                 // @301.6,50.4
+        page(text: "Etched around the sacrificial altar are the words:\n\n\"I am all\n I am none\"");
+        option(text: "Sacrifice the Mirror of Dawn.", requires: flags, flags: [flag_134], flagCheck: All, flagState: Set, showWhenLocked: false) {
+            playVfx(vfx: VFXD_ActionSurge, at: tile, tile: [6, 2]); // @549.6,-91.6
+            playVfx(vfx: VFXD_Turn_Indicator_Looping_Purple, at: tile, tile: [6, 2]); // @549.6,50.4
+            flags(set: [flag_143]);                         // @797.6,50.4
+            triggerEncounter(target: event_25);             // @1045.6001,50.4
+            end;
+        }
+        option(text: "Leave it.") {
+            end;
+        }
+    }
+}
+
+encounter interaction43 on interact() {                     // @44,46
+
+    popup {                                                 // @292,46
+        page(text: "An invisible barrier stops your progress.");
+    }
+    end;
+}
+
+encounter interaction44 on interact() {                     // @44,46
+
+    popup {                                                 // @303.199982,48.7999954
+        page(text: "An invisible barrier stops your progress.");
+    }
+    end;
+}
+
+encounter interaction45 on interact() {                     // @44,46
+
+    movePieces(teleport: true) {                            // @292,46
+        move(actorId: InteractingPiece, at: [[18, 18]]);
+    }
+    end;
+}
+
+encounter interaction46 on interact() {                     // @44,46
+
+    movePieces(teleport: true) {                            // @291.999969,54.4
+        move(actorId: InteractingPiece, at: [[18, 18]]);
+    }
+    end;
+}

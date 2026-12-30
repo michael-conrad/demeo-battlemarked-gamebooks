@@ -1,0 +1,64 @@
+encounter piece_1 on interact() {                           // @55.99997,-208.000015
+
+    if flags(flags: [flag_2]) {                             // @285.65,-206.2044
+        if flags(flags: [flag_6]) {                         // @518.943359,-203.553864
+            cutsceneDialogue {                              // @766.277344,-248.5556
+                page(text: "Zed, Duke Of Banville, has been saved.");
+            }
+            end;
+        }
+        popup {                                             // @519.2431,-61.1976662
+            page(text: "This second stoney warrior looks like he was a noble, or at least a knight. All his heraldry is reduced to flat stone, his identity a mystery.");
+            option(text: "Look for a clue to his identity.", check: ability, ability: Wisdom, dc: 10) {
+                popup {                                     // @766.9716,-54.5328369
+                    page(text: "An embroidered patch catches your eye, and you're sure it's the fallen Duke of Banville.\n\nYou place a vellum strip on his head and call his name.");
+                }
+                goto _popup3;
+            } else {
+                popup {                                     // @521.146,204.993042
+                    page(text: "The stone begins to crumble. Whatever clues there were to his identity are gone now.");
+                    option(text: "This must be Leif.") {
+                        goto _popup7;
+                    }
+                    option(text: "This must be Alex.") {
+                        goto _popup7;
+                    }
+                    option(text: "This must be Zed.") {
+                        popup {                             // @760.453857,160.703125
+                            page(text: "You place a vellum strip on his head and call his name.", speaker: "");
+                        }
+                        goto _popup3;
+                    }
+                }
+            }
+            option(text: "Move on.") {
+                end;
+            }
+        }
+    }
+    cutsceneDialogue {                                      // @290.112762,-56.82669
+        page(text: "This second stoney warrior looks like he was a noble, or at least a knight.");
+    }
+    end;
+
+    _popup3: {
+        popup {                                             // @990.0431,-55.8879738
+            page(text: "Ahhh... Ahhhhhh...\n\nI led my men into ruin. The challenge was too great.\n\nAnd yet, I see more would take up our quest! Yes, my soul to yours, I shall accompany you into the bowels of this nightmare. To victory!", speaker: "");
+        }
+        playVfx(vfx: VFXD_Impact_MagicalSecrets_Source, actor: InteractingPiece, anchorTag: Head); // @1224.78809,-54.5401764
+        flags(set: [flag_29]);                              // @1228.19824,83.8210144
+        goto _flags8;
+    }
+
+    _popup7: {
+        popup {                                             // @764.28125,391.657166
+            page(text: "You place a vellum strip on his head and call his name. Nothing happens.\n\nYou cycle through names until dark, think lines form words in a language you cannot read. It seems that this was Zed.");
+        }
+        goto _flags8;
+    }
+
+    _flags8: {
+        flags(set: [flag_4, flag_6]);                       // @1231.77612,230.462219
+        end;
+    }
+}

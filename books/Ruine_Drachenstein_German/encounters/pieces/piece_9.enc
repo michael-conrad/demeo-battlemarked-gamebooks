@@ -1,0 +1,7 @@
+encounter piece_9 on interact() {                           // @44,46
+
+    playPieceAnimation(timeline: PTL_AttackMelee, actor: InteractingPiece); // @274,54
+    playVfx(vfx: VFXD_CaveGroundPound, actor: InteractingPiece, waitForFinish: true); // @483,62
+    despawnPiece(actor: InteractedPiece, vfx: VFXD_BearLeapSlam); // @166,265
+    end;
+}

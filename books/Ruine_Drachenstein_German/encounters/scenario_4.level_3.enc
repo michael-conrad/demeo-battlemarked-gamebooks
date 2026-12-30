@@ -1,0 +1,246 @@
+encounter event_4 "boss" on tileEntered(round: 1, tiles: [[15, 7], [14, 8], [14, 7], [14, 6], [16, 8], [16, 7], [16, 6]]) { // @-2420.47632,-1846.35791
+
+    openDoor(at: [15, 7]);                                  // @-2980.77881,-2100.75928
+    spawnPiece(vfx: VFXD_BestowCurse_Impact, spawnDelay: 1) { // @-2749.61523,-2108.30371
+        spawn(id: Toter_Rieße, piece: piece_8, at: [27, 6], facing: fixed, rotation: 270);
+    }
+    cutsceneDialogue {                                      // @-2496.353,-2114.74146
+        page(text: "Ihr seid durch meinen Kerker gekrochen, um mich zu wecken? Gut.\nDann werdet ihr auch hier unten bleiben - \nals Knochen in meiner Sammlung", speaker: Toter_Rieße, seconds: 6);
+    }
+    spawnPiece(vfx: VFXD_AmbushStart) {                     // @-2163.837,-2074.4292
+        spawn(id: Bogenschütze1, piece: piece_15, at: [28, 9], facing: fixed, rotation: 270);
+    }
+    facePieces(actors: [Toter_Rieße], targetActor: Bogenschütze1); // @-1867.85571,-2171.984
+    wait();                                                 // @-1603.64539,-2167.755
+    spawnPiece(vfx: VFXD_AmbushStart) {                     // @-3118.42285,-1966.71606
+        spawn(id: Bogenschütze2, piece: piece_15, at: [29, 4], facing: fixed, rotation: 270);
+    }
+    facePieces(actors: [Toter_Rieße], targetActor: Bogenschütze2); // @-2820.32837,-1962.11194
+    wait();                                                 // @-2537.49976,-1959.79846
+    spawnPiece(vfx: VFXD_AmbushStart) {                     // @-2289.12085,-1955.10889
+        spawn(id: Necrogeist, piece: piece_14, at: [27, 4], facing: fixed, rotation: 0);
+    }
+    facePieces(actors: [Toter_Rieße], targetActor: Necrogeist); // @-2055.36938,-1952.57593
+    wait();                                                 // @-1805.73438,-1939.97913
+    facePieces(actors: [Toter_Rieße], towards: tile, at: [17, 7]); // @-3489.45776,-756.73584
+    end;
+}
+
+encounter event_5 "gold" on startRound(round: 1) {          // @44,46
+
+    spawnTileEffect(tileEffect: Gold, amount: 99) {         // @322,114
+        tile(at: [36, 15]);
+        tile(at: [24, 25]);
+        tile(at: [23, 12]);
+        tile(at: [11, 28]);
+        tile(at: [20, 37]);
+        tile(at: [30, 35]);
+        tile(at: [2, 28]);
+        tile(at: [18, 19]);
+        tile(at: [6, 4]);
+        tile(at: [15, 4]);
+        tile(at: [26, 4]);
+    }
+    end;
+}
+
+encounter event_1 "Felsbrocken" on startRound(round: 1) {   // @44,46
+
+    wait(seconds: 2);                                       // @392,118
+    parallel {                                              // @69,305
+        lane {
+            spawnInteractable(piece: piece_9, at: [36, 6], facing: fixed, rotation: 225, vfx: VFXD_CaveGroundPound); // @365,1531.34375
+        }
+        lane {
+            spawnInteractable(piece: piece_9, at: [35, 7], facing: fixed, rotation: 270, vfx: VFXD_GroundPound); // @515.87,1042.34375
+        }
+        lane {
+            spawnInteractable(piece: piece_9, at: [36, 7], facing: fixed, rotation: 45, vfx: VFXD_CaveGroundPound); // @475.754425,337.955872
+        }
+        lane { }
+    }
+    spawnInteractable(piece: piece_9, at: [37, 6], facing: fixed, rotation: 270, vfx: VFXD_CaveGroundPound); // @434,2106.34375
+    end;
+}
+
+encounter event_7 "Finished" on endOfStep(round: 1) {       // @-193.562927,-165.705734
+
+    popup {                                                 // @-354.912018,83.25665
+        page(text: "Die letzten Schatten weichen aus den Hallen der Ruine Drachenstein. Wo einst Dunkelheit herrschte, fällt nun wieder Licht durch die zerbrochenen Mauern.\n\nIhr habt euch durch vergessene Gänge gekämpft, uralte Gefahren getrotzt und das Böse besiegt, das diesen Ort so lange in seinem Bann hielt.\n\n");
+        page(text: "Drachenstein ist frei - und eure Namen werden in den Liedern der Barden weiterleben.\n\nKAMPAGNE ERFOLGREICH ABGESCHLOSSEN.\nGLÜCKWUNSCH, HELDEN!");
+    }
+    parallel {                                              // @87.15399,-150.774582
+        lane {
+            playVfx(vfx: VFXD_GoldenSlam, at: tile, tile: [28, 5], waitForFinish: true); // @350.578949,-94.07922
+        }
+        lane {
+            playVfx(vfx: VFXD_GoldenSlam, at: tile, tile: [28, 6], waitForFinish: true); // @382.5745,50.57059
+        }
+        lane {
+            playVfx(vfx: VFXD_GoldenSlam, at: tile, tile: [29, 5], waitForFinish: true); // @301.981873,168.150391
+        }
+    }
+    playVfx(vfx: VFXD_GoldenSlam, at: tile, tile: [27, 6], waitForFinish: true); // @368.4148,-244.595108
+    end;
+}
+
+encounter event_2 "trap" on tileEntered(round: 1, tiles: [[30, 28], [30, 27], [30, 26], [29, 26], [29, 27], [29, 28], [29, 25], [30, 25], [35, 27]]) { // @44,46
+
+    parallel {                                              // @197,238
+        lane {
+            spawnTileEffect(tileEffect: BlindingSmoke) {    // @486,367
+                tile(at: [32, 29]);
+                tile(at: [33, 29]);
+                tile(at: [32, 28]);
+                tile(at: [33, 28]);
+                tile(at: [32, 27]);
+                tile(at: [33, 27]);
+                tile(at: [32, 26]);
+                tile(at: [33, 26]);
+                tile(at: [32, 25]);
+                tile(at: [33, 25]);
+            }
+        }
+    }
+    spawnTileEffect(tileEffect: SpikesAndThorns) {          // @531,157
+        tile(at: [32, 29]);
+        tile(at: [33, 29]);
+        tile(at: [32, 28]);
+        tile(at: [33, 28]);
+        tile(at: [32, 27]);
+        tile(at: [33, 27]);
+        tile(at: [32, 26]);
+        tile(at: [33, 26]);
+        tile(at: [32, 25]);
+        tile(at: [33, 25]);
+    }
+    end;
+}
+
+encounter event_3 "Teleport" on tileEntered(round: 1, tiles: [[35, 27]]) { // @44,46
+
+    popup {                                                 // @264.019958,53.7975
+        page(text: "„Am Rand des Abgrunds bleibt ihr stehen. Kein Weg führt hinüber – bis euer Blick auf einen Stein fällt, der in der Luft schwebt und leise funkelt. Kaum habt ihr ihn berührt, erwacht seine alte Magie: Ein Lichtblitz, ein Sog, und im nächsten Augenblick steht ihr sicher auf der anderen Seite.“");
+    }
+    wait();                                                 // @484,78
+    playVfx(vfx: VFXD_IceTrollHearth, at: tile, tile: [35, 27], waitForFinish: true); // @902.1613,67.9850159
+    movePieces(teleport: true) {                            // @710.68,235.6312
+        move(actorId: HeroMain, at: [[35, 27], [30, 27]]);
+        move(actorId: HeroSubA, at: [[35, 27], [30, 27]]);
+        move(actorId: HeroSubB, at: [[35, 27], [30, 27]]);
+        move(actorId: HeroSubC, at: [[35, 27], [30, 27]]);
+    }
+    wait();                                                 // @196,386
+    removeTileEffect(tileEffect: SecretTwinkle) { }         // @415,375
+    end;
+}
+
+encounter event_8 "Teleport marker" on startRound(round: 1) { // @44,46
+
+    spawnTileEffect(tileEffect: SecretTwinkle) {            // @376.936951,54.43376
+        tile(at: [35, 27]);
+    }
+    end;
+}
+
+encounter event_6 "boss tot check" on tileEntered(round: 1, tiles: [[22, 9], [21, 9], [20, 8], [19, 8], [18, 8], [18, 7], [17, 7], [17, 6], [18, 9], [19, 9], [20, 9], [21, 8], [22, 8], [22, 7], [21, 5], [21, 4], [22, 5], [22, 6], [20, 4], [19, 4], [19, 5], [18, 5], [18, 6], [19, 6], [19, 7], [20, 5], [20, 6], [20, 7], [21, 7], [21, 6]]) { // @44,46
+
+    triggerEncounter(target: event_9);                      // @312,76
+    end;
+}
+
+encounter event_9 "boss tot" on repeatingRound(round: 4, every: 1, letterbox: false) { // @19,46
+
+    if piecesOnBoard(piece: piece_8, comparison: FewerThan) { // @257,53
+        despawnEnemies();                                   // @560,43
+        playVfx(vfx: VFXD_Forstmourn_Wind, at: tile, tile: [26, 7]); // @99,270
+        playVfx(vfx: VFXD_Forstmourn_Wind, at: tile, tile: [19, 4], waitForFinish: true); // @367,387
+        end;
+    }
+    end;
+}
+
+encounter event_10 "skill loot" on tileEntered(round: 1, tiles: [[10, 4], [11, 4], [11, 5], [10, 5]]) { // @44,46
+
+    popup {                                                 // @261,36
+        page(text: "„Schwere Ketten sind in die Wand gemauert. Dahinter klingt die Wand hohl, als wäre ein Hohlraum versteckt.“");
+        option(check: ability, ability: Strength, dc: 12) {
+            popup {                                         // @38,218
+                page(text: "„Du stemmst dich dagegen und reißt die Ketten samt Mauerwerk heraus. Dahinter liegt ein versteckter Beutel.“");
+            }
+            giveCard(cards: [PotionOfHealing]);             // @315,311
+            end;
+        } else {
+            popup {                                         // @526,219
+                page(text: "„Die Ketten halten. Deine Arme brennen, aber die Wand gibt nicht nach.“");
+            }
+            end;
+        }
+    }
+}
+
+encounter event_11 "sklill rutschig" on tileEntered(round: 1, tiles: [[19, 36], [19, 38], [18, 37], [8, 26], [13, 25]]) { // @44,46
+
+    popup {                                                 // @270,27
+        page(text: "„Der Steinboden ist nass und glatt wie Eis. Von der Decke tropft es unaufhörlich.“");
+        option(check: ability, ability: Dexterity, dc: 12) {
+            popup {                                         // @554,112
+                page(text: "„Mit kleinen, vorsichtigen Schritten balancierst du sicher hinüber.“");
+            }
+            end;
+        } else {
+            popup {                                         // @128,309
+                page(text: "„Du rutschst aus und schlägst hart auf dem Stein auf.“");
+            }
+            parallel {                                      // @342,321
+                lane {
+                    applyStatusEffects(effects: [Stunned], actors: [HeroMain], duration: rounds, rounds: 1); // @529,458
+                }
+            }
+            spawnTileEffect(tileEffect: Water, at: actors, actors: [HeroMain]) { } // @546,315
+            end;
+        }
+    }
+}
+
+encounter event_12 "skill angst" on tileEntered(round: 1, tiles: [[10, 9], [12, 9], [14, 9], [14, 8], [12, 8], [10, 8], [19, 16]]) { // @44,46
+
+    popup {                                                 // @256,12
+        page(text: "„Aus einer der Zellen dringt ein Flüstern. Es ist kaum zu hören – aber es kennt deinen Namen.“");
+        option(check: ability, ability: Wisdom, dc: 14) {
+            popup {                                         // @526,170
+                page(text: "„Du erkennst die Täuschung und bleibst ruhig. Das Flüstern verstummt, als hätte es nie existiert.“");
+            }
+            end;
+        } else {
+            popup {                                         // @202,320
+                page(text: "„Das Flüstern bohrt sich in deinen Kopf und lässt dich nicht mehr los.“");
+            }
+            applyStatusEffects(effects: [Fear], actors: [HeroMain]); // @512,465
+            end;
+        }
+    }
+}
+
+encounter event_13 "skill pilze" on tileEntered(round: 1, tiles: [[2, 35], [33, 20]]) { // @-291,-299
+
+    popup {                                                 // @-34,-287.5
+        page(text: "„An der Wand wachsen Pilze, die schwach leuchten.“");
+        option(text: "Den Pilz essen", check: ability, ability: Wisdom, dc: 12) {
+            popup {                                         // @228,-202.5
+                page(text: "„Du erkennst die heilende Sorte.“");
+            }
+            applyStatusEffects(effects: [AuraOfVitality], actors: [HeroMain]); // @498.97287,-102.523575
+            end;
+        } else {
+            popup {                                         // @186.915176,20.959362
+                page(text: "„Giftige Sporen steigen auf!“");
+            }
+            applyStatusEffects(effects: [PacifyingSpores], actors: [HeroMain]); // @462.598053,118.597046
+            end;
+        }
+        option(text: "Den Pilz nicht essen") {
+            end;
+        }
+    }
+}

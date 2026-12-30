@@ -1,0 +1,19 @@
+encounter piece_6 "Vellum, Scrollwright" on interact() {    // @0,0
+
+    _counter: {
+        popup {                                             // @120,80
+            page(text: "Vellum dusts powdered ink from a half-written page.\n\"The Galath Scroll Emporium. In the trade we call this one 'the frost bargain' — bring coin and it is yours.\"", speaker: InteractedPiece);
+            option(text: "Buy a Scroll of Frost Javelin (75 gold).", requires: gold, gold: 75, goldComparison: EqualOrGreaterThan, goldOwner: Hero, showWhenLocked: true) {
+                removeGold(amount: 75);                     // @180,180
+                giveCard(cards: [FrostJavelin]);            // @180,220
+                goto _counter;
+            }
+            option(text: "That's all for now.") {
+                popup {                                     // @160,380
+                    page(text: "\"Handle it by the ribbon,\" Vellum calls after you. \"Or don't, and meet my fire spell.\"", speaker: InteractedPiece);
+                }
+                end;
+            }
+        }
+    }
+}

@@ -1,0 +1,23 @@
+encounter CityIntro "First steps in Galath" on startRound(round: 1) {  // @0,0
+
+    if flags(flags: [GalathTownVisited]) goto end;           // @120,20
+    flags(set: [GalathTownVisited]);                         // @120,60
+    popup {                                                  // @120,100
+        page(text: "GALATH'S CROSSING (dev board). One avenue runs north to south, one street east to west; the Apothecary, Scroll Emporium, Smithy and Temple hold four sealed courtyards around the plaza — each door opens its own store interior. The ring wall is broken by the north, south and east gates.");  // @140,140
+    }
+    end;                                                     // @120,240
+}
+
+encounter LeaveCity_1 "Gate to the world" on interact() {
+
+    popup(vote: party) {                                     // @120,40
+        page(text: "Pass through the gate and out of Galath's Crossing, into the wide world.");  // @140,80
+        option(text: "Onward.") {
+            goToWorldMap();                                  // @200,140
+            end;                                             // @200,180
+        }
+        option(text: "Not yet.") {
+            end;                                             // @200,300
+        }
+    }
+}

@@ -1,0 +1,48 @@
+encounter piece_33 on interact() {                          // @44,46
+
+    if flags(flags: [flag_2]) {                             // @291.999939,47.3216858
+        if flags(flags: [flag_24]) {                        // @539.999939,47.3216858
+            cutsceneDialogue {                              // @787.999939,47.3216858
+                page(text: "Wu Tse Son Of Heaven has been saved.");
+            }
+            end;
+        }
+        popup {                                             // @542.300354,193.751724
+            page(text: "A club-weilding muscle man has been turned to stone here.");
+            option(text: "This must be Zed.", requires: flags, flags: [flag_6], flagCheck: All, flagState: Unset, showWhenLocked: false) {
+                goto _popup6;
+            }
+            option(text: "This must be Hawk.", requires: flags, flags: [flag_8], flagCheck: All, flagState: Unset, showWhenLocked: false) {
+                goto _popup6;
+            }
+            option(text: "This must be Halk.") {
+                popup {                                     // @789.2065,238.328812
+                    page(text: "And Halk it is. His true name seeps into the ceremonial ribbon of vellum.");
+                }
+                popup {                                     // @1039.209,47.1999664
+                    page(text: "The fields of Tempus await me. But they can wait. How often can one avenge his own death? We shall grind their skulls into the dirt! Rahhh!", speaker: InteractedPiece);
+                }
+                playVfx(vfx: VFXD_Impact_MagicalSecrets_Source, actor: InteractingPiece, anchorTag: Head); // @1038.07349,241.461746
+                applyStatusEffects(effects: [Enraged], actors: [HeroMain], duration: rounds, rounds: 1); // @1286.07349,241.461746
+                flags(set: [flag_111]);                     // @1043.73291,387.231567
+                goto _flags10;
+            }
+        }
+    }
+    cutsceneDialogue {                                      // @290.399963,184.521713
+        page(text: "A club-weilding muscle man has been turned to stone here.");
+    }
+    end;
+
+    _popup6: {
+        popup {                                             // @791.479431,443.827759
+            page(text: "It turns out this was Halk.");
+        }
+        goto _flags10;
+    }
+
+    _flags10: {
+        flags(set: [flag_4, flag_24]);                      // @1287.21118,534.270752
+        end;
+    }
+}

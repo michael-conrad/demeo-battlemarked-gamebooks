@@ -1,0 +1,4 @@
+encounter piece_53 on interact() {
+
+    end;
+}

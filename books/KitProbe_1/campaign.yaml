@@ -1,0 +1,53 @@
+schemaVersion: 24
+guid: 098f044be49c454c8f9d14febd97bd0d
+revision: 0
+displayName: Kit Probe (disposable)
+description: Which kit family reads as a building; how storeys and wallKitsAbove render.
+language: en
+loadingScreen: Campaign_1_Embers_Of_Chaos_0
+mapScene: Assets/RG/Scenes/C01_Scenes/CampaignScenes/C01_AGreenPeace_MapScene.unity
+launchSettings:
+- displayName: Kit Probe
+  sortOrder: 0
+flags: []
+pieces: []
+scenes:
+- version: 13
+  file: levels/KitBoard.lvl
+  sizeX: 40
+  sizeY: 40
+scenarios:
+- id: scenario_1
+  displayName: Kit Probe
+  description: Kit swatches and storey tests.
+  mapPos:
+    x: 0.92
+    y: 0.86
+  markerKind: mainQuest
+  markerIcon: MapMarkersIcon_Tavern
+  steps:
+  - id: KitBoard
+    type: level
+    displayName: The Kit Board
+    level: custom/KitBoard
+    encountersFile: encounters/scenario_1.KitBoard.enc
+    enableAiDirector: false
+    friendlyArea: false
+    spawn:
+      static:
+        heroSpawns:
+        - - 26
+          - 19
+        - - 27
+          - 19
+        - - 26
+          - 20
+        - - 27
+          - 20
+        enemies:
+        - at:
+          - 36
+          - 19
+          piece: 2x2Exit
+          rotation: 0
+          interaction: LeaveKitBoard

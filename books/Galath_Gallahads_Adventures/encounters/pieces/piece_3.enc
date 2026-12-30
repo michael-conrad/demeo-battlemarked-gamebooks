@@ -1,0 +1,31 @@
+encounter piece_3 "The Smithy" on interact() {            // @0,0
+
+    if flags(flags: [SuppliesVisited]) goto _browsed;          // @120,20
+    if flags(flags: [ScrollsVisited]) goto _live;    // @120,60
+    popup {                                          // @120,100
+        page(text: "The Smithy will open to you presently — run your errands in town first.");                      // @140,140
+    }
+    end;                                             // @120,220
+
+    _live: {                                         // @120,260
+        popup {                                      // @140,280
+            page(text: "The Smithy's iron-banded door. Heat rolls out from the cracks.", speaker: InteractedPiece);  // @160,320
+            option(text: "Step inside.") {
+                flags(set: [SuppliesVisited]);                // @200,380
+                goToNextStep();                      // @200,420
+                end;                                 // @200,460
+            }
+            option(text: "Not yet.") {
+                end;                                 // @200,560
+            }
+        }
+        end;                                         // @140,620
+    }
+
+    _browsed: {                                      // @120,700
+        popup {                                      // @140,720
+            page(text: "A clerk waves you along — you've already browsed The Smithy this visit through town.");                  // @160,760
+        }
+        end;                                         // @140,820
+    }
+}

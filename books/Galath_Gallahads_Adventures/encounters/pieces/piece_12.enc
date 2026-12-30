@@ -1,0 +1,16 @@
+encounter piece_12 "Corvin, Gate Watch" on interact() {     // @0,0
+
+    faceEachOther();                                        // @100,20
+    popup(vote: party) {                                    // @120,60
+        page(text: "Corvin levels his halberd across the garden gate. \"The noble quarter is by invitation. A well-made case might sway me.\"", speaker: InteractedPiece);
+        option(text: "\"A friend of the quarter, surely.\" (Charisma check)", check: ability, ability: Charisma, dc: 12) {
+            popup {                                         // @180,180
+                page(text: "Corvin studies you a long moment, then straightens. \"Fine. On your head be it. Mind the rose hedges.\"", speaker: InteractedPiece);
+            }
+            end;
+        }
+        option(text: "Back away.") {
+            end;
+        }
+    }
+}

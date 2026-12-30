@@ -1,0 +1,8 @@
+encounter ShapeC "Shape C" on interact() {   // @0,0
+
+    if flags(flags: [ShapeVisited]) goto _later;
+    popup { page(text: "Shape C first time."); }
+    end;
+    _later: { popup { page(text: "Shape C again."); } end;
+    }
+}

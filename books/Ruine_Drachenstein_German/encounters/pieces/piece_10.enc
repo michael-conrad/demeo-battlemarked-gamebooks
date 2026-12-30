@@ -1,0 +1,5 @@
+encounter piece_10 on interact() {                          // @44,46
+
+    giveCard(cards: [InsectPlague], target: AllHeroes);     // @355,117
+    end;
+}

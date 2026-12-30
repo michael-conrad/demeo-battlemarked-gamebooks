@@ -1,0 +1,64 @@
+encounter piece_15 on interact() {                          // @44,46
+
+    if flags(flags: [flag_2]) {                             // @289.6,47.20002
+        if flags(flags: [flag_15]) {                        // @537.600037,47.20002
+            cutsceneDialogue {                              // @785.600037,47.20002
+                page(text: "Leyla Shadowseek has been saved.");
+            }
+            end;
+        }
+        popup {                                             // @540.000061,186.799988
+            page(text: "Petrified while sleeping. Maybe she would have been safer if she had the keys.");
+            option(text: "Look for clues to her identity.", check: ability, ability: Wisdom, dc: 14) {
+                popup {                                     // @788.000061,241.200012
+                    page(text: "Judging by the armour, and the bodies you've already accounted for, you figure this must by Leyla.\n\nYou call the name, and after a moment the true name begins to appear.");
+                }
+                goto _popup9;
+            } else {
+                popup {                                     // @543.742249,522.4066
+                    page(text: "There are only a handful of people this could be.");
+                    option(text: "This must be Azizi.") {
+                        goto _popup8;
+                    }
+                    option(text: "This must be Sonja.") {
+                        goto _popup8;
+                    }
+                    option(text: "This must be Leyla.") {
+                        popup {                             // @787.999939,421.999939
+                            page(text: "You call the name Leyla, and after a moment the true name begins to appear.");
+                        }
+                        goto _popup9;
+                    }
+                }
+            }
+            option(text: "Move on.") {
+                end;
+            }
+        }
+    }
+    cutsceneDialogue {                                      // @288.000031,184.400024
+        page(text: "Petrified while sleeping. Maybe she would have been safer if she had the keys.");
+    }
+    end;
+
+    _popup9: {
+        popup {                                             // @1036,241.200012
+            page(text: "All people must join to fight this common enemy. It threatens us all.\n\nI may be departed, but I still fight. For my family! For the future!", speaker: InteractedPiece);
+        }
+        playVfx(vfx: VFXD_Impact_MagicalSecrets_Source, actor: InteractingPiece, anchorTag: Head); // @1283.19971,267.6001
+        flags(set: [flag_47]);                              // @1285.59961,412.4001
+        goto _flags12;
+    }
+
+    _popup8: {
+        popup {                                             // @788.0341,600.639465
+            page(text: "You call again and again, but nothing happens. Your luck improves when you move on to Leyla's name.");
+        }
+        goto _flags12;
+    }
+
+    _flags12: {
+        flags(set: [flag_4, flag_15]);                      // @1289.63989,716.4235
+        end;
+    }
+}

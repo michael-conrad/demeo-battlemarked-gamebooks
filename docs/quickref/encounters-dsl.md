@@ -1,9 +1,9 @@
-# encounters (.enc) — trigger + statement quickref (evidence tier: corpus×4 + metadata)
+# encounters (.enc) — trigger + statement quickref (evidence tier: corpus×4 + metadata + community reference corpus)
 
 Grammar: `encounter <Name> ["<Display>"] on <trigger>(args) { ... }` — graph-node serialization; every node line carries a trailing `// @x,y` editor coordinate comment (round-trips with the editor's graph), plus `goto _labelN;` labels (auto-named `_<firstStatement><nodeIndex>`), `@hidden`, block `else`.
 
 ## Triggers (7)
-`on startRound(round: N)` · `on repeatingRound(round: N, every: M)` · `on allEnemiesDead(round: N)` · `on tileEntered(round: N, tiles: [[x,y]])` · `on endOfStep(round: N)` (internal ENCOUNTER_ENDS) · `on interact()` · `on custom` (spelling/args unexercised — open question)
+`on startRound(round: N)` · `on repeatingRound(round: N, every: M)` · `on allEnemiesDead(round: N)` · `on tileEntered(round: N, tiles: [[x,y]], marker?: <name|None>)` · `on endOfStep(round: N)` (internal ENCOUNTER_ENDS) · `on interact()` · `on custom(round: N)` — **exercised**: spelling + round arg proven ×6 in Dungeon_Master_Class; the trigger's semantics beyond its args remain unproven [DMC corpus]. `marker:` observed on tileEntered with value `None` [DMC corpus].
 
 ## Statements (42-token table; 32 exercised in corpus)
 alwaysJump · assignActorId · campaignComplete · addInteraction · removeInteraction · clearLevelForCutscene · comment · conditionalFlags/conditionalRandom/conditionalRoundsPassed/conditionalPiecesOnBoard (branch nodes carrying branchTo + CountComparison) · cutsceneDialogue · despawnEnemies · despawnEnemiesOfType · despawnPiece (grantExp) · openDoor/closeDoor · faceEachOther · facePieces · flags (set/unset) · giveCard · giveGold · group · movePieces (teleport, waypoint lists) · parallel (lane [timeOffset]) · playPieceAnimation (PTL_*) · setPiecePose · playVfx (VFXD_*) · popup (page/vote/option) · removeCard · removeGold · removeTileEffect · setFreeVision · spawnInteractable (interaction:) · spawnPiece · spawnTileEffect (tile) · startQuest · apply/removeStatusEffects · goToNextStep · goToWorldMap · triggerEncounter · wait · end; · goto/else

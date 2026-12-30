@@ -1,0 +1,3 @@
+encounter ShapeJ "Shape J" on interact() {   // @0,0
+
+    popup { page(text: "Shape J."); option(text: "Buy (50 gold).", requires: gold, gold: 50, goldComparison: EqualOrGreaterThan, goldOwner: Hero, showWhenLocked: true) { removeGold(amount: 50); giveCard(cards: [PotionOfHealing]); end; } option(text: "Done.") { end; } } }

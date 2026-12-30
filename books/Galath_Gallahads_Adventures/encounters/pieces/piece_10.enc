@@ -1,0 +1,23 @@
+encounter piece_10 "Coin Shrine of Tymora" on interact() {  // @0,0
+
+    if flags(flags: [BlessingOfTymora]) {                   // @100,20
+        popup {                                             // @120,280
+            page(text: "The cup's felt is smooth now, and utterly empty. Tymora has already paid — luck does not subscribe.");
+        }
+        end;
+    }
+    popup(vote: party) {                                    // @100,60
+        page(text: "The standing stone bears the coin of Tymora. It looks smug. A dice cup sits at its base — someone has left a stray coin in the felt.");
+        option(text: "Rattle the dice cup.") {
+            flags(set: [BlessingOfTymora]);                 // @160,130
+            giveGold(amount: 25);                           // @160,170
+            popup {                                         // @160,210
+                page(text: "The dice land with the marked face up. On second look, the stray coin has moved; now it is 25 gold richer in your purse, and somehow you feel lucky. (Blessing of Tymora recorded.)");
+            }
+            end;
+        }
+        option(text: "Move on.") {
+            end;
+        }
+    }
+}

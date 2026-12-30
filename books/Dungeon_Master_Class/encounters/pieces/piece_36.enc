@@ -1,0 +1,27 @@
+encounter piece_36 on interact() {                          // @44,46
+
+    if flags(flags: [flag_2]) {                             // @309.599976,45.72171
+        if flags(flags: [flag_27]) {                        // @557.5999,45.72171
+            cutsceneDialogue {                              // @805.5999,45.72171
+                page(text: "Linflas has been saved.");
+            }
+            end;
+        }
+        popup {                                             // @559.9003,192.151749
+            page(text: "The body of an elf seems to stare off into the distance, seeing something beyond these walls. You prepare to tether his soul, but what name to use?");
+            option(text: "This must be Linflas.") {
+                popup {                                     // @806.4089,227.199982
+                    page(text: "Eternal thanks to you. I am ready.", speaker: InteractedPiece);
+                }
+                playVfx(vfx: VFXD_Impact_MagicalSecrets_Source, actor: InteractingPiece, anchorTag: Head); // @1055.67334,239.861771
+                flags(set: [flag_114]);                     // @1061.33276,385.6316
+                flags(set: [flag_4, flag_27]);              // @1304.811,532.6708
+                end;
+            }
+        }
+    }
+    cutsceneDialogue {                                      // @308,182.921738
+        page(text: "The body of an elf seems to stare off into the distance, seeing something beyond these walls.");
+    }
+    end;
+}

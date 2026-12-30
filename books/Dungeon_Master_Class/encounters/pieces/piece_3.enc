@@ -1,0 +1,71 @@
+encounter piece_3 on interact() {                           // @44,46
+
+    faceEachOther();                                        // @46.41443,172.9705
+    if flags(flags: [flag_2]) {                             // @297.096436,89.2419739
+        if flags(flags: [flag_4]) {                         // @32.13971,-320.2378
+            if flags(flags: [flag_5, flag_6, flag_7, flag_8, flag_9, flag_10, flag_11, flag_12, flag_13, flag_14, flag_15, flag_16, flag_17, flag_18, flag_19, flag_20, flag_21, flag_22, flag_23, flag_24, flag_25, flag_26, flag_27, flag_28]) { // @280.1397,-331.1958
+                popup {                                     // @550.5303,-417.402771
+                    page(text: "Praise Jergal, you've done it! These souls can be freed, every one!\n\nIt's you. It's all because of you. You will be showered with riches and praise for this. In the great beyond, I mean.\n\nThank you, one and all. I return to my camp now.", speaker: InteractedPiece);
+                }
+                playPieceAnimation(timeline: PTL_ActHappy, actor: InteractedPiece); // @780.8012,-300.0697
+                despawnPiece(actor: InteractedPiece, grantExp: true); // @989.5925,-300.300171
+                end;
+            }
+            popup {                                         // @283.246918,-522.9604
+                page(text: "Yes, good work, but you're not done yet.");
+            }
+            end;
+        }
+        popup {                                             // @283.087463,-192.814743
+            page(text: "Quick would be better than slow.");
+        }
+        end;
+    }
+    popup {                                                 // @540,46
+        page(text: "They died once already. Making them wait is just rude. Are you going to reconsider?", speaker: InteractedPiece);
+        option(text: "We'll do it.") {
+            goto _conditionalFlags11;
+        }
+        option(text: "What's in it for us?") {
+            popup {                                         // @812.9082,100.82637
+                page(text: "How about I don't intentionally spell your name wrong when it's your turn?", speaker: InteractedPiece);
+                option(text: "You've made your point.") {
+                    goto _conditionalFlags11;
+                }
+                option(text: "Doesn't matter to me. Bye.") {
+                    popup {                                 // @1052.16211,116.534149
+                        page(text: "When you fall dead into some ditch, I'll take my sweet time filing the seal. Enjoy the draft!", speaker: InteractedPiece);
+                    }
+                    end;
+                }
+            }
+        }
+        option(text: "Just checking if something ate you yet, with all the noise you're making.") {
+            facePieces(actors: [InteractedPiece], towards: direction, direction: East); // @557.496765,-217.966034
+            playPieceAnimation(timeline: PTL_ActShake, actor: InteractedPiece); // @654.6036,-86.21274
+            end;
+        }
+    }
+
+    _conditionalFlags11: {
+        if flags(flags: [flag_3]) {                         // @956.1124,-82.45036
+            flags(set: [flag_2]);                           // @1289.07446,-128.062332
+            popup {                                         // @1544.33435,-83.55821
+                page(text: "Good. Go in peace. I mean, that's what they say. There's actually a considerable amount of violence ahead.", speaker: InteractedPiece);
+            }
+            end;
+        }
+        flags(set: [flag_3]);                               // @1290.67346,13.8092346
+        flags(set: [flag_2]);                               // @1294.02478,155.340378
+        popup {                                             // @1545.89319,117.79525
+            page(text: "The annoyed Doom Scrivner recounts the names and stories of 24 people who all ended here. The skulls at his belt clack like chattering teeth as he digs through his satchel. Finally, he pulls out a bundle of vellum strips in a white-gloved hand.");
+            page(text: "Take up my task. Find them all. Then lay a strip across a each corpse's head and speak their name. This wakes the soul, draws it to you, and tethers it here.\n\nYou'll know it took when the script appears. That is the true name, which I must add to the Scoll of the End. Bring them back to me, completed.", speaker: InteractedPiece);
+        }
+        popup {                                             // @1793.89319,117.79525
+            page(text: "There are 24 petrified bodies ahead.\n\nTo free them, you must interact by clicking the [...] speech bubble, and guessing their name.");
+            option(text: "Got it.") {
+                end;
+            }
+        }
+    }
+}

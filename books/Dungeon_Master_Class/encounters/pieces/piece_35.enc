@@ -1,0 +1,47 @@
+encounter piece_35 on interact() {                          // @44,46
+
+    if flags(flags: [flag_2]) {                             // @290.399963,48.1217346
+        if flags(flags: [flag_26]) {                        // @538.399963,48.1217346
+            cutsceneDialogue {                              // @786.399963,48.1217346
+                page(text: "Gando Thurfoot has been saved.");
+            }
+            end;
+        }
+        popup {                                             // @540.7004,194.551773
+            page(text: "The rigid body of an old halfling stands eyeing a treasure chest.");
+            option(text: "This must be Stamm.", requires: flags, flags: [flag_18], flagCheck: All, flagState: Unset, showWhenLocked: false) {
+                goto _popup6;
+            }
+            option(text: "This must be Gando.") {
+                popup {                                     // @787.6065,239.12886
+                    page(text: "The tethering is a success, and the disembodied voice of Gando addresses you.");
+                }
+                popup {                                     // @1037.60889,48.0000153
+                    page(text: "Once more into the breach, yes? Sure'n I'll be helping you out. But first there's the small matter of, ah... could you show me what's in that chest?", speaker: InteractedPiece);
+                }
+                playVfx(vfx: VFXD_Impact_MagicalSecrets_Source, actor: InteractingPiece, anchorTag: Head); // @1036.47339,242.2618
+                flags(set: [flag_113]);                     // @1042.13281,388.031616
+                goto _flags10;
+            }
+            option(text: "This must be Boris.", requires: flags, flags: [flag_9], flagCheck: All, flagState: Unset, showWhenLocked: false) {
+                goto _popup6;
+            }
+        }
+    }
+    cutsceneDialogue {                                      // @288.8,185.321762
+        page(text: "Something about this statue makes you want to put it out in a garden.");
+    }
+    end;
+
+    _popup6: {
+        popup {                                             // @787.4795,427.82782
+            page(text: "The tethering fails, but you eventually get it right with the name Gando.");
+        }
+        goto _flags10;
+    }
+
+    _flags10: {
+        flags(set: [flag_4, flag_26]);                      // @1285.61108,535.0708
+        end;
+    }
+}

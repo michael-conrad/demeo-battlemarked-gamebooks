@@ -1,4 +1,4 @@
-encounter piece_1 on interact() {                           // @0,0
+encounter piece_1 "Agent Probe Piece" on interact() {                           // @0,0
 
     if flags(flags: [AgentPrototypeCleared]) goto end;      // @100,20
     flags(set: [AgentPrototypeCleared]);                    // @100,60

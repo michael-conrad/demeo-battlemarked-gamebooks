@@ -1,0 +1,80 @@
+encounter piece_25 on interact() {                          // @44,46
+
+    if flags(flags: [flag_2]) {                             // @307.999969,50.3999939
+        if flags(flags: [flag_20]) {                        // @556,50.3999939
+            cutsceneDialogue {                              // @804,50.3999939
+                page(text: "Leif The Valiant has been saved.");
+            }
+            end;
+        }
+        popup {                                             // @558.300354,196.830048
+            page(text: "This statue-like corpse looks like he has a seafaring warrior of the Sword Coast.");
+            option(text: "Remember from the stories which one this was.", check: ability, ability: Intelligence, dc: 10) {
+                end;
+            } else {
+                popup {                                     // @559.194153,449.073059
+                    page(text: "Thinking about it, there are more options than you first realized.");
+                    option(text: "It must be Halk.") {
+                        goto _popup3;
+                    }
+                    option(text: "It must be Leif.") {
+                        popup {                             // @803.2065,244.6071
+                            page(text: "Correct!");
+                        }
+                        popup {                             // @1056.45984,54.82122
+                            page(text: "What good is dying if there are no songs and stories about it?! Take me out of this accursed place, and I'll make sure the sailors sing your names, too!", speaker: InteractedPiece);
+                            option(text: "Offer to write an ode about him.", requires: card, cards: [BardicInspiration], cardCheck: All, cardPresence: Present, cardOwner: Party, showWhenLocked: false) {
+                                goto _popup12;
+                            }
+                            option(text: "Convince Leif to help you.", check: ability, ability: Charisma, dc: 10, requires: card, cards: [BardicInspiration], cardCheck: All, cardPresence: Absent, cardOwner: Party, showWhenLocked: false) {
+                                goto _popup12;
+                            } else {
+                                popup {                     // @1054.0813,337.477081
+                                    page(text: "Leif goes silent, his will to fight defeated by death.");
+                                }
+                                goto _flags4;
+                            }
+                            option(text: "Call him to battle once more.", requires: card, cards: [BattleCry], cardCheck: All, cardPresence: Present, cardOwner: Hero, showWhenLocked: false) {
+                                goto _popup12;
+                            }
+                        }
+                    }
+                    option(text: "It must be Linflas.") {
+                        goto _popup3;
+                    }
+                    option(text: "Move on.") {
+                        end;
+                    }
+                }
+            }
+            option(text: "Move on.") {
+                end;
+            }
+        }
+    }
+    cutsceneDialogue {                                      // @306.4,187.6
+        page(text: "This statue-like corpse looks like he has a seafaring warrior of the Sword Coast.");
+    }
+    end;
+
+    _popup3: {
+        popup {                                             // @805.115234,438.470825
+            page(text: "Wrong. You tether Leif's soul, but he does not communicate with you.");
+        }
+        goto _flags4;
+    }
+
+    _popup12: {
+        popup {                                             // @1311.25024,58.7325439
+            page(text: "Yes, yes! Why settle for 10 verses when my conquests could not be described in less than 20? To battle!", speaker: InteractedPiece);
+        }
+        playVfx(vfx: VFXD_Impact_MagicalSecrets_Source, actor: InteractingPiece, anchorTag: Head); // @1307.788,266.408875
+        flags(set: [flag_110]);                             // @1306.022,405.990936
+        goto _flags4;
+    }
+
+    _flags4: {
+        flags(set: [flag_4, flag_20]);                      // @1304.93408,587.0509
+        end;
+    }
+}

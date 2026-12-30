@@ -1,0 +1,22 @@
+encounter piece_9 "Moon Shrine of Selune" on interact() {   // @0,0
+
+    if flags(flags: [BlessingOfSelune]) {                   // @100,20
+        popup {                                             // @120,240
+            page(text: "The crescent glows faintly for you already. The moon does not bless twice in one visit.");
+        }
+        end;
+    }
+    popup(vote: party) {                                    // @100,60
+        page(text: "The standing stone bears the crescent of Selune. Offer a prayer?");
+        option(text: "Pray.") {
+            flags(set: [BlessingOfSelune]);                 // @160,130
+            popup {                                         // @160,170
+                page(text: "Moonlight pools briefly around the stone, though the lamps are out. You feel watched over. (Blessing of Selune recorded.)");
+            }
+            end;
+        }
+        option(text: "Move on.") {
+            end;
+        }
+    }
+}

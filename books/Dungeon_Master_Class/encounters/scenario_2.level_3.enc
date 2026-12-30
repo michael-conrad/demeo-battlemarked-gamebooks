@@ -1,0 +1,58 @@
+encounter interaction1 on interact() {                      // @44,46
+
+    popup {                                                 // @292,46
+        page(text: "The Firestaff is yours.");
+    }
+    despawnPiece(actor: InteractedPiece);                   // @540,46
+    flags(set: [flag_162]);                                 // @788,46
+    spawnPiece {                                            // @1036,46
+        spawn(id: Golem1, piece: piece_54, at: [19, 29], facing: fixed, rotation: 270);
+        spawn(id: Golem2, piece: piece_54, at: [26, 29], facing: fixed, rotation: 90);
+    }
+    end;
+}
+
+encounter event_1 "Arrive" on startRound(round: 1) {        // @44,46
+
+    playVfx(vfx: VFXD_FrostmournBonfire_Blue, at: tile, tile: [23, 29]); // @292,46
+    end;
+}
+
+encounter event_2 "Setup" on startRound(round: 1) {         // @44,46
+
+    if flags(flags: [flag_39]) {                            // @286.400024,58.8567123
+        popup {                                             // @571.985352,59.09957
+            page(text: "The soul of Sonja grants you barbaric rage..");
+        }
+        applyStatusEffects(effects: [DrumFueledFrenzy], actors: [HeroMain, HeroSubA, HeroSubB, HeroSubC], duration: indefinite); // @832.051147,55.2000046
+    }
+    if flags(flags: [flag_47]) {                            // @290.044617,269.9118
+        popup {                                             // @575.6299,270.154663
+            page(text: "The soul of Leyla grants you speed.");
+        }
+        applyStatusEffects(effects: [Longstrider], actors: [HeroMain, HeroSubA, HeroSubB, HeroSubC], duration: indefinite); // @835.6957,266.255127
+        end;
+    }
+    end;
+}
+
+encounter event_3 "Maintenance (Every Turn)" on repeatingRound(round: 1, every: 1) { // @44,46
+
+    end;
+}
+
+encounter event_4 "Intro" on tileEntered(round: 1, tiles: [[6, 30], [5, 30], [4, 30], [3, 30], [2, 30], [7, 30], [7, 31], [6, 31], [5, 31], [4, 31], [3, 31], [2, 31], [2, 32], [3, 32], [4, 32], [5, 32], [6, 32], [7, 32]]) { // @44,46
+
+    popup {                                                 // @292,46
+        page(text: "Above the great double doors is a sign:\n\n\"The Tomb of the Firestaff\"");
+    }
+    end;
+}
+
+encounter interaction2 on interact() {                      // @44,46
+
+    flags(set: [flag_164]);                                 // @292,46
+    removeStatusEffects(effects: [Longstrider, DrumFueledFrenzy], actors: [HeroMain, HeroSubA, HeroSubB, HeroSubC]); // @540,46
+    goToNextStep();                                         // @788,46
+    end;
+}

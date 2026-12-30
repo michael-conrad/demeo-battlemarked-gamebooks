@@ -1,0 +1,6 @@
+encounter piece_6 on interact() {                           // @44,46
+
+    giveCard(cards: [InsectPlague], target: AllHeroes);     // @299,170
+    despawnPiece(actor: InteractedPiece, vfx: VFXD_Impact_GoldExplosionSmall); // @556,138
+    end;
+}

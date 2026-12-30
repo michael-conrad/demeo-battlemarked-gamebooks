@@ -1,0 +1,70 @@
+encounter piece_10 on interact() {                          // @44,46
+
+    if flags(flags: [flag_2]) {                             // @284,44.8000031
+        if flags(flags: [flag_13]) {                        // @532,44.8000031
+            cutsceneDialogue {                              // @780,44.8000031
+                page(text: "Gothmog has been saved.");
+            }
+            end;
+        }
+        popup {                                             // @534.4,184.399979
+            page(text: "This figure is completely cloaked, its face obscured by a cowl. This could be anyone the size of a human.");
+            option(text: "Surely, the stories must mention this.", check: ability, ability: Intelligence, dc: 10) {
+                popup {                                     // @782.4,238.8
+                    page(text: "It's not the stories, but the lack of stories. There is almost no mention of Gothmog, like they avoided any kind of recognition.\n\nYou call forth the soul of Gothmog, causing their true name to appear on the vellum strip.");
+                }
+                goto _popup9;
+            } else {
+                popup {                                     // @535.7422,512.8066
+                    page(text: "Anyone can throw on a cloak!");
+                    option(text: "This must be Elija.") {
+                        goto _popup8;
+                    }
+                    option(text: "This must be Alex.", requires: flags, flags: [flag_10], flagCheck: All, flagState: Unset, showWhenLocked: false) {
+                        goto _popup8;
+                    }
+                    option(text: "This must be Gothmog.") {
+                        popup {                             // @782.3999,419.5999
+                            page(text: "You call forth the soul of Gothmog, causing their true name to appear on the vellum strip.");
+                        }
+                        goto _popup9;
+                    }
+                    option(text: "This must be Leyla.") {
+                        goto _popup8;
+                    }
+                    option(text: "This must be Halk.") {
+                        goto _popup8;
+                    }
+                }
+            }
+            option(text: "Move on.") {
+                end;
+            }
+        }
+    }
+    cutsceneDialogue {                                      // @282.400024,182.000015
+        page(text: "This figure is completely cloaked, its face obscured by a cowl.");
+    }
+    end;
+
+    _popup9: {
+        popup {                                             // @1030.4,238.8
+            page(text: "So close to falling. Eternally. I need to see this through. To redeem myself. My powers are yours. Take them.", speaker: InteractedPiece);
+        }
+        playVfx(vfx: VFXD_Impact_MagicalSecrets_Source, actor: InteractingPiece, anchorTag: Head); // @1277.59973,265.200073
+        flags(set: [flag_37]);                              // @1279.99963,410.000061
+        goto _flags12;
+    }
+
+    _popup8: {
+        popup {                                             // @782.4341,598.239441
+            page(text: "No, that's not it.\n\nYou go through half the roster before discovering this is Gothmog.");
+        }
+        goto _flags12;
+    }
+
+    _flags12: {
+        flags(set: [flag_4, flag_13]);                      // @1284.03992,714.0235
+        end;
+    }
+}

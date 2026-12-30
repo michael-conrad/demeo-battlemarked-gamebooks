@@ -1,0 +1,6 @@
+encounter ShapeA "Shape A" on interact() {   // @0,0
+
+    faceEachOther();
+    popup { page(text: "Shape A."); }
+    end;
+}

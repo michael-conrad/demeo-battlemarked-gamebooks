@@ -1,0 +1,297 @@
+schemaVersion: 24
+guid: 9e3a06f581f0487fb171e6b6cdf5e460
+revision: 0
+displayName: Shape Probe (disposable)
+description: Which event shapes does the editor's wire graph flag?
+language: en
+loadingScreen: Campaign_1_Embers_Of_Chaos_0
+mapScene: Assets/RG/Scenes/C01_Scenes/CampaignScenes/C01_AGreenPeace_MapScene.unity
+launchSettings:
+- displayName: Shape Probe
+  sortOrder: 0
+flags:
+- id: ShapeVisited
+  displayName: ShapeVisited
+  scope: Campaign
+  description: Shape probe flag.
+pieces:
+- id: ShapeA
+  displayName: ShapeA
+  nameNumber: 1
+  kind: interactable
+  preset: character
+  overrideStats: false
+  overrideCards: false
+  view: UthgardtChieftain
+  size: Medium
+  showBaseplate: true
+  visualScale: 1
+  hp: 1
+  attack: 0
+  movementRange: 0
+  interactionFile: encounters/pieces/ShapeA.enc
+- id: ShapeB
+  displayName: ShapeB
+  nameNumber: 1
+  kind: interactable
+  preset: character
+  overrideStats: false
+  overrideCards: false
+  view: UthgardtChieftain
+  size: Medium
+  showBaseplate: true
+  visualScale: 1
+  hp: 1
+  attack: 0
+  movementRange: 0
+  interactionFile: encounters/pieces/ShapeB.enc
+- id: ShapeC
+  displayName: ShapeC
+  nameNumber: 1
+  kind: interactable
+  preset: character
+  overrideStats: false
+  overrideCards: false
+  view: UthgardtChieftain
+  size: Medium
+  showBaseplate: true
+  visualScale: 1
+  hp: 1
+  attack: 0
+  movementRange: 0
+  interactionFile: encounters/pieces/ShapeC.enc
+- id: ShapeD
+  displayName: ShapeD
+  nameNumber: 1
+  kind: interactable
+  preset: character
+  overrideStats: false
+  overrideCards: false
+  view: UthgardtChieftain
+  size: Medium
+  showBaseplate: true
+  visualScale: 1
+  hp: 1
+  attack: 0
+  movementRange: 0
+  interactionFile: encounters/pieces/ShapeD.enc
+- id: ShapeE
+  displayName: ShapeE
+  nameNumber: 1
+  kind: interactable
+  preset: character
+  overrideStats: false
+  overrideCards: false
+  view: UthgardtChieftain
+  size: Medium
+  showBaseplate: true
+  visualScale: 1
+  hp: 1
+  attack: 0
+  movementRange: 0
+  interactionFile: encounters/pieces/ShapeE.enc
+- id: ShapeF
+  displayName: ShapeF
+  nameNumber: 1
+  kind: interactable
+  preset: character
+  overrideStats: false
+  overrideCards: false
+  view: UthgardtChieftain
+  size: Medium
+  showBaseplate: true
+  visualScale: 1
+  hp: 1
+  attack: 0
+  movementRange: 0
+  interactionFile: encounters/pieces/ShapeF.enc
+- id: ShapeH
+  displayName: ShapeH
+  nameNumber: 1
+  kind: interactable
+  preset: character
+  overrideStats: false
+  overrideCards: false
+  view: UthgardtChieftain
+  size: Medium
+  showBaseplate: true
+  visualScale: 1
+  hp: 1
+  attack: 0
+  movementRange: 0
+  interactionFile: encounters/pieces/ShapeH.enc
+- id: ShapeI
+  displayName: ShapeI
+  nameNumber: 1
+  kind: interactable
+  preset: character
+  overrideStats: false
+  overrideCards: false
+  view: UthgardtChieftain
+  size: Medium
+  showBaseplate: true
+  visualScale: 1
+  hp: 1
+  attack: 0
+  movementRange: 0
+  interactionFile: encounters/pieces/ShapeI.enc
+- id: ShapeJ
+  displayName: ShapeJ
+  nameNumber: 1
+  kind: interactable
+  preset: character
+  overrideStats: false
+  overrideCards: false
+  view: UthgardtChieftain
+  size: Medium
+  showBaseplate: true
+  visualScale: 1
+  hp: 1
+  attack: 0
+  movementRange: 0
+  interactionFile: encounters/pieces/ShapeJ.enc
+- id: ShapeK
+  displayName: ShapeK
+  nameNumber: 1
+  kind: interactable
+  preset: character
+  overrideStats: false
+  overrideCards: false
+  view: UthgardtChieftain
+  size: Medium
+  showBaseplate: true
+  visualScale: 1
+  hp: 1
+  attack: 0
+  movementRange: 0
+  interactionFile: encounters/pieces/ShapeK.enc
+- id: ShapeL
+  displayName: ShapeL
+  nameNumber: 1
+  kind: interactable
+  preset: character
+  overrideStats: false
+  overrideCards: false
+  view: UthgardtChieftain
+  size: Medium
+  showBaseplate: true
+  visualScale: 1
+  hp: 1
+  attack: 0
+  movementRange: 0
+  interactionFile: encounters/pieces/ShapeL.enc
+- id: ShapeM
+  displayName: ShapeM
+  nameNumber: 1
+  kind: interactable
+  preset: character
+  overrideStats: false
+  overrideCards: false
+  view: UthgardtChieftain
+  size: Medium
+  showBaseplate: true
+  visualScale: 1
+  hp: 1
+  attack: 0
+  movementRange: 0
+  interactionFile: encounters/pieces/ShapeM.enc
+scenes:
+- version: 13
+  file: levels/ShapeBoard.lvl
+  sizeX: 16
+  sizeY: 16
+scenarios:
+- id: scenario_1
+  displayName: Shape Probe
+  description: Shape matrix.
+  mapPos:
+    x: 0.92
+    y: 0.86
+  markerKind: mainQuest
+  markerIcon: MapMarkersIcon_Tavern
+  steps:
+  - id: SB
+    type: level
+    displayName: The Shape Board
+    level: custom/ShapeBoard
+    enableAiDirector: false
+    friendlyArea: false
+    spawn:
+      static:
+        heroSpawns:
+        - - 5
+          - 6
+        - - 6
+          - 6
+        - - 5
+          - 7
+        - - 6
+          - 7
+        enemies:
+        - at:
+          - 10
+          - 4
+          piece: ShapeA
+          rotation: 0
+        - at:
+          - 11
+          - 5
+          piece: ShapeB
+          rotation: 0
+        - at:
+          - 12
+          - 6
+          piece: ShapeC
+          rotation: 0
+        - at:
+          - 10
+          - 7
+          piece: ShapeD
+          rotation: 0
+        - at:
+          - 11
+          - 8
+          piece: ShapeE
+          rotation: 0
+        - at:
+          - 12
+          - 9
+          piece: ShapeF
+          rotation: 0
+        - at:
+          - 9
+          - 10
+          piece: ShapeH
+          rotation: 0
+        - at:
+          - 10
+          - 11
+          piece: ShapeI
+          rotation: 0
+        - at:
+          - 11
+          - 12
+          piece: ShapeJ
+          rotation: 0
+        - at:
+          - 10
+          - 13
+          piece: ShapeK
+          rotation: 0
+        - at:
+          - 7
+          - 12
+          piece: ShapeL
+          rotation: 0
+        - at:
+          - 7
+          - 4
+          piece: ShapeM
+          rotation: 0
+        - at:
+          - 13
+          - 10
+          piece: 2x2Exit
+          rotation: 0
+          interaction: EndProbe
+    encountersFile: encounters/scenario_1.SB.enc

@@ -1,0 +1,24 @@
+encounter piece_5 "Marla, Apothecary" on interact() {       // @0,0
+
+    _counter: {
+        popup {                                             // @120,80
+            page(text: "Marla beams behind a wall of stoppered flasks.\n\"Welcome to the Apothecary of Galath. Everything fresh this week — honest, mostly.\" (A thin purse earns a kind nod and no goods.)", speaker: InteractedPiece);
+            option(text: "Buy Potion of Healing (50 gold).", requires: gold, gold: 50, goldComparison: EqualOrGreaterThan, goldOwner: Hero, showWhenLocked: true) {
+                removeGold(amount: 50);                     // @180,180
+                giveCard(cards: [PotionOfHealing]);         // @180,220
+                goto _counter;
+            }
+            option(text: "Buy Potion of Magic (75 gold).", requires: gold, gold: 75, goldComparison: EqualOrGreaterThan, goldOwner: Hero, showWhenLocked: true) {
+                removeGold(amount: 75);                     // @180,380
+                giveCard(cards: [PotionOfMagic]);           // @180,420
+                goto _counter;
+            }
+            option(text: "That's all for now.") {
+                popup {                                     // @160,580
+                    page(text: "\"Mind the step,\" Marla says, already back to her brewing.", speaker: InteractedPiece);
+                }
+                end;
+            }
+        }
+    }
+}

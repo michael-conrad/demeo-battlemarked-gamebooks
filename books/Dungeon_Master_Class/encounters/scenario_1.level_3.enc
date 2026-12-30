@@ -1,0 +1,1456 @@
+encounter interaction1 on interact() {                      // @6.61094666,49.56088
+
+    if flags(flags: [flag_87]) {                            // @268.714722,48.7082062
+        popup {                                             // @496.390747,-47.65876
+            page(text: "You need a gold key from this level to unlock the door.");
+            option(text: "Unlock with a gold key.", requires: flags, flags: [flag_81, flag_82, flag_83, flag_84, flag_85, flag_86, flag_41, flag_107], flagCheck: Any, flagState: Set, showWhenLocked: false) {
+                goto _despawnPiece1;
+            }
+            option(text: "Pick the lock.", check: ability, ability: Dexterity, dc: 19, requires: card, cards: [Stealth], cardCheck: All, cardPresence: Present, cardOwner: Hero, showWhenLocked: false) {
+                popup {                                     // @784.938354,30.2372513
+                    page(text: "You picked the lock! These seem to be getting harder to breech.");
+                }
+                despawnPiece(actor: GoldGate1, vfx: VFXD_GustOfWind); // @1015.33789,36.9995651
+                openDoor(at: [21, 11]);                     // @1277.011,35.5608826
+                end;
+            } else {
+                popup {                                     // @787.4723,224.354584
+                    page(text: "No good. These locks seem to be getting harder to breech.");
+                }
+                flags(set: [flag_87]);                      // @1023.0094,226.13504
+                end;
+            }
+            option(text: "Move on.") {
+                end;
+            }
+        }
+    }
+    popup {                                                 // @495.9232,-263.174561
+        page(text: "You need a gold key from this level to unlock the door.");
+        option(text: "Unlock with a gold key.", requires: flags, flags: [flag_81, flag_82, flag_83, flag_84, flag_85, flag_86, flag_41, flag_107], flagCheck: Any, flagState: Set, showWhenLocked: false) {
+            goto _despawnPiece1;
+        }
+        option(text: "Move on.") {
+            end;
+        }
+    }
+
+    _despawnPiece1: {
+        despawnPiece(actor: GoldGate1, vfx: VFXD_GustOfWind); // @781.5432,-112.926849
+        openDoor(at: [21, 11]);                             // @1029.54321,-112.926849
+        triggerEncounter(target: event_1);                  // @1268.47937,-115.740738
+        end;
+    }
+}
+
+encounter event_4 "Arrive" on startRound(round: 1) {        // @44,46
+
+    spawnTileEffect(tileEffect: SecretTwinkle_HiddenInFoW) { // @48,180
+        tile(at: [13, 3]);
+        tile(at: [11, 3]);
+        tile(at: [9, 3]);
+        tile(at: [7, 3]);
+        tile(at: [5, 3]);
+        tile(at: [3, 3]);
+        tile(at: [1, 3]);
+        tile(at: [27, 19]);
+    }
+    flags(set: [flag_94]);                                  // @278.400024,44.00003
+    spawnTileEffect(tileEffect: SecretTwinkle_HiddenInFoW) { // @279.2,180.399979
+        tile(at: [1, 21]);
+        tile(at: [9, 7]);
+        tile(at: [2, 14]);
+    }
+    spawnTileEffect(tileEffect: SecretTwinkle_HiddenInFoW) { // @302.800018,208.399979
+        tile(at: [30, 23]);
+    }
+    spawnTileEffect(tileEffect: Gold, amount: 150) {        // @540,46
+        tile(at: [7, 9]);
+        tile(at: [5, 9]);
+        tile(at: [3, 9]);
+        tile(at: [6, 8]);
+        tile(at: [4, 8]);
+    }
+    spawnTileEffect(tileEffect: Gold, amount: 2) {          // @543.2,190.3999
+        tile(at: [21, 4]);
+    }
+    applyStatusEffects(effects: [Petrified], actors: [Statue18, Statue19, Statue20, Statue21, Statue22, Statue23], duration: indefinite); // @776.56134,47.64296
+    setPiecePose(actor: Statue19, pose: Combat);            // @777.291138,190.748108
+    setPiecePose(actor: Statue23, pose: Combat);            // @801.385132,220.926727
+    end;
+
+    _comment5: {
+        comment(text: "Glimmer on levers (never stops)");   // @49,309.000031
+        end;
+    }
+
+    _comment6: {
+        comment(text: "Puzzle start");                      // @277.799957,-118.999962
+        end;
+    }
+
+    _comment7: {
+        comment(text: "Gold in vault, and also a small amount to enter the vault"); // @537,-117.400024
+        end;
+    }
+
+    _comment8: {
+        comment(text: "All single-use glimmers");           // @280.199982,345.8
+        end;
+    }
+
+    _comment11: {
+        comment(text: "Petrify lost souls");                // @774.04425,-119.839958
+        end;
+    }
+}
+
+encounter event_11 "Setup" on startRound(round: 1) {        // @44,46
+
+    if flags(flags: [flag_100]) {                           // @304.800018,46.59999
+        if flags(flags: [flag_22, flag_23, flag_24, flag_25, flag_26, flag_27]) { // @552.8,35.2000046
+            popup {                                         // @800.8,35.2000046
+                page(text: "There are no more souls here to save.");
+                option(text: "Proceed to level 4.") {
+                    goto _goToNextStep6;
+                }
+                option(text: "Stay here.") {
+                    end;
+                }
+            }
+        }
+        popup {                                             // @802.200134,249.600052
+            page(text: "There are still souls here to save.");
+            option(text: "Proceed to level 4.") {
+                goto _goToNextStep6;
+            }
+            option(text: "Stay here.") {
+                end;
+            }
+        }
+    }
+    if flags(flags: [flag_29]) {                            // @310.399963,466.400024
+        if flags(flags: [flag_100]) goto _applyStatusEffects8; // @558.399963,466.400024
+        popup {                                             // @794.399963,544.4
+            page(text: "The soul of Zed grants you heroism.");
+        }
+        goto _applyStatusEffects8;
+    }
+    end;
+
+    _goToNextStep6: {
+        goToNextStep();                                     // @1038.40015,252.000015
+        end;
+    }
+
+    _applyStatusEffects8: {
+        applyStatusEffects(effects: [BardicInspiration], actors: [HeroMain, HeroSubA, HeroSubB, HeroSubC], duration: indefinite); // @1042.40015,446.65567
+        end;
+    }
+}
+
+encounter event_1 "Key 2 Remove Gold Key" on custom(round: 1) { // @-458.280853,50.9149628
+
+    if flags(flags: [flag_107]) {                           // @-210.280853,50.9149628
+        flags(unset: [flag_107]);                           // @41.78716,-95.81082
+        end;
+    }
+    if flags(flags: [flag_41]) {                            // @42,49.9999847
+        flags(unset: [flag_41]);                            // @287.602051,-98.81498
+        end;
+    }
+    if flags(flags: [flag_81]) {                            // @292,46
+        flags(unset: [flag_81]);                            // @540,-96
+        end;
+    }
+    if flags(flags: [flag_82]) {                            // @540,46
+        flags(unset: [flag_82]);                            // @788,-96
+        end;
+    }
+    if flags(flags: [flag_83]) {                            // @788,46
+        flags(unset: [flag_83]);                            // @1036,-96
+        end;
+    }
+    if flags(flags: [flag_84]) {                            // @1036,46
+        flags(unset: [flag_84]);                            // @1284,-96
+        end;
+    }
+    if flags(flags: [flag_85]) {                            // @1284,46
+        flags(unset: [flag_85]);                            // @1532,-96
+        end;
+    }
+    flags(unset: [flag_86]);                                // @1532,46
+    end;
+}
+
+encounter event_2 "Puzzle 2 Switches" on tileEntered(round: 1, tiles: [[13, 13], [12, 13]]) { // @44,46
+
+    popup {                                                 // @292,46
+        page(text: "Carved into the wall by the door is a phrase:\n\n\"Chambers of the Guardian\"");
+    }
+    end;
+}
+
+encounter event_3 "Puzzle 2 Matrix" on tileEntered(round: 1, tiles: [[16, 22], [17, 22]]) { // @44,46
+
+    popup {                                                 // @296.000031,48.7999954
+        page(text: "Carved into the wall by the door are the words:\n\n\"The Matrix\"");
+    }
+    end;
+}
+
+encounter interaction2 on interact() {                      // @44,46
+
+    popup {                                                 // @303.200043,50.3999863
+        page(text: "In the stone wall next to the door is carved, \"The Vault\".\n\nThere is no apparent way to open the door, but a metal plaque with a slot the size of a coin reads, \"You must pay for your entrance\".");
+        option(text: "Pay the entrance fee.", requires: gold, gold: 2, goldComparison: EqualOrGreaterThan, goldOwner: Hero, showWhenLocked: true) {
+            removeGold(amount: 2, target: MainHero);        // @551.2001,50.3999863
+            despawnPiece(actor: InteractedPiece, vfx: VFXD_GustOfWind); // @799.2001,50.3999863
+            openDoor(at: [13, 19]);                         // @1047.20007,50.3999863
+            end;
+        }
+        option(text: "Move on.") {
+            end;
+        }
+    }
+}
+
+encounter event_5 "Puzzle 2 Gold Coin" on tileEntered(round: 1, tiles: [[9, 7]]) { // @44,46
+
+    popup {                                                 // @292,46
+        page(text: "Ho, there's a gold coin on the floor.");
+    }
+    giveGold(amount: 1, target: MainHero);                  // @540,46
+    end;
+}
+
+encounter event_6 "Puzzle 2 Silver Coin" on tileEntered(round: 1, tiles: [[2, 14]]) { // @44,46
+
+    popup {                                                 // @292,46
+        page(text: "You spy a silver piece trapped between two flagstones.");
+    }
+    flags(set: [flag_88]);                                  // @540,46
+    end;
+}
+
+encounter event_7 "Puzzle 2 Copper Coin" on tileEntered(round: 1, tiles: [[1, 21]]) { // @44,46
+
+    popup {                                                 // @292.8,47.1999969
+        page(text: "That glimmer was just a copper piece. You pick it up.");
+    }
+    flags(set: [flag_89]);                                  // @537.600037,49.1999969
+    end;
+}
+
+encounter interaction3 on interact() {                      // @44,46
+
+    popup {                                                 // @292,46
+        page(text: "There is a gold key inside.");
+    }
+    flags(set: [flag_82]);                                  // @540,46
+    playPieceAnimation(timeline: PTL_SpellNonProjectile, actor: InteractedPiece); // @788,46
+    wait(seconds: 0.2);                                     // @1036,45.99997
+    despawnPiece(actor: InteractedPiece, vfx: VFXD_SmokeBomb_Impact_Small); // @1282,48.0000458
+    movePieces(teleport: true) {                            // @1530,48.0000458
+        move(actorId: InteractingPiece, at: [[16, 19]]);
+    }
+    end;
+}
+
+encounter event_8 "Puzzle 2 Gold Slot" on tileEntered(round: 1, tiles: [[7, 11]]) { // @44,46
+
+    popup {                                                 // @292,46
+        page(text: "There is a gold plaque with a coin slot.");
+        option(text: "Insert a gold coin.", requires: gold, gold: 1, goldComparison: EqualOrGreaterThan, goldOwner: Hero, showWhenLocked: false) {
+            removeGold(amount: 1, target: MainHero);        // @540,46
+            flags(set: [flag_90]);                          // @788,46
+            if flags(flags: [flag_90, flag_91, flag_92]) {  // @1042.3999,46.40001
+                movePieces(teleport: true) {                // @1290.3999,46.40001
+                    move(actorId: HeroMain, at: [[5, 8]]);
+                }
+                end;
+            }
+            end;
+        }
+        option(text: "Move on.") {
+            end;
+        }
+    }
+}
+
+encounter interaction4 on interact() {                      // @-224.799988,46
+
+    if flags(flags: [flag_94]) {                            // @36.80005,47.2000122
+        playPieceAnimation(timeline: PTL_SpellNonProjectile, actor: Puzzle2Key1Chest); // @292,46
+        movePieces(teleport: true) {                        // @540,46
+            move(actorId: Puzzle2Key1Chest, at: [[7, 1]]);
+        }
+        facePieces(actors: [Puzzle2Key1Chest], towards: direction); // @556,178.400024
+        flags(set: [flag_93], unset: [flag_94]);            // @788,46
+        end;
+    }
+    popup {                                                 // @284.800049,188
+        page(text: "Nothing happens.");
+    }
+    end;
+}
+
+encounter event_9 "Puzzle 2 Silver Slot" on tileEntered(round: 1, tiles: [[5, 11]]) { // @44,46
+
+    popup {                                                 // @314.399933,45.6
+        page(text: "There is a silver plaque with a coin slot.");
+        option(text: "Insert a silver coin.", requires: flags, flags: [flag_88], flagCheck: All, flagState: Set, showWhenLocked: false) {
+            flags(unset: [flag_88]);                        // @562.3999,45.6
+            flags(set: [flag_91]);                          // @810.3999,45.6
+            if flags(flags: [flag_90, flag_91, flag_92]) {  // @1064.7998,46.0000076
+                movePieces(teleport: true) {                // @1312.7998,46.0000076
+                    move(actorId: HeroMain, at: [[5, 8]]);
+                }
+                end;
+            }
+            end;
+        }
+        option(text: "Move on.") {
+            end;
+        }
+    }
+}
+
+encounter event_10 "Puzzle 2 Copper Slot" on tileEntered(round: 1, tiles: [[3, 11]]) { // @44,46
+
+    popup {                                                 // @316.799957,45.6
+        page(text: "There is a copper plaque with a coin slot.");
+        option(text: "Insert a copper coin.", requires: flags, flags: [flag_89], flagCheck: All, flagState: Set, showWhenLocked: false) {
+            flags(unset: [flag_89]);                        // @564.7999,45.6
+            flags(set: [flag_92]);                          // @812.7999,45.6
+            if flags(flags: [flag_90, flag_91, flag_92]) {  // @1067.19971,46.0000076
+                movePieces(teleport: true) {                // @1315.19971,46.0000076
+                    move(actorId: HeroMain, at: [[5, 8]]);
+                }
+                end;
+            }
+            end;
+        }
+        option(text: "Move on.") {
+            end;
+        }
+    }
+}
+
+encounter interaction5 on interact() {                      // @44,46
+
+    if flags(flags: [flag_93]) {                            // @306.400055,42.80002
+        playPieceAnimation(timeline: PTL_SpellNonProjectile, actor: Puzzle2Key1Chest); // @561.600037,41.6000061
+        movePieces(teleport: true) {                        // @809.600037,41.6000061
+            move(actorId: Puzzle2Key1Chest, at: [[13, 1]]);
+        }
+        facePieces(actors: [Puzzle2Key1Chest], towards: direction); // @813.6001,171.6
+        flags(set: [flag_95], unset: [flag_93]);            // @1057.6001,41.6000061
+        spawnPiece {                                        // @1065.6001,175.2
+            spawn(piece: piece_30, at: [18, 6], facing: fixed, rotation: 270);
+        }
+        end;
+    }
+    popup {                                                 // @554.4,183.6
+        page(text: "Nothing happens.");
+    }
+    end;
+}
+
+encounter interaction6 on interact() {                      // @44,46
+
+    if flags(flags: [flag_95]) {                            // @319.999969,47.5999756
+        playPieceAnimation(timeline: PTL_SpellNonProjectile, actor: Puzzle2Key1Chest); // @575.1999,46.3999634
+        movePieces(teleport: true) {                        // @823.1999,46.3999634
+            move(actorId: Puzzle2Key1Chest, at: [[3, 1]]);
+        }
+        facePieces(actors: [Puzzle2Key1Chest], towards: direction); // @839.1999,178.799988
+        flags(set: [flag_96], unset: [flag_95]);            // @1071.2,46.3999634
+        spawnPiece {                                        // @1073.6,175.199951
+            spawn(piece: piece_30, at: [18, 6], facing: fixed, rotation: 225);
+        }
+        end;
+    }
+    popup {                                                 // @567.999939,188.399963
+        page(text: "Nothing happens.");
+    }
+    end;
+}
+
+encounter interaction7 on interact() {                      // @44,46
+
+    if flags(flags: [flag_98]) {                            // @307.200043,52.4000168
+        playPieceAnimation(timeline: PTL_SpellNonProjectile, actor: Puzzle2Key1Chest); // @562.4,51.2000046
+        movePieces(teleport: true) {                        // @810.4,51.2000046
+            move(actorId: Puzzle2Key1Chest, at: [[11, 1]]);
+        }
+        facePieces(actors: [Puzzle2Key1Chest], towards: direction); // @826.4,183.600021
+        flags(set: [flag_99], unset: [flag_98]);            // @1058.4,51.2000046
+        end;
+    }
+    popup {                                                 // @555.2001,193.2
+        page(text: "Nothing happens.");
+    }
+    end;
+}
+
+encounter interaction8 on interact() {                      // @44,46
+
+    if flags(flags: [flag_96]) {                            // @315.200043,50.0000153
+        playPieceAnimation(timeline: PTL_SpellNonProjectile, actor: Puzzle2Key1Chest); // @570.4,48.8000031
+        movePieces(teleport: true) {                        // @818.4,48.8000031
+            move(actorId: Puzzle2Key1Chest, at: [[9, 1]]);
+        }
+        facePieces(actors: [Puzzle2Key1Chest], towards: direction); // @834.4,181.200027
+        flags(set: [flag_97], unset: [flag_96]);            // @1066.4,48.8000031
+        spawnPiece {                                        // @1076.8,188.8
+            spawn(piece: piece_30, at: [18, 6], facing: fixed, rotation: 270);
+        }
+        end;
+    }
+    popup {                                                 // @563.2001,190.8
+        page(text: "Nothing happens.");
+    }
+    end;
+}
+
+encounter interaction9 on interact() {                      // @44,46
+
+    if flags(flags: [flag_97]) {                            // @317.600067,52.4
+        playPieceAnimation(timeline: PTL_SpellNonProjectile, actor: Puzzle2Key1Chest); // @572.8,51.19999
+        movePieces(teleport: true) {                        // @820.8,51.19999
+            move(actorId: Puzzle2Key1Chest, at: [[5, 1]]);
+        }
+        facePieces(actors: [Puzzle2Key1Chest], towards: direction); // @836.8,183.600021
+        flags(set: [flag_98], unset: [flag_97]);            // @1068.8,51.19999
+        spawnPiece {                                        // @1316.8,51.19999
+            spawn(piece: piece_30, at: [12, 8], facing: fixed, rotation: 180);
+        }
+        end;
+    }
+    popup {                                                 // @565.600037,193.2
+        page(text: "Nothing happens.");
+    }
+    end;
+}
+
+encounter interaction10 on interact() {                     // @44,46
+
+    if flags(flags: [flag_99]) {                            // @316.000031,47.6000137
+        playPieceAnimation(timeline: PTL_SpellNonProjectile, actor: Puzzle2Key1Chest); // @571.2,46.4
+        movePieces(teleport: true) {                        // @819.2,46.4
+            move(actorId: Puzzle2Key1Chest, at: [[15, 1]]);
+        }
+        facePieces(actors: [Puzzle2Key1Chest], towards: direction); // @835.2,178.800034
+        flags(unset: [flag_99]);                            // @1067.2,46.4
+        end;
+    }
+    popup {                                                 // @564.000061,188.400009
+        page(text: "Nothing happens.");
+    }
+    end;
+}
+
+encounter interaction11 on interact() {                     // @44,46
+
+    popup {                                                 // @316.800018,48
+        page(text: "There is a gold key inside.");
+    }
+    flags(set: [flag_81]);                                  // @564.800049,48
+    playPieceAnimation(timeline: PTL_SpellNonProjectile, actor: InteractedPiece); // @812.800049,48
+    wait(seconds: 0.2);                                     // @1058.3999,46.3999634
+    despawnPiece(actor: InteractedPiece, vfx: VFXD_SmokeBomb_Impact_Small); // @1304.3999,48.40004
+    end;
+}
+
+encounter interaction12 on interact() {                     // @44,46
+
+    if flags(flags: [flag_101]) {                           // @317.6,44.68274
+        popup {                                             // @545.276,-51.6842041
+            page(text: "You need a gold key from this level to unlock the door.");
+            option(text: "Unlock with a gold key.", requires: flags, flags: [flag_81, flag_82, flag_83, flag_84, flag_85, flag_86, flag_41, flag_107], flagCheck: Any, flagState: Set, showWhenLocked: false) {
+                goto _despawnPiece3;
+            }
+            option(text: "Pick the lock.", check: ability, ability: Dexterity, dc: 19, requires: card, cards: [Stealth], cardCheck: All, cardPresence: Present, cardOwner: Hero, showWhenLocked: false) {
+                popup {                                     // @833.8236,26.211792
+                    page(text: "You picked the lock!");
+                }
+                despawnPiece(actor: GoldGate2, vfx: VFXD_GustOfWind); // @1064.22314,32.97412
+                openDoor(at: [21, 5]);                      // @1320.80017,32.7999878
+                end;
+            } else {
+                popup {                                     // @836.357544,220.3291
+                    page(text: "No good. You'll need to find the key.");
+                }
+                flags(set: [flag_101]);                     // @1071.89465,222.109619
+                end;
+            }
+            option(text: "Move on.") {
+                end;
+            }
+        }
+    }
+    popup {                                                 // @544.8085,-267.2
+        page(text: "You need a gold key from this level to unlock the door.");
+        option(text: "Unlock with a gold key.", requires: flags, flags: [flag_81, flag_82, flag_83, flag_84, flag_85, flag_86, flag_41, flag_107], flagCheck: Any, flagState: Set, showWhenLocked: false) {
+            goto _despawnPiece3;
+        }
+        option(text: "Move on.") {
+            end;
+        }
+    }
+
+    _despawnPiece3: {
+        despawnPiece(actor: GoldGate2, vfx: VFXD_GustOfWind); // @830.428467,-116.9523
+        openDoor(at: [22, 5]);                              // @1078.42847,-116.9523
+        triggerEncounter(target: event_1);                  // @1317.36462,-119.766174
+        end;
+    }
+}
+
+encounter interaction14 on interact() {                     // @44,46
+
+    if flags(flags: [flag_103]) {                           // @311.199982,43.88272
+        popup {                                             // @538.876,-52.4842224
+            page(text: "You need a gold key from this level to unlock the door.");
+            option(text: "Unlock with a gold key.", requires: flags, flags: [flag_81, flag_82, flag_83, flag_84, flag_85, flag_86, flag_41, flag_107], flagCheck: Any, flagState: Set, showWhenLocked: false) {
+                goto _despawnPiece3;
+            }
+            option(text: "Pick the lock.", check: ability, ability: Dexterity, dc: 19, requires: card, cards: [Stealth], cardCheck: All, cardPresence: Present, cardOwner: Hero, showWhenLocked: false) {
+                popup {                                     // @827.4236,25.4117737
+                    page(text: "You picked the lock!");
+                }
+                despawnPiece(actor: GoldGate4, vfx: VFXD_GustOfWind); // @1057.82312,32.1741028
+                openDoor(at: [26, 5]);                      // @1314.40015,31.99997
+                end;
+            } else {
+                popup {                                     // @829.9575,219.529083
+                    page(text: "No good. You'll need to find the key.");
+                }
+                flags(set: [flag_103]);                     // @1065.49463,221.3096
+                end;
+            }
+            option(text: "Move on.") {
+                end;
+            }
+        }
+    }
+    popup {                                                 // @538.408447,-268.000031
+        page(text: "You need a gold key from this level to unlock the door.");
+        option(text: "Unlock with a gold key.", requires: flags, flags: [flag_81, flag_82, flag_83, flag_84, flag_85, flag_86, flag_41, flag_107], flagCheck: Any, flagState: Set, showWhenLocked: false) {
+            goto _despawnPiece3;
+        }
+        option(text: "Move on.") {
+            end;
+        }
+    }
+
+    _despawnPiece3: {
+        despawnPiece(actor: GoldGate4, vfx: VFXD_GustOfWind); // @824.028442,-117.752319
+        openDoor(at: [27, 5]);                              // @1072.02844,-117.752319
+        triggerEncounter(target: event_1);                  // @1310.9646,-120.566193
+        end;
+    }
+}
+
+encounter interaction15 on interact() {                     // @44,46
+
+    if flags(flags: [flag_104]) {                           // @316.000031,44.68274
+        popup {                                             // @543.676,-51.6842041
+            page(text: "You need a gold key from this level to unlock the door.");
+            option(text: "Unlock with a gold key.", requires: flags, flags: [flag_81, flag_82, flag_83, flag_84, flag_85, flag_86, flag_41, flag_107], flagCheck: Any, flagState: Set, showWhenLocked: false) {
+                goto _despawnPiece3;
+            }
+            option(text: "Pick the lock.", check: ability, ability: Dexterity, dc: 19, requires: card, cards: [Stealth], cardCheck: All, cardPresence: Present, cardOwner: Hero, showWhenLocked: false) {
+                popup {                                     // @832.223633,26.211792
+                    page(text: "You picked the lock!");
+                }
+                despawnPiece(actor: GoldGate5, vfx: VFXD_GustOfWind); // @1062.62329,32.97412
+                openDoor(at: [32, 7]);                      // @1319.2002,32.7999878
+                end;
+            } else {
+                popup {                                     // @834.757568,220.3291
+                    page(text: "No good. You'll need to find the key.");
+                }
+                flags(set: [flag_104]);                     // @1070.29468,222.109619
+                end;
+            }
+            option(text: "Move on.") {
+                end;
+            }
+        }
+    }
+    popup {                                                 // @543.2085,-267.2
+        page(text: "You need a gold key from this level to unlock the door.");
+        option(text: "Unlock with a gold key.", requires: flags, flags: [flag_81, flag_82, flag_83, flag_84, flag_85, flag_86, flag_41, flag_107], flagCheck: Any, flagState: Set, showWhenLocked: false) {
+            goto _despawnPiece3;
+        }
+        option(text: "Move on.") {
+            end;
+        }
+    }
+
+    _despawnPiece3: {
+        despawnPiece(actor: GoldGate5, vfx: VFXD_GustOfWind); // @828.8285,-116.9523
+        openDoor(at: [32, 6]);                              // @1076.82861,-116.9523
+        triggerEncounter(target: event_1);                  // @1315.76465,-119.766174
+        end;
+    }
+}
+
+encounter interaction16 on interact() {                     // @44,46
+
+    if flags(flags: [flag_105]) {                           // @292.49295,48.2928467
+        popup {                                             // @520.168945,-48.0741272
+            page(text: "You need a gold key from this level to unlock the door.");
+            option(text: "Unlock with a gold key.", requires: flags, flags: [flag_81, flag_82, flag_83, flag_84, flag_85, flag_86, flag_41, flag_107], flagCheck: Any, flagState: Set, showWhenLocked: false) {
+                goto _despawnPiece3;
+            }
+            option(text: "Pick the lock.", check: ability, ability: Dexterity, dc: 19, requires: card, cards: [Stealth], cardCheck: All, cardPresence: Present, cardOwner: Hero, showWhenLocked: false) {
+                popup {                                     // @808.716553,29.8218689
+                    page(text: "You picked the lock!");
+                }
+                despawnPiece(actor: GoldGate6, vfx: VFXD_GustOfWind); // @1039.11609,36.58423
+                openDoor(at: [34, 12]);                     // @1295.69324,36.4100342
+                end;
+            } else {
+                popup {                                     // @811.2505,223.939209
+                    page(text: "No good. You'll need to find the key.");
+                }
+                flags(set: [flag_105]);                     // @1046.78772,225.719727
+                end;
+            }
+            option(text: "Move on.") {
+                end;
+            }
+        }
+    }
+    popup {                                                 // @519.7014,-263.589935
+        page(text: "You need a gold key from this level to unlock the door.");
+        option(text: "Unlock with a gold key.", requires: flags, flags: [flag_81, flag_82, flag_83, flag_84, flag_85, flag_86, flag_41, flag_107], flagCheck: Any, flagState: Set, showWhenLocked: false) {
+            goto _despawnPiece3;
+        }
+        option(text: "Move on.") {
+            end;
+        }
+    }
+
+    _despawnPiece3: {
+        despawnPiece(actor: GoldGate6, vfx: VFXD_GustOfWind); // @805.3214,-113.342224
+        openDoor(at: [33, 12]);                             // @1053.32141,-113.342224
+        triggerEncounter(target: event_1);                  // @1292.25769,-116.1561
+        end;
+    }
+}
+
+encounter event_13 "Puzzle 3 Boulder A" on tileEntered(round: 1, tiles: [[13, 26], [14, 26], [14, 25], [13, 25]]) { // @44,46
+
+    popup {                                                 // @42.3999939,-245.599991
+        page(text: "You've stepped on a trap.");
+        option(text: "Disarm it.", check: ability, ability: Dexterity, dc: 12, requires: card, cards: [Stealth], cardCheck: All, cardPresence: Present, cardOwner: Hero, showWhenLocked: false) {
+            popup {                                         // @290.4,-245.599991
+                page(text: "That's one less thing to worry about.");
+            }
+            end;
+        } else {
+            goto _spawnInteractable1;
+        }
+        option(text: "Run.") {
+            goto _spawnInteractable1;
+        }
+    }
+
+    _spawnInteractable1: {
+        spawnInteractable(id: RollingBoulder2, piece: piece_27, at: [13, 23], facing: fixed, rotation: 225, vfx: VFXD_CaveGroundPound, blockMinimized: true); // @317.6,50.80002
+        parallel {                                          // @320.2001,185.800018
+            lane {
+                movePieces(teleport: true) {                // @565.6,-3.19998169
+                    move(actorId: RollingBoulder2, at: [[13, 27], [13, 30], [13, 33], [13, 35], [13, 37]]);
+                }
+            }
+            lane {
+                wait(seconds: 0.5);                         // @568.2001,336.000031
+                playPieceAnimation(timeline: PTL_ActSurprised, actor: HeroMain); // @573.0001,194.000031
+                facePieces(actors: [HeroMain], towards: direction); // @821.0001,194.000031
+            }
+        }
+        end;
+    }
+}
+
+encounter event_14 "Puzzle 3 Boulder B" on tileEntered(round: 1, tiles: [[14, 28], [13, 28], [13, 27], [14, 27]]) { // @44,46
+
+    popup {                                                 // @42.3999634,-222.4
+        page(text: "You've stepped on a trap.");
+        option(text: "Disarm it.", check: ability, ability: Dexterity, dc: 12, requires: card, cards: [Stealth], cardCheck: All, cardPresence: Present, cardOwner: Hero, showWhenLocked: false) {
+            popup {                                         // @290.399963,-222.4
+                page(text: "That's one less thing to worry about.");
+            }
+            end;
+        } else {
+            goto _spawnInteractable1;
+        }
+        option(text: "Run.") {
+            goto _spawnInteractable1;
+        }
+    }
+
+    _spawnInteractable1: {
+        spawnInteractable(id: RollingBoulder3, piece: piece_27, at: [13, 23], facing: fixed, rotation: 225, vfx: VFXD_CaveGroundPound, blockMinimized: true); // @315.199982,42.80002
+        parallel {                                          // @317.800079,177.800018
+            lane {
+                movePieces(teleport: true) {                // @563.199951,-11.1999817
+                    move(actorId: RollingBoulder3, at: [[13, 27], [13, 30], [13, 33], [13, 35], [13, 37]]);
+                }
+            }
+            lane {
+                playPieceAnimation(timeline: PTL_ActSurprised, actor: HeroMain); // @570.6001,186.000031
+                movePieces(teleport: true) {                // @811.2001,185.600037
+                    move(actorId: HeroMain, at: [[12, 28]]);
+                }
+                setPiecePose(actor: HeroMain, pose: Downed); // @1059.20007,185.600037
+            }
+        }
+        end;
+    }
+}
+
+encounter event_12 "Puzzle 3 Boulder C" on tileEntered(round: 1, tiles: [[14, 30], [13, 31], [14, 31], [13, 30], [14, 29], [13, 29], [13, 32], [14, 32]]) { // @44,46
+
+    popup {                                                 // @45.5999756,-229.600037
+        page(text: "You've stepped on a trap.");
+        option(text: "Disarm it.", check: ability, ability: Dexterity, dc: 12, requires: card, cards: [Stealth], cardCheck: All, cardPresence: Present, cardOwner: Hero, showWhenLocked: false) {
+            popup {                                         // @293.599976,-229.600037
+                page(text: "That's one less thing to worry about.");
+            }
+            end;
+        } else {
+            goto _spawnInteractable1;
+        }
+        option(text: "Run.") {
+            goto _spawnInteractable1;
+        }
+    }
+
+    _spawnInteractable1: {
+        spawnInteractable(id: RollingBoulder, piece: piece_27, at: [13, 23], facing: fixed, rotation: 225, vfx: VFXD_CaveGroundPound, blockMinimized: true); // @292,46
+        parallel {                                          // @294.6001,181
+            lane {
+                movePieces(teleport: true) {                // @540,-8
+                    move(actorId: RollingBoulder, at: [[13, 27], [13, 30], [13, 33], [13, 35], [13, 37]]);
+                }
+            }
+            lane {
+                movePieces {                                // @792.0001,199.200012
+                    move(actorId: HeroMain, at: [[15, 33]]);
+                }
+                facePieces(actors: [HeroMain], towards: direction); // @1040.00012,199.200012
+            }
+        }
+        end;
+    }
+}
+
+encounter event_15 "Puzzle 3 Boulder D" on tileEntered(round: 1, tiles: [[14, 36], [14, 35], [13, 35], [13, 34], [14, 34], [14, 33], [13, 33], [13, 36], [14, 37], [13, 37], [13, 38], [14, 38]]) { // @44,46
+
+    popup {                                                 // @45.5999756,-232.799973
+        page(text: "You've stepped on a trap.");
+        option(text: "Disarm it.", check: ability, ability: Dexterity, dc: 12, requires: card, cards: [Stealth], cardCheck: All, cardPresence: Present, cardOwner: Hero, showWhenLocked: false) {
+            popup {                                         // @293.599976,-232.799973
+                page(text: "That's one less thing to worry about.");
+            }
+            end;
+        } else {
+            goto _spawnInteractable1;
+        }
+        option(text: "Run.") {
+            goto _spawnInteractable1;
+        }
+    }
+
+    _spawnInteractable1: {
+        spawnInteractable(id: RollingBoulder4, piece: piece_27, at: [13, 23], facing: fixed, rotation: 225, vfx: VFXD_CaveGroundPound, blockMinimized: true); // @315.200043,49.1999969
+        parallel {                                          // @317.80014,184.2
+            lane {
+                movePieces(teleport: true) {                // @563.2,-4.800003
+                    move(actorId: RollingBoulder4, at: [[13, 27], [13, 30], [13, 33], [13, 35], [13, 37]]);
+                }
+            }
+            lane {
+                movePieces {                                // @564.0002,210.400009
+                    move(actorId: HeroMain, at: [[17, 37]]);
+                }
+                facePieces(actors: [HeroMain], towards: direction, direction: NorthWest); // @812.0002,210.400009
+            }
+        }
+        end;
+    }
+}
+
+encounter event_16 "Puzzle 3 Boulder E" on tileEntered(round: 1, tiles: [[13, 24], [14, 24], [14, 23], [13, 23]]) { // @44,46
+
+    popup {                                                 // @40.00003,-230.4
+        page(text: "You've stepped on a trap.");
+        option(text: "Disarm it.", check: ability, ability: Dexterity, dc: 12, requires: card, cards: [Stealth], cardCheck: All, cardPresence: Present, cardOwner: Hero, showWhenLocked: false) {
+            popup {                                         // @288.000031,-230.4
+                page(text: "That's one less thing to worry about.");
+            }
+            end;
+        } else {
+            goto _spawnInteractable1;
+        }
+        option(text: "Run.") {
+            goto _spawnInteractable1;
+        }
+    }
+
+    _spawnInteractable1: {
+        spawnInteractable(id: RollingBoulder5, piece: piece_27, at: [13, 23], facing: fixed, rotation: 225, vfx: VFXD_CaveGroundPound, blockMinimized: true); // @293.600067,42
+        parallel {                                          // @296.200165,446
+            lane {
+                movePieces(teleport: true) {                // @541.600037,-12
+                    move(actorId: RollingBoulder5, at: [[13, 27], [13, 30], [13, 33], [13, 35], [13, 37]]);
+                }
+            }
+            lane {
+                movePieces(teleport: true) {                // @564.0002,378
+                    move(actorId: HeroMain, at: [[12, 24]]);
+                }
+                setPiecePose(actor: HeroMain, pose: Downed); // @812.0002,236.000031
+            }
+        }
+        end;
+    }
+}
+
+encounter event_17 "Puzzle 3 Matrix 2" on tileEntered(round: 1, tiles: [[10, 23], [9, 24], [9, 25], [9, 31], [9, 33], [9, 34], [9, 35], [9, 36], [9, 37], [9, 38], [10, 38], [10, 37], [10, 36], [10, 35], [10, 34], [10, 33], [10, 32], [10, 31], [10, 30], [10, 25], [10, 24], [9, 23], [9, 26], [9, 28], [9, 32], [9, 29], [9, 27], [10, 27], [10, 26], [10, 28], [10, 29], [9, 30]]) { // @55.2000122,257.2
+
+    popup {                                                 // @312.000031,257.6
+        page(text: "You've stepped on a trap.");
+        option(text: "Disarm it.", check: ability, ability: Dexterity, dc: 12, requires: card, cards: [Stealth], cardCheck: All, cardPresence: Present, cardOwner: Hero, showWhenLocked: false) {
+            popup {                                         // @560,257.6
+                page(text: "That's one less thing to worry about.");
+            }
+            end;
+        } else {
+            goto _spawnPiece1;
+        }
+        option(text: "Duck.") {
+            goto _spawnPiece1;
+        }
+    }
+
+    _spawnPiece1: {
+        spawnPiece {                                        // @560,455.600037
+            spawn(piece: ExplosiveProp, at: [9, 36], facing: fixed, rotation: 225);
+            spawn(piece: ExplosiveProp, at: [10, 34], facing: fixed, rotation: 315);
+            spawn(piece: ExplosiveProp, at: [10, 30], facing: fixed, rotation: 0);
+            spawn(piece: ExplosiveProp, at: [9, 28], facing: fixed, rotation: 135);
+            spawn(piece: ExplosiveProp, at: [10, 26], facing: fixed, rotation: 180);
+            spawn(piece: ExplosiveProp, at: [9, 32], facing: fixed, rotation: 225);
+            spawn(piece: ExplosiveProp, at: [9, 24], facing: fixed, rotation: 135);
+        }
+        playVfx(vfx: VFXD_Impact_FrostmournBonfire, at: tile, tile: [9, 36]); // @808,314.399963
+        spawnTileEffect(tileEffect: Fire) {                 // @801.6,456.399963
+            tile(at: [9, 36]);
+        }
+        end;
+    }
+}
+
+encounter event_18 "Puzzle 3 Matrix 3" on tileEntered(round: 1, tiles: [[6, 23], [6, 24], [6, 25], [5, 28], [5, 31], [5, 34], [5, 36], [5, 37], [5, 38], [6, 38], [6, 37], [6, 36], [6, 35], [6, 34], [6, 33], [6, 32], [6, 31], [6, 30], [6, 29], [6, 28], [6, 27], [6, 26], [5, 23], [5, 24], [5, 25], [5, 26], [5, 27], [5, 29], [5, 30], [5, 32], [5, 33], [5, 35]]) { // @44,46
+
+    popup {                                                 // @281.279,46.436142
+        page(text: "You've stepped on a trap.");
+        option(text: "Disarm it.", check: ability, ability: Dexterity, dc: 12, requires: card, cards: [Stealth], cardCheck: All, cardPresence: Present, cardOwner: Hero, showWhenLocked: false) {
+            popup {                                         // @529.279,46.436142
+                page(text: "That's one less thing to worry about.");
+            }
+            end;
+        } else {
+            goto _spawnTileEffect1;
+        }
+        option(text: "Panic.") {
+            goto _spawnTileEffect1;
+        }
+    }
+
+    _spawnTileEffect1: {
+        spawnTileEffect(tileEffect: Gas) {                  // @529.3936,234.383255
+            tile(at: [6, 35]);
+            tile(at: [6, 36]);
+            tile(at: [5, 34]);
+            tile(at: [5, 33]);
+            tile(at: [5, 29]);
+            tile(at: [6, 31]);
+            tile(at: [5, 30]);
+            tile(at: [6, 32]);
+            tile(at: [6, 28]);
+            tile(at: [6, 27]);
+            tile(at: [5, 26]);
+            tile(at: [5, 25]);
+        }
+        end;
+    }
+}
+
+encounter event_19 "Puzzle 3 Matrix 4" on tileEntered(round: 1, tiles: [[2, 23], [1, 23], [1, 24], [2, 24], [2, 27], [2, 28], [1, 28], [1, 27], [2, 31], [2, 32], [1, 32], [1, 31], [2, 35], [2, 36], [1, 36], [1, 35], [2, 25], [2, 26], [2, 29], [2, 30], [2, 33], [2, 34]]) { // @-250.399963,-224.400009
+
+    popup {                                                 // @44.7999878,-288.800049
+        page(text: "You've stepped on a trap.");
+        option(text: "Disarm it.", check: ability, ability: Dexterity, dc: 12, requires: card, cards: [Stealth], cardCheck: All, cardPresence: Present, cardOwner: Hero, showWhenLocked: false) {
+            popup {                                         // @292.8,-288.800049
+                page(text: "That's one less thing to worry about.");
+            }
+            end;
+        } else {
+            goto _playVfx1;
+        }
+        option(text: "Pray to Tymora.") {
+            goto _playVfx1;
+        }
+    }
+
+    _playVfx1: {
+        playVfx(vfx: VFXD_TidalWave, at: tile, tile: [2, 36]); // @292,-96
+        spawnTileEffect(tileEffect: Water) {                // @523.199951,-95.59999
+            tile(at: [2, 38]);
+            tile(at: [1, 38]);
+            tile(at: [1, 37]);
+            tile(at: [2, 37]);
+            tile(at: [3, 36]);
+            tile(at: [2, 36]);
+            tile(at: [1, 36]);
+            tile(at: [3, 35]);
+            tile(at: [1, 35]);
+            tile(at: [2, 35]);
+            tile(at: [2, 34]);
+        }
+        wait(seconds: 0.5);                                 // @756.800049,-97.2
+        playVfx(vfx: VFXD_TidalWave, at: tile, tile: [2, 32]); // @290.4,46.4000244
+        spawnTileEffect(tileEffect: Water) {                // @527.199951,41.6000061
+            tile(at: [1, 34]);
+            tile(at: [1, 33]);
+            tile(at: [2, 33]);
+            tile(at: [1, 32]);
+            tile(at: [2, 32]);
+            tile(at: [3, 31]);
+            tile(at: [2, 31]);
+            tile(at: [3, 32]);
+            tile(at: [1, 31]);
+            tile(at: [2, 30]);
+            tile(at: [1, 30]);
+        }
+        wait(seconds: 0.5);                                 // @775.199951,44.8000031
+        playVfx(vfx: VFXD_TidalWave, at: tile, tile: [2, 28]); // @280.799957,205.6001
+        spawnTileEffect(tileEffect: Water) {                // @527.199951,207.200073
+            tile(at: [1, 29]);
+            tile(at: [2, 29]);
+            tile(at: [1, 28]);
+            tile(at: [2, 28]);
+            tile(at: [3, 28]);
+            tile(at: [2, 27]);
+            tile(at: [3, 27]);
+            tile(at: [1, 27]);
+            tile(at: [2, 26]);
+            tile(at: [2, 25]);
+            tile(at: [1, 26]);
+            tile(at: [1, 25]);
+            tile(at: [2, 24]);
+        }
+        spawnPiece {                                        // @775.199951,207.200073
+            spawn(piece: GalvanMagen, at: [2, 23], facing: fixed, rotation: 0);
+            spawn(piece: GalvanMagen, at: [1, 23], facing: fixed, rotation: 0);
+        }
+        spawnTileEffect(tileEffect: StormCloud) {           // @1023.19995,207.200073
+            tile(at: [2, 38]);
+        }
+        end;
+    }
+}
+
+encounter event_20 "Puzzle 3 Matrix 1a" on tileEntered(round: 1, tiles: [[12, 36], [11, 36], [11, 35], [12, 35]]) { // @44,46
+
+    popup {                                                 // @287.200043,48.7999878
+        page(text: "You've stepped on a trap.");
+        option(text: "Disarm it.", check: ability, ability: Dexterity, dc: 10, requires: card, cards: [Stealth], cardCheck: All, cardPresence: Present, cardOwner: Hero, showWhenLocked: false) {
+            popup {                                         // @535.2,48.7999878
+                page(text: "This area is safe to walk on now.");
+            }
+            end;
+        } else {
+            goto _spawnPiece3;
+        }
+        option(text: "Get out of the way.", check: ability, ability: Dexterity, dc: 8) {
+            movePieces(teleport: true) {                    // @535.2,229.6
+                move(actorId: HeroMain, at: [[13, 35]]);
+            }
+            spawnPiece {                                    // @783.2,229.6
+                spawn(piece: Barricade, at: [12, 36], facing: fixed, rotation: 225);
+                spawn(piece: Barricade, at: [12, 35], facing: fixed, rotation: 225);
+                spawn(piece: Barricade, at: [11, 36], facing: fixed, rotation: 135);
+                spawn(piece: Barricade, at: [11, 35], facing: fixed, rotation: 270);
+            }
+            triggerEncounter(target: event_15);             // @1031.2,229.6
+            end;
+        } else {
+            goto _spawnPiece3;
+        }
+    }
+
+    _spawnPiece3: {
+        spawnPiece {                                        // @536.800049,358.799957
+            spawn(piece: Barricade, at: [12, 36], facing: fixed, rotation: 45);
+            spawn(piece: Barricade, at: [12, 35], facing: fixed, rotation: 0);
+            spawn(piece: Barricade, at: [11, 35], facing: fixed, rotation: 270);
+            spawn(piece: Barricade, at: [11, 36], facing: fixed, rotation: 0);
+        }
+        end;
+    }
+}
+
+encounter event_21 "Puzzle 3 Matrix 1b" on tileEntered(round: 1, tiles: [[12, 27], [11, 27], [11, 28], [12, 28]]) { // @44,46
+
+    popup {                                                 // @311.199982,43.9999847
+        page(text: "You've stepped on a trap.");
+        option(text: "Disarm it.", check: ability, ability: Dexterity, dc: 10, requires: card, cards: [Stealth], cardCheck: All, cardPresence: Present, cardOwner: Hero, showWhenLocked: false) {
+            popup {                                         // @559.199951,43.9999847
+                page(text: "This area is safe to walk on now.");
+            }
+            end;
+        } else {
+            goto _movePieces2;
+        }
+        option(text: "Uh-oh.") {
+            goto _movePieces2;
+        }
+    }
+
+    _movePieces2: {
+        movePieces(teleport: true) {                        // @559.199951,224.8
+            move(actorId: HeroMain, at: [[2, 27]]);
+        }
+        end;
+    }
+}
+
+encounter event_22 "Puzzle 3 Matrix 2a" on tileEntered(round: 1, tiles: [[8, 37], [7, 37], [7, 38], [8, 38]]) { // @44,46
+
+    popup {                                                 // @286.4,46.40001
+        page(text: "You've stepped on a trap.");
+        option(text: "Disable the trap.", check: ability, ability: Dexterity, dc: 10, requires: card, cards: [Stealth], cardCheck: All, cardPresence: Present, cardOwner: Hero, showWhenLocked: false) {
+            popup {                                         // @534.399963,46.40001
+                page(text: "This area is safe to walk on now.");
+            }
+            end;
+        } else {
+            goto _spawnTileEffect6;
+        }
+        option(text: "Parkour!", check: ability, ability: Strength, dc: 15) {
+            movePieces(teleport: true) {                    // @534.399963,227.935776
+                move(actorId: HeroMain, at: [[7, 37], [7, 38], [6, 36]]);
+            }
+            goto _spawnTileEffect6;
+        } else {
+            goto _spawnTileEffect6;
+        }
+    }
+
+    _spawnTileEffect6: {
+        spawnTileEffect(tileEffect: Fire) {                 // @534.6,361.800018
+            tile(at: [8, 38]);
+            tile(at: [8, 37]);
+            tile(at: [7, 38]);
+            tile(at: [7, 37]);
+        }
+        end;
+    }
+}
+
+encounter event_23 "Puzzle 3 Matrix 2b" on tileEntered(round: 1, tiles: [[8, 34], [7, 34], [7, 33], [8, 33]]) { // @44,46
+
+    spawnPiece {                                            // @292,46
+        spawn(piece: HelmedHorror, at: [8, 34], facing: fixed, rotation: 270);
+        spawn(piece: HelmedHorror, at: [8, 33], facing: fixed, rotation: 270);
+    }
+    end;
+}
+
+encounter event_24 "Puzzle 3 Matrix 2c" on tileEntered(round: 1, tiles: [[8, 30], [7, 30], [7, 29], [8, 29]]) { // @44,46
+
+    spawnPiece {                                            // @292,46
+        spawn(piece: CordonOfArrows, at: [5, 29], facing: fixed, rotation: 45);
+    }
+    end;
+}
+
+encounter event_25 "Puzzle 3 Matrix 3a" on tileEntered(round: 1, tiles: [[4, 24], [3, 24], [3, 23], [4, 23]]) { // @44,46
+
+    popup {                                                 // @288.000031,46.3999939
+        page(text: "The ground is opening up beneath you!");
+        option(text: "Jump back!", check: ability, ability: Strength, dc: 9) {
+            movePieces(teleport: true) {                    // @536,46.3999939
+                move(actorId: HeroMain, at: [[5, 24]]);
+            }
+            end;
+        } else {
+            movePieces(teleport: true) {                    // @536,227.93576
+                move(actorId: HeroMain, at: [[4, 20]]);
+            }
+            setPiecePose(actor: HeroMain, pose: Downed);    // @784,227.93576
+            movePieces {                                    // @1032,227.93576
+                move(actorId: HeroMain, at: [[3, 20]]);
+            }
+            end;
+        }
+    }
+}
+
+encounter event_26 "Puzzle 2 Reversal" on tileEntered(round: 1, tiles: [[12, 19], [12, 20]]) { // @44,46
+
+    openDoor(at: [13, 20]);                                 // @292,46
+    despawnPiece(actor: VaultGate, vfx: VFXD_GustOfWind);   // @540,46
+    end;
+}
+
+encounter interaction17 on interact() {                     // @44,46
+
+    popup {                                                 // @289.6,46.3999939
+        page(text: "There is a gold key inside.");
+    }
+    flags(set: [flag_83]);                                  // @537.6,46.3999939
+    playPieceAnimation(timeline: PTL_SpellNonProjectile, actor: InteractedPiece); // @785.6,46.3999939
+    wait(seconds: 0.2);                                     // @1040.527,49.50717
+    despawnPiece(actor: InteractedPiece, vfx: VFXD_SmokeBomb_Impact_Small); // @1286.527,51.5072327
+    end;
+}
+
+encounter event_27 "Puzzle 3 Matrix 1c" on tileEntered(round: 1, tiles: [[12, 24], [11, 24], [11, 23], [12, 23]]) { // @44,46
+
+    popup {                                                 // @296.799957,45.6
+        page(text: "You've stepped on a trap.");
+        option(text: "Block the mechanism.", check: ability, ability: Wisdom, dc: 15, requires: card, cards: [Stealth], cardCheck: All, cardPresence: Present, cardOwner: Hero, showWhenLocked: false) {
+            popup {                                         // @544.7999,45.6
+                page(text: "This area is safe to walk on now.");
+            }
+            end;
+        } else {
+            goto _playVfx2;
+        }
+        option(text: "Duck.") {
+            goto _playVfx2;
+        }
+    }
+
+    _playVfx2: {
+        playVfx(vfx: VFXD_DragonbornBreathAcid, at: tile, tile: [11, 23]); // @547.9999,230
+        spawnTileEffect(tileEffect: Acid) {                 // @795.9999,230
+            tile(at: [11, 23]);
+            tile(at: [11, 24]);
+            tile(at: [10, 24]);
+            tile(at: [12, 24]);
+            tile(at: [10, 25]);
+        }
+        end;
+    }
+}
+
+encounter interaction18 on interact() {                     // @44,46
+
+    popup {                                                 // @292.8,48
+        page(text: "There is a gold key inside.");
+    }
+    flags(set: [flag_84]);                                  // @540.8,48
+    playPieceAnimation(timeline: PTL_SpellNonProjectile, actor: InteractedPiece); // @788.8,48
+    wait(seconds: 0.2);                                     // @1045.8562,46.7427177
+    despawnPiece(actor: InteractedPiece, vfx: VFXD_SmokeBomb_Impact_Small); // @1291.8562,48.74278
+    end;
+}
+
+encounter interaction19 on interact() {                     // @44,46
+
+    movePieces(teleport: true) {                            // @292,46
+        move(actorId: HeroMain, at: [[21, 21]]);
+    }
+    end;
+}
+
+encounter event_28 "Rock Pile 1" on tileEntered(round: 1, tiles: [[18, 1], [18, 2], [18, 3], [17, 3], [16, 3], [16, 2], [16, 1], [15, 2], [15, 3], [15, 4], [15, 5], [16, 5], [17, 5], [17, 4], [18, 4]]) { // @44,46
+
+    if random(chancePercent: 33) {                          // @292,46
+        despawnPiece(actor: RockPile1a);                    // @540,46
+        spawnPiece {                                        // @788,46
+            spawn(piece: piece_29, at: [17, 1], facing: fixed, rotation: 180);
+        }
+        end;
+    }
+    if random() {                                           // @296.800049,181.2
+        despawnPiece(actor: RockPile1b);                    // @540.7999,188.799988
+        spawnPiece {                                        // @790.399963,188
+            spawn(piece: piece_29, at: [17, 2], facing: fixed, rotation: 315);
+        }
+        end;
+    }
+    despawnPiece(actor: RockPile1c);                        // @541.600037,330.4
+    spawnPiece {                                            // @792,330
+        spawn(piece: piece_29, at: [16, 4], facing: fixed, rotation: 45);
+    }
+    end;
+}
+
+encounter interaction13 on interact() {                     // @44,46
+
+    popup {                                                 // @291.200043,46.3999939
+        page(text: "There is a gold key inside.");
+    }
+    flags(set: [flag_86]);                                  // @539.2,46.3999939
+    playPieceAnimation(timeline: PTL_SpellNonProjectile, actor: InteractedPiece); // @787.2,46.3999939
+    wait(seconds: 0.2);                                     // @1048.58875,48.8748474
+    despawnPiece(actor: InteractedPiece, vfx: VFXD_SmokeBomb_Impact_Small); // @1294.58875,50.87491
+    end;
+}
+
+encounter interaction20 on interact() {                     // @44,46
+
+    popup {                                                 // @292,46
+        page(text: "There is a lever in this wall.");
+        option(text: "Pull it.") {
+            playVfx(vfx: VFXD_Impact_ForceExplosion3x3, at: tile, tile: [29, 22]); // @540,-96
+            spawnTileEffect(tileEffect: BlindingSmoke) {    // @540,46
+                tile(at: [28, 21]);
+                tile(at: [30, 23]);
+                tile(at: [30, 22]);
+                tile(at: [30, 21]);
+                tile(at: [29, 21]);
+                tile(at: [28, 22]);
+                tile(at: [28, 23]);
+                tile(at: [29, 23]);
+            }
+            spawnTileEffect(tileEffect: BlindingSmoke) {    // @788,46
+                tile(at: [29, 22]);
+            }
+            popup {                                         // @1036,46
+                page(text: "Smoke belches up through the grate.");
+            }
+            end;
+        }
+        option(text: "Leave it.") {
+            end;
+        }
+    }
+}
+
+encounter event_29 "Puzzle 3 Blue Gem" on tileEntered(round: 1, tiles: [[30, 23]]) { // @44,46
+
+    popup {                                                 // @292,46
+        page(text: "There is a large, blue gem on the floor, amongst the rubble.");
+    }
+    flags(set: [flag_106]);                                 // @540,46
+    end;
+}
+
+encounter interaction21 on interact() {                     // @90.22475,188.783081
+
+    popup {                                                 // @353.407227,189.346359
+        page(text: "This unusual door doesn't have a handle, just an angular indentation.");
+        option(text: "Insert the blue gem.", requires: flags, flags: [flag_106], flagCheck: All, flagState: Set, showWhenLocked: false) {
+            despawnPiece(actor: InteractedPiece, vfx: VFXD_GustOfWind); // @616.428467,190.647675
+            openDoor(at: [26, 27]);                         // @864.428467,190.647675
+            flags(unset: [flag_106]);                       // @1112.42847,190.647675
+            popup {                                         // @1360.42847,190.647675
+                page(text: "The door opens, but you lost the blue gem.");
+            }
+            end;
+        }
+        option(text: "Come back later.") {
+            end;
+        }
+    }
+}
+
+encounter event_30 "Puzzle 3 Fleet of Foot" on tileEntered(round: 1, tiles: [[21, 22], [22, 22]]) { // @48.7999878,48.3999939
+
+    popup {                                                 // @297.600037,46.4000168
+        page(text: "Carved into the wall by the door are the words:\n\n\"Be Fleet of Foot\"");
+    }
+    end;
+}
+
+encounter event_31 "Puzzle 3 Room of the Gem" on tileEntered(round: 1, tiles: [[24, 20], [24, 19]]) { // @44,46
+
+    popup {                                                 // @310.399963,49.6000061
+        page(text: "Carved into the wall by the door are the words:\n\n\"Room of the Gem\"");
+    }
+    end;
+}
+
+encounter event_32 "Puzzle 3 Creature Cavern" on tileEntered(round: 1, tiles: [[24, 15], [24, 14]]) { // @44,46
+
+    popup {                                                 // @307.2,45.6
+        page(text: "Carved into the wall by the door are the words:\n\n\"Creature Cavern\"");
+    }
+    end;
+}
+
+encounter interaction22 on interact() {                     // @44,46
+
+    popup {                                                 // @286.399963,48.8000031
+        page(text: "Do you want to head back to the surface? You'll be able to skip levels you have completed when you return.");
+        option(text: "Retreat to map.") {
+            goToWorldMap();                                 // @534.399963,48.8000031
+            end;
+        }
+        option(text: "Stay here.") {
+            end;
+        }
+    }
+}
+
+encounter interaction23 on interact() {                     // @44,46
+
+    popup {                                                 // @307.2,48.80002
+        page(text: "There is a gold key inside.");
+    }
+    flags(set: [flag_85]);                                  // @555.2,48.80002
+    playPieceAnimation(timeline: PTL_SpellNonProjectile, actor: InteractedPiece); // @803.2,48.80002
+    wait(seconds: 0.2);                                     // @1051.2,48.7999878
+    despawnPiece(actor: InteractedPiece, vfx: VFXD_SmokeBomb_Impact_Small); // @1297.2,50.8000641
+    end;
+}
+
+encounter event_33 "Rock Pile 2" on tileEntered(round: 1, tiles: [[28, 19], [29, 19], [30, 19], [31, 19], [32, 19], [32, 20], [31, 20], [30, 20], [29, 20], [28, 20], [29, 21], [30, 21], [31, 21], [32, 21], [29, 22], [30, 22], [31, 22], [32, 22], [28, 21], [31, 23], [32, 23], [28, 23], [29, 23], [30, 23], [28, 22]]) { // @44,46
+
+    if random(chancePercent: 33) {                          // @284,47.1999969
+        despawnPiece(actor: RockPile2a);                    // @532,47.1999969
+        spawnPiece {                                        // @780,47.1999969
+            spawn(piece: piece_29, at: [30, 20], facing: fixed, rotation: 180);
+        }
+        end;
+    }
+    if random() {                                           // @288.800049,182.399979
+        despawnPiece(actor: RockPile2b);                    // @532.7999,189.999985
+        spawnPiece {                                        // @782.399963,189.2
+            spawn(piece: piece_29, at: [32, 19], facing: fixed, rotation: 315);
+        }
+        end;
+    }
+    despawnPiece(actor: RockPile2c);                        // @533.600037,331.599976
+    spawnPiece {                                            // @784,331.2
+        spawn(piece: piece_29, at: [31, 19], facing: fixed, rotation: 45);
+    }
+    end;
+}
+
+encounter event_34 "Rock Pile 3" on tileEntered(round: 1, tiles: [[32, 25], [32, 24], [31, 24], [30, 24], [30, 25], [29, 25], [29, 24], [29, 23], [30, 23], [31, 23], [32, 22], [32, 21], [30, 21], [30, 22], [29, 22], [28, 24], [28, 23], [28, 22], [29, 21], [28, 21], [31, 21], [31, 22], [32, 23], [31, 25], [28, 25]]) { // @44,46
+
+    if random(chancePercent: 33) {                          // @300.000061,43.9999847
+        despawnPiece(actor: RockPile3a);                    // @548.000061,43.9999847
+        spawnPiece {                                        // @796.000061,43.9999847
+            spawn(piece: piece_29, at: [31, 22], facing: fixed, rotation: 180);
+        }
+        end;
+    }
+    if random() {                                           // @304.8001,179.199966
+        despawnPiece(actor: RockPile3b);                    // @548.8,186.799973
+        spawnPiece {                                        // @798.4,185.999985
+            spawn(piece: piece_29, at: [32, 23], facing: fixed, rotation: 315);
+        }
+        end;
+    }
+    despawnPiece(actor: RockPile3c);                        // @549.6001,328.399963
+    spawnPiece {                                            // @800.000061,328
+        spawn(piece: piece_29, at: [31, 25], facing: fixed, rotation: 45);
+    }
+    end;
+}
+
+encounter event_35 "Rock Pile 4" on tileEntered(round: 1, tiles: [[29, 25], [29, 24], [28, 24], [27, 24], [26, 25], [28, 23], [28, 22], [27, 22], [26, 22], [26, 23], [29, 23], [29, 22], [29, 21], [28, 21], [27, 21], [26, 21], [30, 25], [30, 24], [30, 21], [30, 22], [30, 23], [27, 25], [28, 25], [27, 23], [26, 24]]) { // @44,46
+
+    if random(chancePercent: 33) {                          // @294.399963,44.0000153
+        despawnPiece(actor: RockPile4a);                    // @542.399963,44.0000153
+        spawnPiece {                                        // @790.399963,44.0000153
+            spawn(piece: piece_29, at: [27, 23], facing: fixed, rotation: 180);
+        }
+        end;
+    }
+    if random() {                                           // @299.2,179.2
+        despawnPiece(actor: RockPile4b);                    // @543.1999,186.8
+        spawnPiece {                                        // @792.7999,186.000015
+            spawn(piece: piece_29, at: [26, 24], facing: fixed, rotation: 315);
+        }
+        end;
+    }
+    despawnPiece(actor: RockPile4c);                        // @544,328.400024
+    spawnPiece {                                            // @794.399963,328
+        spawn(piece: piece_29, at: [28, 25], facing: fixed, rotation: 45);
+    }
+    end;
+}
+
+encounter interaction24 on interact() {                     // @44,46
+
+    flags(set: [flag_100]);                                 // @297.6,48
+    removeStatusEffects(effects: [BardicInspiration], actors: [HeroMain, HeroSubA, HeroSubB, HeroSubC]); // @545.600037,50.7999878
+    goToNextStep();                                         // @794.399963,51.19998
+    end;
+}
+
+encounter interaction25 on interact() {                     // @44,46
+
+    popup {                                                 // @300.000031,48.0000076
+        page(text: "There is a single potion of strength.");
+        option(text: "Take it.") {
+            giveCard(cards: [PotionOfStrength]);            // @548.000061,48.0000076
+            playPieceAnimation(timeline: PTL_SpellNonProjectile, actor: InteractedPiece); // @796.000061,48.0000076
+            wait(seconds: 0.2);                             // @1043.99988,48.0000076
+            despawnPiece(actor: InteractedPiece, vfx: VFXD_SmokeBomb_Impact_Small); // @1291.99988,48.0000076
+            end;
+        }
+        option(text: "Leave it.") {
+            end;
+        }
+    }
+}
+
+encounter interaction26 on interact() {                     // @44,46
+
+    popup {                                                 // @304.800018,47.9999847
+        page(text: "There is a single potion of magic.");
+        option(text: "Take it.") {
+            giveCard(cards: [PotionOfMagic]);               // @552.800049,47.9999847
+            playPieceAnimation(timeline: PTL_SpellNonProjectile, actor: InteractedPiece); // @800.800049,47.9999847
+            wait(seconds: 0.2);                             // @1048.79993,47.9999847
+            despawnPiece(actor: InteractedPiece, vfx: VFXD_SmokeBomb_Impact_Small); // @1296.79993,47.9999847
+            end;
+        }
+        option(text: "Leave it.") {
+            end;
+        }
+    }
+}
+
+encounter interaction27 on interact() {                     // @44,46
+
+    popup {                                                 // @295.199982,48.0000076
+        page(text: "There is a single potion of speed.");
+        option(text: "Take it.") {
+            giveCard(cards: [PotionOfSpeed]);               // @543.2,48.0000076
+            playPieceAnimation(timeline: PTL_SpellNonProjectile, actor: InteractedPiece); // @791.2,48.0000076
+            wait(seconds: 0.2);                             // @1039.2,48.0000076
+            despawnPiece(actor: InteractedPiece, vfx: VFXD_SmokeBomb_Impact_Small); // @1287.2,48.0000076
+            end;
+        }
+        option(text: "Leave it.") {
+            end;
+        }
+    }
+}
+
+encounter interaction28 on interact() {                     // @44,46
+
+    popup {                                                 // @292,46
+        page(text: "You found a Ra Key.");
+    }
+    flags(set: [flag_147]);                                 // @540,46
+    end;
+}

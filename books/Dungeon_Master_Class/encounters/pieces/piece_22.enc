@@ -1,0 +1,52 @@
+encounter piece_22 on interact() {                          // @44,46
+
+    if flags(flags: [flag_2]) {                             // @286.4,47.2000122
+        if flags(flags: [flag_17]) {                        // @534.4,47.2000122
+            cutsceneDialogue {                              // @782.4,47.2000122
+                page(text: "Wuuf the Bika has been saved.");
+            }
+            end;
+        }
+        popup {                                             // @784.800049,241.200012
+            page(text: "The body of a pertrified dog-like creature, like a small gnoll. That can only be Wuuf, a truly unique hero from lands unknown.");
+            option(text: "Tether Wuuf's soul.") {
+                popup {                                     // @1032.8,241.200012
+                    page(text: "Not really named Wuuf. Friends give name. Like pet name. Wuuf let friends down", speaker: InteractedPiece);
+                    option(text: "Encourage Wuuf to join you.", check: ability, ability: Charisma, dc: 13, requires: card, cards: [BardicInspiration], cardCheck: All, cardPresence: Absent, cardOwner: Party, showWhenLocked: false) {
+                        goto _popup9;
+                    } else {
+                        popup {                             // @1283.27515,424.680054
+                            page(text: "No, Wuuf dead now. World better off without Wuuf...", speaker: InteractedPiece);
+                        }
+                        goto _flags8;
+                    }
+                    option(text: "Inspire Wuuf to join you.", requires: card, cards: [BardicInspiration], cardCheck: All, cardPresence: Present, cardOwner: Party, showWhenLocked: false) {
+                        playVfx(vfx: VFXD_BardicInspiration, actor: InteractedPiece, waitForFinish: true); // @1041.94971,617.7405
+                        goto _popup9;
+                    }
+                }
+            }
+            option(text: "Move on.") {
+                end;
+            }
+        }
+    }
+    cutsceneDialogue {                                      // @284.800018,184.400024
+        page(text: "The body of a pertrified dog-like creature, like a small gnoll.");
+    }
+    end;
+
+    _popup9: {
+        popup {                                             // @1280.8,241.200012
+            page(text: "Yes, Wuuf useful! Wuuf save world with you!", speaker: InteractedPiece);
+        }
+        playVfx(vfx: VFXD_Impact_MagicalSecrets_Source, actor: InteractingPiece, anchorTag: Head); // @1530.79688,243.545609
+        flags(set: [flag_56]);                              // @1533.19678,388.345581
+        goto _flags8;
+    }
+
+    _flags8: {
+        flags(set: [flag_4, flag_17]);                      // @1535.66382,530.323669
+        end;
+    }
+}

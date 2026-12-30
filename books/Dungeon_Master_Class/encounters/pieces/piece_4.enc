@@ -1,0 +1,64 @@
+encounter piece_4 on interact() {                           // @44,46
+
+    if flags(flags: [flag_2]) {                             // @292,46
+        if flags(flags: [flag_7]) {                         // @540,46
+            cutsceneDialogue {                              // @788,46
+                page(text: "Chani Sayyadina Sihaya has been saved.");
+            }
+            end;
+        }
+        popup {                                             // @542.4,185.599976
+            page(text: "Another statue-like figure, this one caught in the middle of doing something intricate with her hands.");
+            option(text: "Look for a clue to her identity.", check: ability, ability: Wisdom, dc: 12) {
+                popup {                                     // @790.4,240
+                    page(text: "Her belt seems to be stamped with magical symbols. That would most likely make her Chani.\n\nYou place a vellum strip on her head and call her name. Dark marks grow to form words in an unreadable language.");
+                }
+                goto _popup3;
+            } else {
+                popup {                                     // @543.999939,428.800049
+                    page(text: "From what you can see, there are a few options.");
+                    option(text: "This must be Leyla.") {
+                        goto _popup6;
+                    }
+                    option(text: "This must be Syra.") {
+                        goto _popup6;
+                    }
+                    option(text: "This must be Chani.") {
+                        popup {                             // @790.399841,420.799957
+                            page(text: "You place a vellum strip on her head and call the name, Chani. Dark marks grow to form words in an unreadable language.");
+                        }
+                        goto _popup3;
+                    }
+                }
+            }
+            option(text: "Move on.") {
+                end;
+            }
+        }
+    }
+    cutsceneDialogue {                                      // @290.4,183.200012
+        page(text: "Another statue-like figure, this one caught mid-casting.");
+    }
+    end;
+
+    _popup3: {
+        popup {                                             // @1038.4,240
+            page(text: "I know what's happened. Spare your tears. I still have the will to fight. Take me with you. I will aid you.", speaker: InteractedPiece);
+        }
+        playVfx(vfx: VFXD_Impact_MagicalSecrets_Source, actor: InteractingPiece, anchorTag: Head); // @1285.59985,266.400055
+        flags(set: [flag_31]);                              // @1287.99976,411.200073
+        goto _flags7;
+    }
+
+    _popup6: {
+        popup {                                             // @791.1998,609.6
+            page(text: "You know who she was. You place a vellum strip on her head and call the name. But nothing happens.\n\nYou try again, and eventually, the dark marks grow on the strip to form words in an unreadable language. It is done.");
+        }
+        goto _flags7;
+    }
+
+    _flags7: {
+        flags(set: [flag_4, flag_7]);                       // @1287.99976,552.000061
+        end;
+    }
+}

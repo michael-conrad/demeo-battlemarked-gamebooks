@@ -1,0 +1,85 @@
+encounter piece_6 on interact() {                           // @44,46
+
+    if flags(flags: [flag_2]) {                             // @295.199951,41.6
+        if flags(flags: [flag_9]) {                         // @543.199951,41.6
+            cutsceneDialogue {                              // @791.199951,41.6
+                page(text: "Boris, wizard Of Baldor, has been saved.");
+            }
+            end;
+        }
+        if flags(flags: [flag_8]) {                         // @527.4001,92.1999359
+            popup {                                         // @543.199951,255.59996
+                page(text: "This halfling looks up to the human warrior next to him, like he wasn't even aware of his attacker. He could be any number of people lost in here.");
+                option(text: "Remember something from the stories.", check: ability, ability: Intelligence, dc: 5) {
+                    goto _popup5;
+                } else {
+                    goto _popup6;
+                }
+                option(text: "Move on.") {
+                    end;
+                }
+            }
+        }
+        popup {                                             // @296.000031,372.799957
+            page(text: "This halfling looks up to the human warrior next to him, like he wasn't even aware of his attacker. He could be any number of people lost in here.");
+            option(text: "Remember something from the stories.", check: ability, ability: Intelligence, dc: 15) {
+                goto _popup5;
+            } else {
+                goto _popup6;
+            }
+            option(text: "Move on.") {
+                end;
+            }
+        }
+    }
+    cutsceneDialogue {                                      // @293.599976,178.8
+        page(text: "This halfling looks up to the human warrior next to him, like he wasn't even aware of his attacker.");
+    }
+    end;
+
+    _popup5: {
+        popup {                                             // @793.6,235.599991
+            page(text: "You recall a human and halfling that were inseperable—Hawk and Boris. This looks like it could be them.\n\nYou ready the vellum and call out to Boris. To your relief, the true name appears.");
+        }
+        goto _popup9;
+    }
+
+    _popup6: {
+        popup {                                             // @546.942139,509.606567
+            page(text: "No, there weren't any stories about a halfling with unkempt hair.");
+            option(text: "This must be Gando.") {
+                goto _popup7;
+            }
+            option(text: "This must be Wuuf.") {
+                goto _popup7;
+            }
+            option(text: "This must be Boris.") {
+                popup {                                     // @793.599854,416.3999
+                    page(text: "You think you know who he was. You place the strip across his brow and call the name.");
+                }
+                goto _popup9;
+            }
+        }
+    }
+
+    _popup9: {
+        popup {                                             // @1028.02258,234.993134
+            page(text: "Woah... where am I now? Okay, it's a dead calf skin. Not an improvement.\n\nBut you'll take me with you? Take me out of here? Then the least I can do is help you out.", speaker: InteractedPiece);
+        }
+        playVfx(vfx: VFXD_Impact_MagicalSecrets_Source, actor: InteractingPiece, anchorTag: Head); // @1288.7998,262
+        flags(set: [flag_33]);                              // @1291.19971,406.800049
+        goto _flags13;
+    }
+
+    _popup7: {
+        popup {                                             // @793.634033,595.0394
+            page(text: "You think you know who he was. You place the strip across his brow and call the name.\n\nThe strip remains blank. It takes a few more tries to hit on the right name.");
+        }
+        goto _flags13;
+    }
+
+    _flags13: {
+        flags(set: [flag_4, flag_9]);                       // @1295.24,710.8235
+        end;
+    }
+}

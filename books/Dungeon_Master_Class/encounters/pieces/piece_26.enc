@@ -1,0 +1,74 @@
+encounter piece_26 on interact() {                          // @44,46
+
+    if flags(flags: [flag_2]) {                             // @309.6,44.7999878
+        if flags(flags: [flag_21]) {                        // @557.600037,44.7999878
+            cutsceneDialogue {                              // @805.600037,44.7999878
+                page(text: "Tiggy Tamal has been saved.");
+            }
+            end;
+        }
+        popup {                                             // @559.9004,191.230042
+            page(text: "This rat stands out. Not only are there no rats here, but this one is also petrified. Could this be one of the lost souls?");
+            option(text: "Figure out who this could be.", check: ability, ability: Intelligence, dc: 14, requires: card, cards: [RayofFrost], cardCheck: All, cardPresence: Absent, cardOwner: Hero, showWhenLocked: false) {
+                goto _popup12;
+            } else {
+                popup {                                     // @560.7942,477.873016
+                    page(text: "There are more options than you first thought.");
+                    option(text: "It must be Tiggy.") {
+                        popup {                             // @816.4065,455.807129
+                            page(text: "You perform the tethering using the name Tiggy.");
+                        }
+                        goto _popup8;
+                    }
+                    option(text: "It must be Boris.") {
+                        goto _popup7;
+                    }
+                    option(text: "It must be Syra.") {
+                        goto _popup7;
+                    }
+                    option(text: "Move on.") {
+                        end;
+                    }
+                }
+            }
+            option(text: "You recognize this rat.") {
+                goto _popup12;
+            }
+            option(text: "Move on.") {
+                end;
+            }
+        }
+    }
+    cutsceneDialogue {                                      // @308.000031,182
+        page(text: "A petrified rat.");
+    }
+    end;
+
+    _popup12: {
+        popup {                                             // @808.800232,233.5999
+            page(text: "This is the result of a polymorph spell. That could make this rat anybody—except for the look of embarrassment on its face, which leads you believe this was a spellcaster who had an accident.\n\nThe only one left who could have done that is Tiggy, another halfling sorcerer. You perform the tethering...");
+        }
+        goto _popup8;
+    }
+
+    _popup8: {
+        popup {                                             // @1056,238.800018
+            page(text: "I was hoping no one would see me like this. I could just die! What? I did? Rats.\n\nCan we just go? I'll make it worth your while if you can get me out of here.", speaker: InteractedPiece);
+        }
+        playVfx(vfx: VFXD_Impact_MagicalSecrets_Source, actor: InteractingPiece, anchorTag: Head); // @1324.92432,239.883
+        flags(set: [flag_80]);                              // @1330.58374,379.25293
+        goto _flags11;
+    }
+
+    _popup7: {
+        popup {                                             // @820.7152,646.87085
+            page(text: "You perform the tethering, but it doesn't work. Maybe it's just a rat?\n\nNo point in stopping now. You try more names until you hit upon the right one—Tiggy.");
+        }
+        goto _flags11;
+    }
+
+    _flags11: {
+        flags(set: [flag_4, flag_21]);                      // @1334.862,610.2921
+        end;
+    }
+}

@@ -1,0 +1,171 @@
+encounter event_1 "Felsbrocken" on tileEntered(round: 1, tiles: [[25, 5]]) { // @-707.2294,-129.024643
+
+    popup {                                                 // @-143.421509,-94.34726
+        page(text: "Kaum habt ihr die letzte Sprosse der Leiter erklommen, da zerreißt ein ohrenbetäubendes Brüllen die Stille.\nDRAGONIS ist erwacht! \nDie uralten Wände der Ruine erzittern, Staub rieselt von der Decke, und mit lautem Krachen stürzen Teile des Gewölbes ein.");
+    }
+    parallel {                                              // @188.432739,-47.66098
+        lane {
+            spawnInteractable(piece: piece_9, at: [26, 4], facing: fixed, rotation: 180); // @1728.44275,930.3021
+        }
+        lane {
+            spawnInteractable(piece: piece_9, at: [24, 4], facing: fixed, rotation: 180); // @-292.9214,845.1398
+        }
+        lane {
+            spawnInteractable(piece: piece_9, at: [25, 9], facing: fixed, rotation: 270, blockOffsetX: 282.5, blockOffsetY: 35); // @-596.1813,163.639862
+        }
+        lane { }
+    }
+    spawnInteractable(piece: piece_9, at: [25, 3], facing: fixed, rotation: 180, vfx: VFXD_BearLeapSlam, blockOffsetX: -531.4206, blockOffsetY: 146.915421); // @1136.805,203.65274
+    end;
+}
+
+encounter event_2 "Gold" on startRound(round: 1) {          // @44,46
+
+    spawnTileEffect(tileEffect: Gold, amount: 89) {         // @422,69
+        tile(at: [25, 7]);
+        tile(at: [11, 8]);
+        tile(at: [4, 1]);
+        tile(at: [10, 13]);
+        tile(at: [9, 20]);
+        tile(at: [12, 17]);
+        tile(at: [34, 14]);
+        tile(at: [33, 31]);
+        tile(at: [28, 32]);
+        tile(at: [30, 20]);
+        tile(at: [13, 20]);
+        tile(at: [9, 25]);
+    }
+    end;
+}
+
+encounter interaction1 on interact() {                      // @44,46
+
+    wait();                                                 // @285,60
+    cutsceneDialogue {                                      // @289.326538,269.554443
+        page(text: "Ihr sucht DRAGONIS? Dann seit ihr auf dem Richtigen Weg. \nIch habe ihn weiter vorne in der Ruine gesehen. \nFolgt mir, ich zeige euch, wo er haust.\nAber bleibt dicht hinter mir - hier wimmelt es nur so von Gefahren", speaker: InteractedPiece, seconds: 7);
+    }
+    giveCard(cards: [PotionOfFireImmunity], target: AllHeroes); // @965.847656,314.577148
+    movePieces {                                            // @1208.41748,344.227783
+        move(actorId: InteractedPiece, at: [[23, 26], [20, 26], [18, 25], [15, 25]]);
+    }
+    facePieces(actors: [InteractedPiece], targetActor: Dragonis); // @1444.17493,391.984772
+    playPieceAnimation(timeline: PTL_ActSurprised, actor: InteractedPiece); // @747.9652,751.2611
+    parallel {                                              // @666.354736,924.446045
+        lane {
+            cutsceneDialogue {                              // @925.800537,811.4215
+                page(text: "AHHH der DRACHE!!!", speaker: InteractedPiece, seconds: 2);
+            }
+            cutsceneDialogue {                              // @983.1586,1084.29407
+                page(text: "BRENN!!!", speaker: Dragonis, seconds: 1.5);
+            }
+        }
+    }
+    playVfx(vfx: VFXD_Impact_FireExplosion3x3, actor: InteractedPiece, waitForFinish: true); // @1191.7373,875.046
+    despawnPiece(actor: InteractedPiece, vfx: VFXD_Impact_Fire); // @1464.98535,879.7483
+    parallel {                                              // @1272.27075,1051.15137
+        lane {
+            spawnPiece(team: Neutral, spawnDelay: 0.1) {    // @1497.17786,1075.3103
+                spawn(piece: PileOfBones_Archer, at: [15, 25], facing: fixed, rotation: 135);
+            }
+        }
+        lane {
+            spawnTileEffect(tileEffect: Fire) {             // @1508.98975,1320.462
+                tile(at: [15, 25]);
+            }
+        }
+        lane { }
+    }
+    end;
+}
+
+encounter event_3 "trap" on tileEntered(round: 1, tiles: [[19, 8], [20, 8], [18, 8]]) { // @44,46
+
+    cutsceneDialogue {                                      // @282,73
+        page(text: "Ihr hört ein klicken, als euer Fuß den Boden berührt", seconds: 2.5);
+    }
+    spawnTileEffect(tileEffect: SpikesAndThorns) {          // @515,74
+        tile(at: [18, 8]);
+        tile(at: [19, 8]);
+        tile(at: [20, 8]);
+        tile(at: [20, 10]);
+        tile(at: [19, 10]);
+        tile(at: [18, 10]);
+        tile(at: [19, 11]);
+    }
+    end;
+}
+
+encounter interaction2 on interact() {                      // @44,46
+
+    giveCard(cards: [GoldenGolemBoulderThrow], target: AllHeroes); // @367,114
+    wait();                                                 // @47,211
+    spawnPiece(vfx: VFXD_BestowCurse_Impact) {              // @304,306
+        spawn(piece: SkeletonFighter, at: [28, 9], facing: fixed, rotation: 90);
+        spawn(piece: SkeletonFighter, at: [30, 9], facing: fixed, rotation: 180);
+    }
+    end;
+}
+
+encounter event_4 "Balliste" on tileEntered(round: 1, tiles: [[26, 10], [27, 10], [26, 9], [27, 9], [28, 9], [28, 10], [29, 10], [29, 9]]) { // @44,46
+
+    spawnPiece(vfx: VFXD_Apply_Dash) {                      // @375,131
+        spawn(piece: piece_12, at: [30, 10], facing: fixed, rotation: 270);
+    }
+    end;
+}
+
+encounter event_5 "Dragonis Cleared" on endOfStep(round: 1) { // @44,46
+
+    openDoor(at: [11, 33]);                                 // @311,116
+    cutsceneDialogue {                                      // @593,186
+        page(text: "Ihr begebt Euch tiefer in die Ruine");
+    }
+    end;
+}
+
+encounter interaction3 on interact() {                      // @44,46
+
+    giveCard(cards: [InsectPlague], target: AllHeroes);     // @312,114
+    despawnPiece(actor: InteractedPiece, vfx: VFXD_Barkskinimpact); // @184,314
+    end;
+}
+
+encounter event_6 "skill check feuerresistenz" on tileEntered(round: 1, tiles: [[30, 19], [10, 20], [15, 22]]) { // @44,46
+
+    popup {                                                 // @231,41
+        page(text: "In der Wand sind verblasste Runen gemeißelt. Ein Teil ist noch lesbar, der Rest vom Zahn der Zeit zerfressen");
+        option(check: ability, ability: Wisdom, dc: 13) {
+            popup {                                         // @41,230
+                page(text: "Du enzifferst die Warnung der alten Erbauer:\n\nWer den Drachen weckt, soll nicht mit leeren Händen  kommen.");
+            }
+            wait(seconds: 0.5);                             // @23,426
+            giveCard(cards: [PotionOfFireImmunity]);        // @333,441
+            end;
+        } else {
+            popup {                                         // @458,182
+                page(text: "Die Zeichen bleiben ein Rätsel. Was auch immer hier stand, es ist für immer verloren.");
+            }
+            end;
+        }
+    }
+}
+
+encounter event_7 "skill brunnen" on tileEntered(round: 1, tiles: [[34, 12], [35, 12], [35, 13], [34, 13], [36, 12]]) { // @44,46
+
+    popup {                                                 // @46,144
+        page(text: "„Ein alter Brunnen, halb eingestürzt. Unten glitzert Wasser – und vielleicht mehr als das.“");
+        option(check: ability, ability: Dexterity, dc: 12) {
+            popup {                                         // @313,105
+                page(text: "„Du lässt dich an der Kette hinab und findest am Rand einen alten Beutel.“");
+            }
+            giveCard(cards: [PotionOfInvisibility]);        // @552,192
+            end;
+        } else {
+            popup {                                         // @60,452
+                page(text: " „Die Kette reißt! Du fällst ins flache Wasser und kletterst nass wieder heraus.“ ");
+            }
+            applyStatusEffects(effects: [Cold, Wet], actors: [HeroMain]); // @311,410
+            end;
+        }
+    }
+}

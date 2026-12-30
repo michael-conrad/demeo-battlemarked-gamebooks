@@ -1,0 +1,83 @@
+encounter piece_24 on interact() {                          // @44,46
+
+    if flags(flags: [flag_2]) {                             // @308.799957,48.7999878
+        if flags(flags: [flag_19]) {                        // @556.8,48.7999878
+            cutsceneDialogue {                              // @804.8,48.7999878
+                page(text: "Azizi Johari has been saved.");
+            }
+            end;
+        }
+        popup {                                             // @559.2,188.399963
+            page(text: "A barbarian woman, turned to stone. There aren't many people she could be.");
+            option(text: "It must be Leyla.", requires: flags, flags: [flag_15], flagCheck: All, flagState: Unset, showWhenLocked: false) {
+                goto _popup6;
+            }
+            option(text: "It must be Sonja.", requires: flags, flags: [flag_14], flagCheck: All, flagState: Unset, showWhenLocked: false) {
+                goto _popup6;
+            }
+            option(text: "It must be Azizi.") {
+                popup {                                     // @806.0065,239.8071
+                    page(text: "The indelible true name of Azizi Johari slowly stains the vellum, like cloth soaking up blood from a wound.\n\nThe spirit of a fierce warrior descends, and immediately attempts to posses you.");
+                }
+                popup {                                     // @1055.2,242.799988
+                    page(text: "Your body is mine! I must have it!", speaker: InteractedPiece);
+                    option(text: "Toss the vellum strip away.") {
+                        popup {                             // @1303.45959,704.9326
+                            page(text: "You throw the vellum strip down, breaking the connection to the vengeful spirit.\n\nAfter some time to cool off, you retrieve it. Azizi is silent.");
+                        }
+                        goto _flags10;
+                    }
+                    option(text: "Purify her angry soul.", requires: card, cards: [DivineSmite], cardCheck: All, cardPresence: Present, cardOwner: Hero, showWhenLocked: false) {
+                        popup {                             // @1300.79993,91.20007
+                            page(text: "Divine power stops the angry spirit in her tracks, and her rage dissipates.");
+                        }
+                        goto _popup13;
+                    }
+                    option(text: "Let her in, then let Errtu consume her.", requires: card, cards: [EldritchBlast], cardCheck: All, cardPresence: Present, cardOwner: Hero, showWhenLocked: false) {
+                        popup {                             // @1303.721,470.1521
+                            page(text: "After a few spasmic twitches and a burst of maniacal laughter, the angry spirit is no more of a threat.");
+                        }
+                        goto _flags10;
+                    }
+                    option(text: "Calm her down.", check: ability, ability: Charisma, dc: 12) {
+                        popup {                             // @1303.2,285.200073
+                            page(text: "You manage to keep control until you can convince Azizi to work together.");
+                        }
+                        goto _popup13;
+                    } else {
+                        applyStatusEffects(effects: [Confused], actors: [HeroMain]); // @1058.92041,594.165466
+                        goto _flags10;
+                    }
+                }
+            }
+            option(text: "Move on.") {
+                end;
+            }
+        }
+    }
+    cutsceneDialogue {                                      // @307.199982,186
+        page(text: "A barbarian woman, turned to stone.");
+    }
+    end;
+
+    _popup6: {
+        popup {                                             // @819.915161,650.8708
+            page(text: "How is anyone supposed to know this? You cycle through the names until you get it right.");
+        }
+        goto _flags10;
+    }
+
+    _flags10: {
+        flags(set: [flag_4, flag_19]);                      // @1813.262,578.2921
+        end;
+    }
+
+    _popup13: {
+        popup {                                             // @1565.25964,91.2212448
+            page(text: "We both want the same thing! If I cannot take your body, then you must take my spirit so that I may still fight.", speaker: InteractedPiece);
+        }
+        playVfx(vfx: VFXD_Impact_MagicalSecrets_Source, actor: InteractingPiece, anchorTag: Head); // @1564.12427,285.483032
+        flags(set: [flag_78]);                              // @1569.78369,431.2529
+        goto _flags10;
+    }
+}

@@ -1,0 +1,10 @@
+encounter SBIntro "Shape Probe" on startRound(round: 1) {   // @0,0
+
+    popup { page(text: "One bare board, seven interactable pieces (A..F + Exit helper). Open the Problems panel: which pieces carry warnings, and how many?"); }
+    end;
+}
+
+encounter EndProbe "Leave the probe" on interact() {
+
+    popup(vote: party) { page(text: "Leave the shape probe?"); option(text: "Onward.") { goToWorldMap(); end; } option(text: "Not yet.") { end; } }
+}

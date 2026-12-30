@@ -1,0 +1,55 @@
+"""Galath city layout DEV-32 — single source of truth (32x32 dev board).
+
+Mirror-symmetric design: anything at (x, y) is both-frame-safe iff its
+2x2 footprint rows straddle the y=15/16 mirror seam or its columns/rows
+stay on open ground in BOTH frames. Widths: street/avenue 2, lanes 2.
+y rows top(north)→bottom(south) in file order; the game flips rows.
+"""
+G = 32
+
+# ---- street bands (open ground)
+MAIN_STREET_Y = (15, 16)       # full length
+AVENUE_X = (15, 16)            # full length
+WEST_LANE_X = (13, 14)
+EAST_LANE_X = (17, 18)
+NORTH_LANE_Y = (13, 14)
+SOUTH_LANE_Y = (17, 18)
+APPROACH_W_X = (1, 2)          # west approach street (ring col 0 → lane 13)
+APPROACH_E_X = (29, 30)        # east approach street (to the east gate)
+
+# ---- shop compounds: mirror-symmetric rings, 2-wide door bays on facades
+# compounds are SEALED (walls unbroken); the door marker stands just outside
+# on the lane — the interaction carries entry, no physical gap needed.
+APOTH  = dict(name="apoth",  x0=3,  x1=12, y0=3,  y1=12,  marker=(7, 15))
+SCROLL = dict(name="scroll", x0=19, x1=28, y0=3,  y1=12,  marker=(23, 15))
+SMITHY = dict(name="smithy", x0=3,  x1=12, y0=19, y1=28,  marker=(7, 16))
+TEMPLE = dict(name="temple", x0=19, x1=28, y0=19, y1=28,  marker=(23, 16))
+
+# ---- map markers
+BARROW = (17, 15)              # provisioner, plaza-east lane junction
+NOBLE_GUARD = (14, 14)         # Corvin, gate watch (plaza-north)
+REFERENCE_MARKERS = [("DefaultHealingFountain", (13, 15))]
+
+ROGUES = [
+    ("piece_13", (13, 22), 0), ("piece_13", (17, 22), 90),
+    ("piece_13", (13, 9), 180),
+    ("piece_14", (13, 24), 0),   # thug, west lane below the market
+]
+
+# ---- city gate exit markers (2x2Exit; ring cells force-blocked in both frames)
+# north: layout (15,29) -> spawn (15,2);   south: layout (15,2) -> spawn (15,29)
+# (the flip places each marker at the OPPOSITE frame's gate mouth; footprints
+#  ride the avenue, open in both frames). east: (29,16) -> spawn (29,15).
+GATES = {"east": ((29, 16), 270), "north": ((15, 29), 180), "south": ((15, 2), 0)}
+GATE_COLS_ROWS = dict(east=[(G - 1, y) for y in (15, 16)],
+                      north=[(x, 0) for x in AVENUE_X],
+                      south=[(x, G - 1) for x in AVENUE_X])
+
+# party spawns
+PLAZA_SPAWN = [[14, 14], [17, 14], [14, 17], [17, 17]]   # mirror-safe corners
+SHOP_PORCH_SPAWNS = {   # party drop when leaving each shop (layout coords)
+    "piece_1": [[6, 13], [9, 13], [6, 14], [9, 14]],
+    "piece_2": [[22, 13], [25, 13], [22, 14], [25, 14]],
+    "piece_3": [[6, 18], [9, 18], [6, 17], [9, 17]],
+    "piece_4": [[22, 18], [25, 18], [22, 17], [25, 17]],
+}

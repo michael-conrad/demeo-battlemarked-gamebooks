@@ -1,0 +1,1128 @@
+schemaVersion: 24
+guid: 7986d5daf6534779817714f88b76a4ed
+revision: 21
+lastEditedBy: 8f6332d54a47971cb7d51e4fc42eff85929549e60e6648bc3115e160ced39a7e
+lastEditedBySignature: 50dfd955706ba61dc25ffc4417e3eb3898e4deff58dcda6ef87653f1e6b1569b
+displayName: Ruine Drachenstein (German)
+language: de
+mapScene: Assets/RG/Scenes/C01_Scenes/CampaignScenes/C01_AGreenPeace_MapScene.unity
+launchSettings:
+- displayName: test
+  sortOrder: 0
+flags:
+- id: flag_1
+  displayName: Ruine Drachenstein cleared
+  scope: Campaign
+- id: flag_2
+  displayName: Beginn cleared
+  scope: Campaign
+- id: flag_3
+  displayName: enemys killed
+  scope: Campaign
+enemyLists:
+- id: enemyList_1
+  displayName: Encounter 1 Enemy List
+  amount: 5
+  veryCommon:
+    spawnCards: 20
+    enemies:
+    - Rat
+    - GoblinArcher
+    - GoblinBrawler
+    - SkeletonFighter
+  common:
+    spawnCards: 15
+    enemies:
+    - SkeletonArcher
+    - GoblinFighter
+    - ArmoredWolf
+    - GoblinFireArcher
+    - UthgardtBarbarianB
+  uncommon:
+    spawnCards: 10
+    enemies:
+    - VineBlight
+    - DireWolf
+    - SkeletonMage
+    - Troll
+    - ZhentarimWizard
+    - GoblinRider
+  rare:
+    spawnCards: 5
+    enemies:
+    - ZhentarimAssassinMelee
+    - Bear
+    - HobgoblinWolfKeeper
+    - HelmedHorror
+- id: enemyList_2
+  displayName: Encounter 3 Enemy List
+  amount: 6
+  veryCommon:
+    spawnCards: 20
+    enemies:
+    - Rat
+    - SkeletonArcher
+    - SkeletonFighter
+    - Wolf
+  common:
+    spawnCards: 15
+    enemies:
+    - BlackKoboldArcher
+    - BlackKoboldCasterA
+    - BlackKoboldMelee
+    - Bugbear
+    - SmokeMephit
+    - MagmaMephit
+    - UthgardtBarbarianB
+    - UthgardtBarbarianC
+  uncommon:
+    spawnCards: 10
+    enemies:
+    - Bear
+    - DireWolf
+    - ShadowDruid_01
+    - SkeletonMage
+    - Troll
+    - ZhentarimCleric
+    - ZhentarimWizard
+  rare:
+    spawnCards: 5
+    enemies:
+    - MimicActive
+    - Necromancer_01
+    - Nothic
+    - ZhentarimCrusader
+enemyListsShown: true
+pieces:
+- id: piece_1
+  displayName: Dragonis
+  kind: creature
+  overrideStats: false
+  overrideCards: false
+  view: DragonBlack
+  size: Large
+  showBaseplate: true
+  visualScale: 0.9
+  hp: 250
+  attack: 15
+  movementRange: 3
+  cards:
+  - BurningHands
+  - FireBolt
+  - Fireball
+  - Fireball
+  - flamestrike
+  - flamestrike
+  meleeAttack: MeleeAttack
+  aiBehaviour: BloodHound
+  barkGroup: BlackDragonVoornax
+  tags:
+  - Boss
+  spawnWith:
+  - Regenerate
+  damageModifiers:
+  - type: Fire
+    multiplier: 0.5
+- id: piece_2
+  displayName: Schwammerl
+  kind: creature
+  overrideStats: false
+  overrideCards: false
+  view: MyconidMelee
+  size: Small
+  showBaseplate: true
+  visualScale: 0.5
+  hp: 20
+  attack: 4
+  movementRange: 3
+  cards:
+  - MeleeAttackPoison_Myconid
+  - Charge
+  aiBehaviour: BloodHound
+  barkGroup: Myconid
+  tags:
+  - Shovable
+  - Polymorphable
+  - Teleportable
+  spawnWith:
+  - Barkskin
+  - DeflectSpell
+  immuneTo:
+  - Poison
+- id: piece_3
+  displayName: Alte Frau
+  kind: interactable
+  preset: character
+  overrideStats: false
+  overrideCards: false
+  view: HelenaCarver
+  size: Medium
+  showBaseplate: false
+  visualScale: 1
+  hp: 3
+  attack: 0
+  movementRange: 0
+  interactionFile: encounters/pieces/piece_3.enc
+- id: piece_4
+  displayName: Beobachter
+  kind: creature
+  overrideStats: false
+  overrideCards: false
+  view: Beholder
+  size: Medium
+  showBaseplate: true
+  visualScale: 0.4
+  hp: 45
+  attack: 8
+  movementRange: 3
+  cards:
+  - InsectPlague
+  - MeleeAttackAndRetreat
+  - MeleeAttackSweep
+  aiBehaviour: GlassCannon
+  barkGroup: BeholderGruntsOnly
+  tags:
+  - Shovable
+  - Teleportable
+  - SleightOfHandTarget
+  spawnWith:
+  - Regenerate
+  immuneTo:
+  - EyebiteEnemies
+  - Fear
+  - Stunned
+- id: piece_5
+  displayName: Abenteurer
+  kind: interactable
+  preset: character
+  portrait: SPRG_PortraitWillaHawkspire
+  overrideStats: false
+  overrideCards: false
+  view: Sarifell
+  size: Medium
+  showBaseplate: true
+  visualScale: 1
+  hp: 3
+  attack: 0
+  movementRange: 0
+  interactionFile: encounters/pieces/piece_5.enc
+- id: piece_6
+  displayName: Honigtopf
+  kind: interactable
+  preset: object
+  overrideStats: false
+  overrideCards: false
+  view: BarrelOfSap
+  size: Medium
+  showBaseplate: false
+  visualScale: 0.75
+  hp: 1
+  attack: 0
+  movementRange: 0
+  interactionFile: encounters/pieces/piece_6.enc
+- id: piece_7
+  displayName: Goblin Winter Wolf Rider
+  nameNumber: 1
+  kind: creature
+  overrideStats: false
+  overrideCards: false
+  view: GoblinRiderWinter
+  size: Large
+  showBaseplate: true
+  visualScale: 1
+  hp: 24
+  attack: 4
+  movementRange: 5
+  cards:
+  - Howl
+  - FrostBreath
+  meleeAttack: MultiAttack
+  aiBehaviour: FollowPlayer
+  barkGroup: Goblin
+  tags:
+  - Goblinoids
+  - Shovable
+  - Polymorphable
+  - SleightOfHandTarget
+  - Teleportable
+- id: piece_9
+  displayName: Felsbrocken
+  kind: interactable
+  preset: object
+  overrideStats: false
+  overrideCards: false
+  view: BoulderBarricad
+  size: Medium
+  showBaseplate: false
+  visualScale: 0.45
+  hp: 1
+  attack: 0
+  movementRange: 0
+  interactionFile: encounters/pieces/piece_9.enc
+- id: piece_10
+  displayName: Bees
+  kind: interactable
+  preset: object
+  overrideStats: false
+  overrideCards: false
+  view: WeaponChest
+  size: Medium
+  showBaseplate: false
+  visualScale: 1
+  hp: 1
+  attack: 0
+  movementRange: 0
+  interactionFile: encounters/pieces/piece_10.enc
+- id: piece_11
+  displayName: Gigantische Ratte
+  nameNumber: 1
+  kind: creature
+  overrideStats: false
+  overrideCards: false
+  view: Rat
+  size: Tiny
+  showBaseplate: true
+  visualScale: 2.85
+  hp: 25
+  attack: 7
+  movementRange: 4
+  cards:
+  - MeleeAttackAndRetreat
+  - ThrowRat
+  aiBehaviour: SkittishScrapper
+  barkGroup: Bear
+  tags:
+  - Shovable
+  - Teleportable
+  - BigThreat
+  spawnWith:
+  - PoisonCoating
+  - DeathWard
+  immuneTo:
+  - Stunned
+  damageModifiers:
+  - type: Poison
+    multiplier: 0
+- id: piece_12
+  displayName: Gift Balliste
+  kind: creature
+  overrideStats: false
+  overrideCards: false
+  view: RepeatingBallista
+  size: Medium
+  showBaseplate: true
+  visualScale: 1
+  hp: 15
+  attack: 3
+  movementRange: 0
+  cards:
+  - Arrow
+  aiBehaviour: BloodHound
+  tags:
+  - Polymorphable
+  - Shovable
+  - Teleportable
+  - SleightOfHandTarget
+  spawnWith:
+  - PoisonCoating
+- id: piece_8
+  displayName: Toter Rieße
+  kind: creature
+  portrait: SPRG_PortraitOttar
+  overrideStats: false
+  overrideCards: false
+  view: SkeletonFighter
+  size: Large
+  showBaseplate: true
+  visualScale: 2.15
+  hp: 300
+  attack: 10
+  movementRange: 4
+  cards:
+  - Antagonize
+  - Charge
+  - ChillTouch
+  - Fear
+  - MultiAttack
+  - ThunderousSmite
+  - VampiricTouch
+  meleeAttack: MeleeAttack
+  aiBehaviour: BloodHound
+  barkGroup: Skeleton
+  tags:
+  - Boss
+  - BigThreat
+  spawnWith:
+  - Warcry
+- id: piece_13
+  displayName: Alchemist
+  kind: creature
+  portrait: SPRG_PortraitWorvathBlackflame
+  overrideStats: false
+  overrideCards: false
+  view: HypnosMagen
+  size: Medium
+  showBaseplate: true
+  visualScale: 1
+  hp: 35
+  attack: 5
+  movementRange: 3
+  cards:
+  - CharmRay
+  - ChromaticOrb
+  - DeathRay
+  - MagicMissile
+  meleeAttack: MeleeAttack
+  aiBehaviour: BloodHound
+  barkGroup: FrostmournGruntsOnly
+  tags:
+  - SleightOfHandTarget
+  - BigThreat
+  - Boss
+  - HasCopyableSpells
+  - IgnoredBySummons
+  spawnWith:
+  - DeflectSpell
+  - MagicDamage
+  - Regeneration
+  - Sanctuary
+- id: piece_14
+  displayName: Necromantischer Geist
+  kind: creature
+  overrideStats: false
+  overrideCards: false
+  view: HealingSpirit
+  size: Medium
+  showBaseplate: true
+  visualScale: 1.15
+  hp: 30
+  attack: 0
+  movementRange: 0
+  cards:
+  - HealingSpiritHeal
+  aiBehaviour: BuffingBrawler
+  spawnWith:
+  - DeflectSpell
+- id: piece_15
+  displayName: Elite Skelett Bogenschütze
+  kind: creature
+  overrideStats: false
+  overrideCards: false
+  view: SkeletonArcher
+  size: Medium
+  showBaseplate: true
+  visualScale: 1.3
+  hp: 25
+  attack: 5
+  movementRange: 3
+  cards:
+  - AcidArrow
+  - Arrow
+  - FireArrow
+  aiBehaviour: GlassCannon
+  barkGroup: Skeleton
+  tags:
+  - Polymorphable
+  - Shovable
+  - SleightOfHandTarget
+scenes:
+- version: 13
+  file: levels/Dragon_Castle.lvl
+  sizeX: 40
+  sizeY: 40
+- version: 13
+  file: levels/Level_1.lvl
+  sizeX: 40
+  sizeY: 40
+- version: 13
+  file: levels/Wald.lvl
+  sizeX: 40
+  sizeY: 40
+- version: 13
+  file: levels/Dungeon.lvl
+  sizeX: 40
+  sizeY: 40
+scenarios:
+- id: scenario_4
+  displayName: Ruine Drachenstein
+  description: „Dies ist die Geschichte von Ruine Drachenstein. Tief im Wald, wo kein Weg mehr hinführt, steht eine Ruine, die seit Jahrhunderten kein Mensch betreten hat. Heute ändert sich das. Unsere Helden stehen vor ihren Mauern – und was in der Dunkelheit auf sie wartet, hat lange genug geschlafen.“
+  mapPos:
+    x: -6.529706
+    y: 2.660749
+  markerKind: mainQuest
+  markerIcon: icon_C2_IceLakes
+  previewImage: C1_AmbushintheWoods
+  unlockRequirements:
+  - check: Any
+    negate: true
+  steps:
+  - id: level_1
+    type: level
+    displayName: Encounter 1
+    level: custom/Wald
+    enableAiDirector: false
+    friendlyArea: false
+    spawn:
+      static:
+        heroSpawns:
+        - - 17
+          - 4
+        enemies:
+        - at:
+          - 23
+          - 15
+          piece: Wolf
+          rotation: 180
+          custom:
+            visualScale: 1
+            hp: 15
+            attack: 3
+            movementRange: 4
+            overrideStatusEffects: false
+        - at:
+          - 28
+          - 13
+          piece: Wolf
+          rotation: 315
+          custom:
+            visualScale: 1
+            hp: 15
+            attack: 3
+            movementRange: 4
+            overrideStatusEffects: false
+        - at:
+          - 20
+          - 21
+          piece: GoblinArcher
+          rotation: 135
+          custom:
+            visualScale: 1
+            hp: 15
+            attack: 2
+            movementRange: 3
+            overrideStatusEffects: false
+        - at:
+          - 22
+          - 20
+          piece: DireWolf
+          rotation: 180
+        - at:
+          - 26
+          - 23
+          piece: GoblinFighter
+          rotation: 225
+        - at:
+          - 18
+          - 21
+          piece: GoblinBrawler
+          rotation: 135
+        - at:
+          - 23
+          - 36
+          piece: 1x1Exit
+          rotation: 180
+        - at:
+          - 21
+          - 24
+          piece: SkeletonFighter
+          rotation: 135
+        - at:
+          - 17
+          - 14
+          piece: Wolf
+          rotation: 225
+        - at:
+          - 20
+          - 17
+          piece: DireWolf
+          rotation: 315
+        - at:
+          - 28
+          - 37
+          piece: DefaultHealingFountain
+          rotation: 135
+        - at:
+          - 17
+          - 31
+          piece: Chest
+          rotation: 135
+        - at:
+          - 28
+          - 35
+          piece: SkeletonFighter
+          rotation: 135
+        - at:
+          - 17
+          - 29
+          piece: SkeletonFighter
+          rotation: 315
+        - at:
+          - 22
+          - 34
+          piece: Troll
+          rotation: 180
+        - at:
+          - 28
+          - 28
+          piece: Wolf
+          rotation: 270
+        - at:
+          - 28
+          - 29
+          piece: Rat
+          rotation: 270
+        - at:
+          - 18
+          - 28
+          piece: Rat
+          rotation: 0
+        - at:
+          - 24
+          - 32
+          piece: Rat
+          rotation: 225
+        - at:
+          - 27
+          - 37
+          piece: Rat
+          rotation: 180
+        - at:
+          - 24
+          - 35
+          piece: Rat
+          rotation: 180
+        - at:
+          - 21
+          - 32
+          piece: RatsNest
+          rotation: 180
+    autoSpawns:
+      enabled: false
+    exitCriterion: noEnemiesNear
+    encountersFile: encounters/scenario_4.level_1.enc
+  - id: level_4
+    type: shop
+    displayName: Shop 1
+    enableAiDirector: false
+    friendlyArea: false
+    shop:
+      slots:
+      - kind: class
+      - kind: class
+      - kind: class
+      - kind: class
+      - kind: potion
+      - kind: potion
+      - kind: potion
+      - kind: potion
+      - kind: general
+      - kind: general
+      - kind: general
+      - kind: general
+  - id: level_2
+    type: level
+    displayName: Encounter 2
+    level: custom/Dragon_Castle
+    enableAiDirector: false
+    friendlyArea: false
+    spawn:
+      static:
+        heroSpawns:
+        - - 18
+          - 1
+        enemies:
+        - at:
+          - 12
+          - 32
+          piece: 1x1Exit
+          rotation: 180
+        - at:
+          - 27
+          - 3
+          piece: piece_4
+          rotation: 315
+        - at:
+          - 19
+          - 6
+          piece: piece_3
+          rotation: 225
+        - at:
+          - 25
+          - 26
+          piece: piece_5
+          interaction: interaction1
+          rotation: 90
+        - at:
+          - 9
+          - 29
+          piece: piece_1
+          id: Dragonis
+          rotation: 135
+          custom:
+            visualScale: 0.9
+            hp: 250
+            attack: 15
+            movementRange: 3
+            overrideStatusEffects: false
+            spawnWith:
+            - Regeneration
+        - at:
+          - 29
+          - 7
+          piece: Chest
+          interaction: interaction2
+          rotation: 0
+        - at:
+          - 11
+          - 8
+          piece: piece_2
+          rotation: 90
+        - at:
+          - 16
+          - 14
+          piece: piece_2
+          rotation: 180
+        - at:
+          - 29
+          - 20
+          piece: piece_2
+          rotation: 0
+        - at:
+          - 10
+          - 17
+          piece: piece_2
+          rotation: 270
+        - at:
+          - 13
+          - 22
+          piece: piece_2
+          rotation: 90
+        - at:
+          - 35
+          - 26
+          piece: piece_2
+          rotation: 270
+        - at:
+          - 7
+          - 13
+          piece: piece_9
+          rotation: 225
+        - at:
+          - 8
+          - 13
+          piece: piece_9
+          rotation: 0
+        - at:
+          - 9
+          - 13
+          piece: piece_9
+          rotation: 45
+        - at:
+          - 5
+          - 1
+          piece: piece_9
+          rotation: 180
+        - at:
+          - 5
+          - 2
+          piece: piece_9
+          rotation: 270
+        - at:
+          - 4
+          - 2
+          piece: piece_9
+          rotation: 45
+        - at:
+          - 4
+          - 1
+          piece: piece_6
+          interaction: interaction3
+          rotation: 45
+        - at:
+          - 8
+          - 21
+          piece: DefaultHealingFountain
+          rotation: 315
+        - at:
+          - 35
+          - 32
+          piece: DefaultHealingFountain
+          rotation: 135
+        - at:
+          - 36
+          - 10
+          piece: DefaultHealingFountain
+          rotation: 225
+        - at:
+          - 36
+          - 14
+          piece: Chest
+          rotation: 225
+        - at:
+          - 27
+          - 7
+          piece: Chest
+          rotation: 180
+        - at:
+          - 4
+          - 20
+          piece: Chest
+          rotation: 90
+        - at:
+          - 35
+          - 23
+          piece: Chest
+          rotation: 0
+        - at:
+          - 7
+          - 19
+          piece: piece_4
+          rotation: 180
+        - at:
+          - 34
+          - 29
+          piece: piece_11
+          rotation: 315
+        - at:
+          - 15
+          - 16
+          piece: piece_11
+          rotation: 225
+        - at:
+          - 27
+          - 31
+          piece: piece_7
+          rotation: 225
+        - at:
+          - 31
+          - 2
+          piece: BlackRaven
+          rotation: 270
+        - at:
+          - 9
+          - 3
+          piece: Wolf
+          rotation: 90
+        - at:
+          - 4
+          - 8
+          piece: RatsNest
+          rotation: 135
+        - at:
+          - 28
+          - 22
+          piece: RatsNest
+          rotation: 180
+        - at:
+          - 33
+          - 23
+          piece: RatsNest
+          rotation: 0
+        - at:
+          - 36
+          - 11
+          piece: RatsNest
+          rotation: 0
+        - at:
+          - 31
+          - 13
+          piece: DireWolf
+          rotation: 270
+        - at:
+          - 14
+          - 30
+          piece: PileOfBones_Fighter
+          rotation: 90
+        - at:
+          - 7
+          - 24
+          piece: PileOfBones_Archer
+          rotation: 0
+    autoSpawns:
+      enabled: true
+      enemyList: enemyList_1
+    exitCriterion: keyAndNoEnemiesNear
+    encountersFile: encounters/scenario_4.level_2.enc
+  - id: level_5
+    type: shop
+    displayName: Shop 2
+    enableAiDirector: false
+    friendlyArea: false
+    shop:
+      slots:
+      - kind: class
+      - kind: class
+      - kind: class
+      - kind: class
+      - kind: potion
+      - kind: potion
+      - kind: potion
+      - kind: potion
+      - kind: general
+      - kind: general
+      - kind: general
+      - kind: general
+  - id: level_3
+    type: level
+    displayName: Encounter 3
+    level: custom/Dungeon
+    enableAiDirector: false
+    friendlyArea: false
+    spawn:
+      static:
+        heroSpawns:
+        - - 36
+          - 1
+        enemies:
+        - at:
+          - 30
+          - 22
+          piece: Chest
+          rotation: 0
+        - at:
+          - 15
+          - 25
+          piece: ExplosiveProp
+          rotation: 0
+        - at:
+          - 14
+          - 35
+          piece: Chest
+          rotation: 180
+        - at:
+          - 38
+          - 35
+          piece: DefaultHealingFountain
+          rotation: 270
+        - at:
+          - 33
+          - 37
+          piece: PotionRack
+          rotation: 180
+        - at:
+          - 8
+          - 7
+          piece: DefaultHealingFountain
+          rotation: 180
+        - at:
+          - 8
+          - 9
+          piece: Chest
+          rotation: 270
+        - at:
+          - 4
+          - 7
+          piece: Chest
+          rotation: 270
+        - at:
+          - 16
+          - 11
+          piece: Chest
+          rotation: 180
+        - at:
+          - 37
+          - 21
+          piece: piece_2
+          rotation: 225
+        - at:
+          - 29
+          - 36
+          piece: piece_4
+          rotation: 135
+        - at:
+          - 2
+          - 30
+          piece: piece_4
+          rotation: 45
+        - at:
+          - 37
+          - 34
+          piece: piece_11
+          rotation: 225
+        - at:
+          - 5
+          - 12
+          piece: piece_11
+          rotation: 270
+        - at:
+          - 8
+          - 5
+          piece: piece_12
+          rotation: 270
+        - at:
+          - 12
+          - 31
+          piece: HelmedHorror
+          rotation: 225
+          custom:
+            visualScale: 1
+            hp: 20
+            attack: 5
+            movementRange: 4
+            overrideStatusEffects: false
+        - at:
+          - 12
+          - 14
+          piece: Bear
+          rotation: 0
+        - at:
+          - 20
+          - 29
+          piece: HobgoblinBrawler
+          rotation: 0
+        - at:
+          - 22
+          - 32
+          piece: GoblinFighter
+          rotation: 315
+        - at:
+          - 7
+          - 36
+          piece: Troll
+          rotation: 90
+          custom:
+            visualScale: 1
+            hp: 48
+            attack: 9
+            movementRange: 5
+            overrideStatusEffects: true
+            spawnWith:
+            - Regeneration
+            - DeflectSpell
+        - at:
+          - 27
+          - 12
+          piece: Troll
+          rotation: 45
+        - at:
+          - 26
+          - 26
+          piece: piece_13
+          rotation: 90
+        - at:
+          - 35
+          - 28
+          piece: piece_9
+          rotation: 0
+        - at:
+          - 36
+          - 27
+          piece: piece_9
+          rotation: 180
+        - at:
+          - 6
+          - 25
+          piece: HelmedHorror
+          rotation: 315
+          custom:
+            visualScale: 1
+            hp: 20
+            attack: 5
+            movementRange: 4
+            overrideStatusEffects: false
+        - at:
+          - 17
+          - 31
+          piece: HobgoblinWolfKeeper
+          rotation: 90
+        - at:
+          - 20
+          - 16
+          piece: DireWolf
+          rotation: 315
+          custom:
+            visualScale: 1
+            hp: 40
+            attack: 5
+            movementRange: 4
+            overrideStatusEffects: false
+        - at:
+          - 36
+          - 24
+          piece: PoisonMushroom
+          rotation: 315
+        - at:
+          - 32
+          - 37
+          piece: RatsNest
+          rotation: 180
+        - at:
+          - 24
+          - 25
+          piece: PoisonProp
+          rotation: 0
+        - at:
+          - 23
+          - 6
+          piece: LavaProp
+          rotation: 315
+        - at:
+          - 16
+          - 15
+          piece: ExplosiveProp
+          rotation: 180
+        - at:
+          - 6
+          - 9
+          piece: OilBarrel
+          rotation: 90
+        - at:
+          - 8
+          - 29
+          piece: ExplosiveProp
+          rotation: 270
+        - at:
+          - 9
+          - 35
+          piece: ExplosiveProp
+          rotation: 0
+        - at:
+          - 19
+          - 32
+          piece: GuardianOfFaith
+          rotation: 0
+        - at:
+          - 6
+          - 5
+          piece: MimicActive
+          rotation: 270
+        - at:
+          - 32
+          - 9
+          piece: 1x1Exit
+          rotation: 270
+        - at:
+          - 25
+          - 29
+          piece: piece_9
+          rotation: 0
+        - at:
+          - 24
+          - 32
+          piece: piece_9
+          rotation: 90
+        - at:
+          - 24
+          - 33
+          piece: piece_9
+          rotation: 225
+        - at:
+          - 3
+          - 22
+          piece: piece_12
+          rotation: 0
+        - at:
+          - 34
+          - 23
+          piece: piece_6
+          rotation: 180
+        - at:
+          - 34
+          - 20
+          piece: piece_2
+          rotation: 0
+    autoSpawns:
+      enabled: true
+      enemyList: enemyList_2
+    exitCriterion: keyAndNoEnemiesNear
+    encountersFile: encounters/scenario_4.level_3.enc

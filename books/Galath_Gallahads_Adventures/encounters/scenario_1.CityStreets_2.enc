@@ -1,0 +1,13 @@
+encounter LeaveCity_2 "Gate to the world" on interact() {
+
+    popup(vote: party) {                                     // @120,40
+        page(text: "Pass through the gate and out of Galath's Crossing, into the wide world.");  // @140,80
+        option(text: "Onward.") {
+            goToWorldMap();                                  // @200,140
+            end;                                             // @200,180
+        }
+        option(text: "Not yet.") {
+            end;                                             // @200,300
+        }
+    }
+}

@@ -1,0 +1,25 @@
+encounter piece_21 on interact() {                          // @44,46
+
+    if flags(flags: [flag_2]) {                             // @280.799957,48.7999878
+        if flags(flags: [flag_16]) {                        // @528.8,48.7999878
+            cutsceneDialogue {                              // @776.8,48.7999878
+                page(text: "Mophus The Healer has been saved.");
+            }
+            end;
+        }
+        popup {                                             // @779.2,242.799988
+            page(text: "You manage to drop down far enough to see the body in the pit without making yourself a permanent resident.\n\nYou're sure this is Mophus, and are proven right when the tethering ceremony yields the true name.");
+        }
+        popup {                                             // @1027.2,242.799988
+            page(text: "Those blasted shriekers! They blasted me down here, and all my magic couldn't save me.\n\nI guess I'm lucky you came for me. Let me help you in the battle to come.", speaker: InteractedPiece);
+        }
+        playVfx(vfx: VFXD_Impact_MagicalSecrets_Source, actor: InteractingPiece, anchorTag: Head); // @1274.39966,269.200073
+        flags(set: [flag_55]);                              // @1276.79956,414.000061
+        flags(set: [flag_4, flag_15]);                      // @1279.2666,555.978149
+        end;
+    }
+    cutsceneDialogue {                                      // @279.199982,186
+        page(text: "There's a statue down there.");
+    }
+    end;
+}
