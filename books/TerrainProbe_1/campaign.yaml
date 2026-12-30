@@ -2,7 +2,7 @@ schemaVersion: 24
 guid: 2ae6d858f13941f6be627318f66429f2
 revision: 1
 displayName: Terrain Probes (disposable)
-description: 'Throwaway: 3 levels probing the terrain-height .lvl encoding. Delete after decode.'
+description: 'Throwaway: 2 levels probing the terrain-height .lvl encoding (flat control + one raised pad). Delete after decode.'
 language: en
 loadingScreen: Campaign_1_Embers_Of_Chaos_0
 mapScene: Assets/RG/Scenes/C01_Scenes/CampaignScenes/C01_AGreenPeace_MapScene.unity

@@ -10,8 +10,14 @@ items:
     description: first from-scratch full book (multi-map, quest-driven) exercising the whole DSL surface
   - id: galath-gallahads-1
     status: active
-    description: proof-of-concept township book — one marker, fully mapped town, stores as destinations; 128x128 custom level wired custom/
+    description: dev-town book — 32x32 generated street map (custom/GalathCrossing), shops on shipped engine scenes, 2x2Exit gates to the world map; 0 linter errors
   - id: mesh-probe-16-32-64
     status: active
     description: disposable probe books (16/32/64/128 townships, same proportional pattern) to measure static-merge scaling vs the 128x128 township; read Player.log MeshBaker "Meshes to be disabled" counts + frame windows
+  - id: community-reference-corpus
+    status: active
+    description: byte-fidelity community reference books (Dungeon_Master_Class, Ruine_Drachenstein_German) — evidence corpus for docs/quickref + bookmodel vocabularies; not repair targets; per-book READMEs carry provenance + expected linter counts
+  - id: probe-books
+    status: active
+    description: disposable probe books (KitProbe_1 kit/storey swatches, TerrainProbe_1 terrain heightfield, ShapeProbe_1 wire-graph shapes) — delete after decode
 
