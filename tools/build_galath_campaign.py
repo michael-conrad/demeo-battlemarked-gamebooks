@@ -198,6 +198,8 @@ def campaign():
             # door marker stands on the lane just outside the sealed wall
             enemies.append(sp(["piece_1", "piece_2", "piece_3", "piece_4"][i],
                               mk, 0))
+        for pid, at in L.MERCHANTS:           # shopfront merchants, every step
+            enemies.append(sp(pid, at, 0))
         enemies.append(sp("piece_12", L.NOBLE_GUARD))
         if n in (1, 3, 4, 5):                 # city life by district
             if n in (1, 5):                   # market-adjacent strays

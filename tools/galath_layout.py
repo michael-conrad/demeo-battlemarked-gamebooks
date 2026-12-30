@@ -17,9 +17,10 @@ SOUTH_LANE_Y = (17, 18)
 APPROACH_W_X = (1, 2)          # west approach street (ring col 0 → lane 13)
 APPROACH_E_X = (29, 30)        # east approach street (to the east gate)
 
-# ---- shop compounds: mirror-symmetric rings, 2-wide door bays on facades
-# compounds are SEALED (walls unbroken); the door marker stands just outside
-# on the lane — the interaction carries entry, no physical gap needed.
+# ---- shop compounds: mirror-symmetric rings; each facade carries a 2-wide
+# door bay (physical mouth, same class as the gate mouths) with the door
+# marker standing just outside on the street band — the interaction carries
+# shop entry; the matching 2-wide house door stands behind the bay.
 APOTH  = dict(name="apoth",  x0=3,  x1=12, y0=3,  y1=12,  marker=(7, 15))
 SCROLL = dict(name="scroll", x0=19, x1=28, y0=3,  y1=12,  marker=(23, 15))
 SMITHY = dict(name="smithy", x0=3,  x1=12, y0=19, y1=28,  marker=(7, 16))
@@ -44,6 +45,18 @@ GATES = {"east": ((29, 16), 270), "north": ((15, 29), 180), "south": ((15, 2), 0
 GATE_COLS_ROWS = dict(east=[(G - 1, y) for y in (15, 16)],
                       north=[(x, 0) for x in AVENUE_X],
                       south=[(x, G - 1) for x in AVENUE_X])
+
+# ---- shopfront merchants: (piece, anchor) layout-frame pairs on the street
+# band, each flanking its shop's 2-wide door bay. Every anchor's 2x2 footprint
+# [y..y+1]x[x..x+1] is wall-free, rim-free and piece-disjoint in BOTH placement
+# frames (E13 discipline) — the band rows 15/16 self-mirror, so "in front of
+# the shop" holds under either frame reading.
+MERCHANTS = [
+    ("piece_5", (5, 15)),    # Marla, Apothecary — west of the apoth door bay
+    ("piece_11", (9, 16)),   # Brakka the Smith — east of the smithy door bay
+    ("piece_6", (21, 15)),   # Vellum, Scrollwright — west of the scroll bay
+    ("piece_8", (21, 16)),   # Custodian Yara — west of the temple door bay
+]
 
 # party spawns
 PLAZA_SPAWN = [[14, 14], [17, 14], [14, 17], [17, 17]]   # mirror-safe corners

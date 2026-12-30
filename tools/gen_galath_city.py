@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """Generate Galath's Crossing (dev-32) — compact mirror-symmetric town.
 
-Board 32x32 (layout galath_layout L): ring wall, three 2-wide gate gaps,
-four shop-compound rings (apoth/scroll/smithy/temple) with 2-wide door bays
-on mirror-safe facade rows. One wall kit. Floors digit '0' = 1 storey.
-Also regenerates the three generated interiors (Apothocary is user-authored
-and left untouched). Prop dressing is parked behind ENABLE_PROPS until the
-live prop names arrive from the editor's Assets tabs.
+Board 32x32 (layout galath_layout L): ring wall with three 2-wide gate gaps,
+four shop-compound rings (apoth/scroll/smithy/temple) each with a 2-wide
+facade mouth and a matching house door behind it (storefront entrances).
+One wall kit. Floors digit '0' = 1 storey; house roof plates render with the
+ground texture, so the town ground is stone (stone_ground_moss_aitw) to give
+the roofs a stone look. Also regenerates the three generated interiors
+(Apothocary is user-authored and left untouched). Prop dressing is parked
+behind ENABLE_PROPS until the live prop names arrive from the editor's
+Assets tabs.
 """
 from pathlib import Path
 import sys
@@ -46,6 +49,8 @@ class PropPlacer:
                 prot.add((x + dx, g - y - dy))      # mirrored frame
         for c in (L.APOTH, L.SCROLL, L.SMITHY, L.TEMPLE):
             cell2x2(c["marker"][0], c["marker"][1])  # door markers
+        for _pid, at in L.MERCHANTS:
+            cell2x2(*at)                             # shopfront merchants
         cell2x2(29, 16); cell2x2(15, 29); cell2x2(15, 2)   # gate exits
         cell2x2(17, 15)                             # Barrow
         cell2x2(13, 15)                             # fountain
@@ -90,11 +95,13 @@ class Grid:
             self.put(x0, y, glyph, kit); self.put(x1, y, glyph, kit)
 
     def hline(self, x0, x1, y, glyph, kit, gaps=()):
+        """Row run; `gaps` = (x, y) CELL PAIRS left uncut (never bare ints)."""
         for x in range(x0, x1 + 1):
             if (x, y) not in gaps:
                 self.put(x, y, glyph, kit)
 
     def vline(self, x, y0, y1, glyph, kit, gaps=()):
+        """Column run; `gaps` = (x, y) CELL PAIRS left uncut (never bare ints)."""
         for y in range(y0, y1 + 1):
             if (x, y) not in gaps:
                 self.put(x, y, glyph, kit)
@@ -112,11 +119,12 @@ def build_city():
     S = STONE
     floors = [["."] * L.G for _ in range(L.G)]
 
-    # ring wall with 2-wide gate gaps (avenue mouths + east street mouth)
-    g.hline(0, L.G - 1, 0, *S, gaps=tuple(L.AVENUE_X))
-    g.hline(0, L.G - 1, L.G - 1, *S, gaps=tuple(L.AVENUE_X))
+    # ring wall with 2-wide gate gaps (avenue mouths + east street mouth);
+    # gaps = (x, y) cell pairs from the layout contract's GATE_COLS_ROWS
+    g.hline(0, L.G - 1, 0, *S, gaps=L.GATE_COLS_ROWS["north"])
+    g.hline(0, L.G - 1, L.G - 1, *S, gaps=L.GATE_COLS_ROWS["south"])
     g.vline(0, 1, L.G - 2, *S)
-    g.vline(L.G - 1, 1, L.G - 2, *S, gaps=(15, 16))
+    g.vline(L.G - 1, 1, L.G - 2, *S, gaps=L.GATE_COLS_ROWS["east"])
 
     # four shop compounds: sealed rings (door = interaction marker outside)
     for c in (L.APOTH, L.SCROLL, L.SMITHY, L.TEMPLE):
@@ -136,6 +144,17 @@ def build_city():
         for yy in range(hy0, hy1 + 1):
             for xx in range(hx0, hx1 + 1):
                 floors[yy][xx] = rd                 # roof plate over the house
+
+    # ---- storefront bays: cut each compound's 2-wide facade mouth and the
+    # matching 2-wide door in the house wall behind it — physical entrances
+    # (same class as the gate mouths); shop entry stays marker-carried.
+    for c, _hh, bays, frow, _rd in houses:
+        facade = c["y1"] if c["y1"] < L.G // 2 else c["y0"]  # facade faces the street
+        for x in bays:
+            g.clear(x, facade)
+            floors[facade][x] = "."
+            g.clear(x, frow)
+            floors[frow][x] = "."
 
     # ---- plain walls stand 1 storey ('0') where no roof has claimed the cell
     for y in range(L.G):
@@ -181,8 +200,14 @@ def main():
     print(f"city wall cells: {sum(1 for r in walls for c in r if c != '.')}, "
           f"floored cells: {sum(1 for r in floors for c in r if c != '.')}")
     p = BOOK / "levels" / "GalathCrossing.lvl"
-    yaml.dump(scene("GalathCrossing", L.G, L.G, walls, kits, floors),
-              open(p, "w"), sort_keys=False, width=1000)
+    # CRLF worktree contract (L40): the generator's yaml.dump writes LF; the
+    # worktree artifact is CRLF (index stays LF via .gitattributes eol=crlf).
+    # Ground: stone_ground_moss_aitw (corpus-proven, DMC Six_Doors ships it
+    # under 898 roof-plate cells) — roof plates render with the ground texture,
+    # so a stone ground turns the grass roofs into stone roofs (user verdict).
+    yaml.dump(scene("GalathCrossing", L.G, L.G, walls, kits, floors,
+                    texture="stone_ground_moss_aitw"),
+              open(p, "w", newline="\r\n"), sort_keys=False, width=1000)
     print(f"wrote {p}")
 
 

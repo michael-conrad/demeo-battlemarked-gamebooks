@@ -4,9 +4,11 @@
 One 40x40 board, three rows of small rooms:
   top row    : 7 kit families, one room each, 1 storey, each with a door gap
   middle row : same kit (TowerOfTwilight) at storeys 2/3/4 (floors digits 1/2/3)
-  bottom row : wallKitsAbove tests (upper storey as full roof vs wall-ring only)
+  bottom row : TowerOfTwilight at storeys 2/2/4 (floors digits 1/1/3)
+wallKitsAbove tests RETIRED: the loader rejects our authored wallKitsAbove
+shape (the board's load failure was the verdict, 2026-12-30).
 Verdict expected in one boot: which kit reads as a 'house', do storey digits
-raise walls, and does wallKitsAbove render roofs.
+raise walls.
 """
 import os
 import uuid
@@ -53,23 +55,13 @@ def main():
         room(walls, kits_g, floors, x, 14, 4, 0, sd)
     # fix their kit marks to TowerOfTwilight (room() wrote '0' already; explicit)
 
-    # bottom row: wallKitsAbove tests at y 24..28
-    # C1 (x=8):  storey 2 ('1'-> two storeys), no above-layer
-    # C2 (x=16): storey 2, above storey 1 = FULL plate (roof test)
-    # C3 (x=24): storey 4 ('3'), above storey 2 = wall ring only (facade test)
+    # bottom row: TowerOfTwilight at storeys 2/2/4 (floors digits 1/1/3)
+    # C1 (x=8):  storey 2 ('1' -> two storeys)
+    # C2 (x=16): storey 2, same shape (pair control)
+    # C3 (x=24): storey 4 ('3')
     room(walls, kits_g, floors, 8, 24, 4, 0, "1")
     room(walls, kits_g, floors, 16, 24, 4, 0, "1")
     room(walls, kits_g, floors, 24, 24, 4, 0, "3")
-
-    above1 = blank()
-    above2 = blank()
-    for y in range(24, 28):
-        for x in range(16, 20):
-            above1[y][x] = "0"          # full plate including interior
-        for x in range(24, 28):
-            edge = y in (24, 27) or x in (24, 27)
-            if edge:
-                above2[y][x] = "0"      # ring only, open interior
 
     lvl = {
         "version": 13,
@@ -81,22 +73,22 @@ def main():
         "floors": dump(floors),
         "walls": dump(walls),
         "wallKits": dump(kits_g),
-        "wallKitsAbove": [
-            {"storey": 1, "rows": dump(above1)},
-            {"storey": 2, "rows": dump(above2)},
-        ],
     }
     os.makedirs(os.path.join(BOOK, "levels"), exist_ok=True)
     os.makedirs(os.path.join(BOOK, "encounters"), exist_ok=True)
     with open(os.path.join(BOOK, "levels", "KitBoard.lvl"), "w") as f:
         yaml.safe_dump(lvl, f, sort_keys=False, default_flow_style=False)
 
+    old = None
+    old_path = os.path.join(BOOK, "campaign.yaml")
+    if os.path.isfile(old_path):
+        old = yaml.safe_load(open(old_path))
     campaign = {
         "schemaVersion": 24,
-        "guid": uuid.uuid4().hex,
+        "guid": (old or {}).get("guid", uuid.uuid4().hex),
         "revision": 0,
         "displayName": "Kit Probe (disposable)",
-        "description": "Which kit family reads as a building; how storeys and wallKitsAbove render.",
+        "description": "Which kit family reads as a building; how storeys render. wallKitsAbove retired: loader rejects our glyphs (unknown cell).",
         "language": "en",
         "loadingScreen": "Campaign_1_Embers_Of_Chaos_0",
         "mapScene": "Assets/RG/Scenes/C01_Scenes/CampaignScenes/C01_AGreenPeace_MapScene.unity",
@@ -137,8 +129,8 @@ def main():
         '    popup { page(text: "Top row L-R: TowerOfTwilight, Dungeon, '
         'DungeonMossy, DungeonOfDeath, Hotenow, Frostkeep, Ythryn - 1-storey '
         'rooms w/ doors. Mid row: 2/3/4-storey TowerOfTwilight. Bottom: '
-        'wallKitsAbove tests (full plate vs wall ring). Which kits read as '
-        'houses? Do storeys render taller?"); }\n'
+        '2/2/4-storey TowerOfTwilight. Which kits read as houses? Do storeys '
+        'render taller?"); }\n'
         "    end;\n"
         "}\n"
         "\n"
