@@ -1,8 +1,11 @@
-# user-built levels (.lvl) — format quickref (evidence tier: corpus×1 + metadata)
+# user-built levels (.lvl) — format quickref (evidence tier: corpus×2 + community reference corpus + loader strings)
 
 GUI-built editor scenes land as **`levels/<Name>.lvl`** inside the campaign folder and are
 declared in campaign.yaml's `scenes:` block. First observed from an editor save
-(campaign Galath_Gallahads_Adventures, revision 1, 2026-12-24).
+(campaign Galath_Gallahads_Adventures, revision 1, 2026-12-24); the committed
+community reference books (Dungeon_Master_Class — 18 levels; Ruine_Drachenstein_German
+— 4 levels, all 40×40) plus their loader rejection strings decode the remaining
+layers. This repo's generated levels are probe-only, never reference evidence.
 
 ## Manifest wiring
 
@@ -36,16 +39,27 @@ ground:
   texture: grass_02b      # ground texture id
 sizeX: 40
 sizeY: 40
-floors:                   # sizeY rows × sizeX chars ('.' = default ground)
-- '....'
+floors:                   # sizeY rows × sizeX chars ('.' = none). Digit semantics:
+- '....'                  #   on a WALL cell = wall height in storeys ('0'=1 storey,
+                          #   '2'=3 storeys); on an OPEN cell = floor/roof plate;
+                          #   no digit = fence-height. [community corpus + editor]
 walls:                    # wall-piece grid; glyphs below
 - '....'
-wallKits:                 # per-wall-cell kit index (digit = kits[i]); parity with walls
-- '....'
+wallKits:                 # per-wall-cell kit index (digit = kits[i]); parity with walls;
+- '....'                  # OPTIONAL — absent means kit 0 [Dooleys corpus]
+wallKitsAbove:            # storey-keyed upper wall layers: [{storey: N, rows: [...]}]
+                          # — upper-storey facade/roof walls [metadata; probe: KitProbe]
+terrain:                  # corner-grid heightfield: 2*sizeY+1 rows of 2*(2*sizeX+1)
+- '..................'    # chars — one two-char base-20 pair per corner
+                          # (dv '0'-'9'=0..9, 'a'-'j'=10..19; value = dv(a)*20+dv(b));
+                          # '..' = flat. Loader-proven row/char counts. [community corpus]
+groundLayers:             # ground painting: [{rows: (2*sizeY+1)-per-corner masks,
+- {rows: [...], texture: tiling_heather_01b_moor}]   # texture: <path texture>}]
+marks:                    # terrain-brush bookkeeping grid, 'x' = painted cell [corpus]
 prefabs:                  # reusable placed-object defs (ids are content hashes)
 - id: 358f407ff7ff6494fa5544fb923f0b1e
   name: Wardrobe 01
-  kind: prop
+  kind: prop              # prop | door | ladder | stairs (ladder/stairs: community corpus)
   x: 0                    # footprint origin (unobserved semantics)
   y: 0
   cells: ['xx']           # glyph rows; 'x' prop, 'w' wall, 'd' door-percived cells
@@ -61,14 +75,25 @@ spawnZones:               # editor auto-generates a 4x4-cell zone grid ("x y w h
 - `turns` = rotation index (0-3); `level` = storey index.
 - Door prefabs carry their own wall segments (`wddw`) — they splice a doorway into
   a wall line; `spawn: door, piece: Door2U` names the engine piece the engine spawns.
+- The editor's writer emits **digit-only grid rows unquoted** (floors/walls/wallKits/
+  terrain): they YAML-parse as ints on the next read. Full-width rows round-trip
+  losslessly and the engine re-reads them (DMC ships 77 such terrain rows and plays);
+  rows whose leading zeros were eaten are **truncated and unrecoverable** — re-deploy
+  from the repo. `validate_book` E14 classifies both cases.
 
 ## Catalogs (from metadata strings)
 
 - **Scene size — loader-enforced 3..128** (log-interpolated on a deliberate
   300x300 probe: "The Level can't be read: the size 300x300 is not between 3 and 128").
-  Observed working sizes: 40x40 (editor sample), 128x128 (authored township).
+  Observed in the reference corpus: **40x40 exclusively** (DMC's 18 levels; Ruine's 4).
+  This repo's own books exercise 16x16 (probes), 32x32 (dev board), 20x14/24x18/
+  30x22 (generated interiors) — exercise evidence, not corpus proof.
 - Storeys: floor level 0..8 (editor Floor Level slider; metadata "above storey 8"); wall
-  height per stroke: Full/Half/Open (editor UI).
+  height per stroke: Full/Half/Open (editor UI) — the walls-grid **digit glyph IS the
+  height class**: `0` = Full, `1` = Half, `2` = Open; alpha glyphs are kit styles
+  (`a` = hedge). Floors digits on wall cells raise the wall that many storeys; on
+  open cells they paint floor/roof plates.
+- Prefab kinds: `prop`, `door`, `ladder`, `stairs` (ladder/stairs: community corpus).
 - Kits: `PlebDungeon`, `PlebDungeonMossy`, `PlebDungeonOfDeath`, `PlebFrostkeep`,
   `PlebHotenow`, `PlebTowerOfTwilight`, `PlebYthryn`.
 - Ground textures (sample): `grass_01`, `grass_01d(_forest|_meadow)`, `grass_01e(_dungeon_mossy|_mossy_stone|_ruins)`,
