@@ -129,22 +129,31 @@ def build_city():
     g.vline(0, 1, L.G - 2, *S)
     g.vline(L.G - 1, 1, L.G - 2, *S, gaps=L.GATE_COLS_ROWS["east"])
 
-    # ---- shop buildings: wall rings FRONTING the street with their flat
-    # plate roofs (floors digit on walls = storey height; on interior cells =
-    # hover plates at the wall-top storey). Facade mouths aligned to the door
-    # markers. Paint A/B: apoth + smithy painted (does groundLayers reach
-    # storey plates? — one boot answers), scroll + temple control.
+    # ---- shop buildings: wall rings FRONTING the street with SLOPED PLATE
+    # ROOFS. Plates hover at storey height (Terrain Probe verdict), so giving
+    # the eaves rows the wall-top digit and stepping the middle band one
+    # storey higher makes a stepped slope rising away from each eave — a
+    # gable read as discrete slabs. The slope has WALLS UNDER IT: inner side
+    # walls (1 cell in from the perimeter, storeys = wall-top) rise along the
+    # flanks and carry the mid-band plates visually, like a gable's raised
+    # side walls. Facade mouths aligned to the door markers, still cut
+    # through the whole roof band so the mouth is visible from the street.
     layers = []
     for b in L.BUILDINGS:
         x0, x1, y0, y1 = b["x0"], b["x1"], b["y0"], b["y1"]
-        rd = b["storeys"]
-        g.rect(x0, y0, x1, y1, "0", "0")            # building walls (kit stone)
-        for yy in range(y0, y1 + 1):
+        rd = b["storeys"]                       # wall-top storeys (also eaves plate)
+        ridge = chr(ord(rd) + 1)                # mid-band plate, one storey up
+        g.rect(x0, y0, x1, y1, "0", "0")        # perimeter walls (kit stone)
+        for yy in range(y0, y1 + 1):            # eaves rows rd, middle ridge
             for xx in range(x0, x1 + 1):
-                floors[yy][xx] = rd                 # wall storeys = plate level
-        front = y1 if y1 < L.G // 2 else y0         # facade faces the street
+                floors[yy][xx] = rd if yy in (y0, y1) else ridge
+        for xx in range(x0 + 1, x1):            # inner side walls under the slope
+            for yy in (y0 + 1, y1 - 1):
+                g.put(xx, yy, "0", "0")
+                floors[yy][xx] = rd
+        front = y1 if y1 < L.G // 2 else y0     # facade faces the street
         for x in (b["marker"][0], b["marker"][0] + 1):
-            g.clear(x, front)                       # 2-wide storefront mouth
+            g.clear(x, front)                   # 2-wide storefront mouth
             floors[front][x] = "."
         tex = {"apoth": "stone_ground_moss_aitw",
                "scroll": "wood_tiling_planks",
