@@ -3,11 +3,15 @@
 
 One-way, repo-authoritative: books tracked in git (books/<Name>/campaign.yaml)
 are copied; the instance's other folders are never touched, and nothing is
-ever deleted. Resolves the per-machine campaign folder at use time.
+ever deleted unless --prune is passed. Resolves the per-machine campaign
+folder at use time.
 
 Usage:
-  deploy_books.py [--target DIR] [--home HOME] [BOOK ...]
+  deploy_books.py [--target DIR] [--home HOME] [--prune] [BOOK ...]
 Modes: name one or more books, or pass none to deploy all tracked books.
+--prune additionally removes files under each deployed book that no longer
+exist in the repo copy (e.g. deleted probe levels — the loader scans every
+.lvl in the book folder, so stale files keep the whole book rejected).
 Exit 0 with the copied set reported; non-zero on any refusal (reason printed).
 """
 import argparse, os, shutil, subprocess, sys
@@ -35,8 +39,10 @@ def resolve_target(arg: str | None, home: str | None) -> Path:
                  / "Documents/Battlemarked/Campaigns")
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Deploy tracked books to the game instance (copy-only, never deletes).")
+    ap = argparse.ArgumentParser(description="Deploy tracked books to the game instance (copy-only; --prune to remove stale files).")
     ap.add_argument("books", nargs="*", help="book folder names under books/ (default: all tracked)")
+    ap.add_argument("--prune", action="store_true",
+                    help="also delete deployed files that the repo no longer has")
     ap.add_argument("--target", help="campaign folder (default: per-machine Steam prefix, resolved at use time)")
     ap.add_argument("--home", help="home directory override for the default target (for staging/tests)")
     args = ap.parse_args()
@@ -53,6 +59,7 @@ def main() -> None:
 
     target = resolve_target(args.target, args.home)
     copied = []
+    pruned = []
     for name in requested:
         src = books[name]
         if not (src / "campaign.yaml").is_file():
@@ -63,9 +70,18 @@ def main() -> None:
             sys.exit(f"refused: target exists and is not a folder: {dst}")
         # copy-over replaces files only; foreign content inside the book's target folder survives (never deleted)
         shutil.copytree(src, dst, dirs_exist_ok=True, ignore=shutil.ignore_patterns(".git*"))
+        if args.prune:
+            src_rel = {p.relative_to(src) for p in src.rglob("*") if p.is_file()}
+            for p in list(dst.rglob("*")):
+                if p.is_file() and p.relative_to(dst) not in src_rel:
+                    p.unlink()
+                    pruned.append(f"{name}:{p.relative_to(dst)}")
         copied.append(name)
     print("deployed:", ", ".join(copied))
-    print("(no other instance folders were touched; nothing was deleted)")
+    if pruned:
+        print("pruned (no longer in repo):")
+        for rel in pruned:
+            print("   -", rel)
 
 if __name__ == "__main__":
     main()

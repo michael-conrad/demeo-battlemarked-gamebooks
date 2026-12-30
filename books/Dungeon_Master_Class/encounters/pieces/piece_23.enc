@@ -1,0 +1,30 @@
+encounter piece_23 on interact() {                          // @44,46
+
+    if flags(flags: [flag_2]) {                             // @291.999969,44.7999878
+        if flags(flags: [flag_18]) {                        // @540,44.7999878
+            cutsceneDialogue {                              // @788,44.7999878
+                page(text: "Stamm Bladecaster has been saved.");
+            }
+            end;
+        }
+        popup {                                             // @790.4,238.799988
+            page(text: "You see the body of a dwarf that has been turned to stone. This must be Stamm.");
+            option(text: "Tether Stamm's soul.") {
+                popup {                                     // @1046.4,242.799927
+                    page(text: "By Moradin's beard, I thought the stories of the afterlife were false, and all that was left before me was nothing.\n\nThe least I can do is help you finish what I started. Since I'm stuck here anyways.", speaker: InteractedPiece);
+                }
+                playVfx(vfx: VFXD_Impact_MagicalSecrets_Source, actor: InteractingPiece, anchorTag: Head); // @1296.39685,245.145538
+                flags(set: [flag_57]);                      // @1298.79675,389.945526
+                flags(set: [flag_4, flag_18]);              // @1301.26379,531.9235
+                end;
+            }
+            option(text: "Move on.") {
+                end;
+            }
+        }
+    }
+    cutsceneDialogue {                                      // @290.4,182
+        page(text: "The body of a dwarf, turned to stone.");
+    }
+    end;
+}

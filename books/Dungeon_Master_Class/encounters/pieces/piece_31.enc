@@ -1,0 +1,47 @@
+encounter piece_31 on interact() {                          // @44,46
+
+    if flags(flags: [flag_2]) {                             // @281.599976,48.8000031
+        if flags(flags: [flag_20]) {                        // @529.6,48.8000031
+            cutsceneDialogue {                              // @777.6,48.8000031
+                page(text: "Wu Tse Son Of Heaven has been saved.");
+            }
+            end;
+        }
+        popup {                                             // @531.9004,195.230057
+            page(text: "There's a statue down in the pit. It looks like an athletic woman with hair in twin tails.");
+            option(text: "This must be Azizi.", requires: flags, flags: [flag_19], flagCheck: All, flagState: Unset, showWhenLocked: false) {
+                goto _popup6;
+            }
+            option(text: "This must be Wu Tse.") {
+                popup {                                     // @778.8065,239.807114
+                    page(text: "Yes, this is the eastern warrior called Wu Tse. Her true name bleeds into the vellum strip as her soul is tethered to it.");
+                }
+                popup {                                     // @1130.809,44.6783447
+                    page(text: "I was beginning to think my sins were so great, the afterlife was barred to me. Thank you.\n\nMy mortal strength is gone, but my spiritual strength remains. I will try to aid you, however I can.", speaker: InteractedPiece);
+                }
+                playVfx(vfx: VFXD_Impact_MagicalSecrets_Source, actor: InteractingPiece, anchorTag: Head); // @1129.67346,238.940109
+                flags(set: [flag_108]);                     // @1135.33289,384.709961
+                goto _flags10;
+            }
+            option(text: "This must be Leyla.", requires: flags, flags: [flag_15], flagCheck: All, flagState: Unset, showWhenLocked: false) {
+                goto _popup6;
+            }
+        }
+    }
+    cutsceneDialogue {                                      // @280,186.000015
+        page(text: "There's a statue down in the pit.");
+    }
+    end;
+
+    _popup6: {
+        popup {                                             // @781.079468,445.3061
+            page(text: "No, it's not her. Eventually, you trip over her name, Wu Tse, and complete the tethering.");
+        }
+        goto _flags10;
+    }
+
+    _flags10: {
+        flags(set: [flag_4, flag_22]);                      // @1378.81116,531.749146
+        end;
+    }
+}

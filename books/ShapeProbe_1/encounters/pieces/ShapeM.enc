@@ -1,0 +1,8 @@
+encounter ShapeM "Shape M" on interact() {   // @0,0
+
+    faceEachOther();
+    popup { page(text: "Shape M.", speaker: InteractedPiece);
+        option(text: "Buy A (50 gold).", requires: gold, gold: 50, goldComparison: EqualOrGreaterThan, goldOwner: Hero, showWhenLocked: true) { removeGold(amount: 50); giveCard(cards: [PotionOfHealing]); end; }
+        option(text: "Buy B (75 gold).", requires: gold, gold: 75, goldComparison: EqualOrGreaterThan, goldOwner: Hero, showWhenLocked: true) { removeGold(amount: 75); giveCard(cards: [PotionOfMagic]); end; }
+        option(text: "That's all.") { end; }
+    } }

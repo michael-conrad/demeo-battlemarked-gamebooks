@@ -1,0 +1,22 @@
+encounter piece_1 "The Apothecary" on interact() {            // @0,0
+
+    if flags(flags: [PotionsVisited]) goto _browsed;          // @120,20
+    popup {                                          // @120,260
+        page(text: "The Apothecary's green door. The scent of dried herbs and vinegar drifts from within.", speaker: InteractedPiece);  // @140,300
+        option(text: "Step inside.") {
+            flags(set: [PotionsVisited]);                    // @180,360
+            goToNextStep();                          // @180,400
+            end;                                     // @180,440
+        }
+        option(text: "Not yet.") {
+            end;                                     // @180,540
+        }
+    }
+
+    _browsed: {                                      // @120,700
+        popup {                                      // @140,720
+            page(text: "A clerk waves you along — you've already browsed The Apothecary this visit through town.");                  // @160,760
+        }
+        end;                                         // @140,820
+    }
+}

@@ -1,0 +1,27 @@
+encounter piece_9 on interact() {                           // @44,46
+
+    if flags(flags: [flag_2]) {                             // @293.599976,42.40001
+        if flags(flags: [flag_12]) {                        // @541.6,42.40001
+            cutsceneDialogue {                              // @789.6,42.40001
+                page(text: "Hissssa Lizar Of Makan has been saved.");
+            }
+            end;
+        }
+        popup {                                             // @544,181.999985
+            page(text: "This one is unique—large and muscular, with snake-like features. Not a dragonborn, but a lizardman. You don't see many of those these days.");
+            option(text: "This can only be Hissssa.") {
+                popup {                                     // @1040,236.400009
+                    page(text: "It hassss come.\n\n   My ssssalvation.\n\n      My releasssse.\n\n         My ssssecond chansssce.", speaker: InteractedPiece);
+                }
+                playVfx(vfx: VFXD_Impact_MagicalSecrets_Source, actor: InteractingPiece, anchorTag: Head); // @1287.19971,262.800049
+                flags(set: [flag_36]);                      // @1289.59961,407.600037
+                flags(set: [flag_4, flag_12]);              // @1293.63989,711.6235
+                end;
+            }
+        }
+    }
+    cutsceneDialogue {                                      // @292,179.600021
+        page(text: "This one is unique—large and muscular, with snake-like features.");
+    }
+    end;
+}

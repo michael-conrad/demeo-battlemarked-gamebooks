@@ -1,7 +1,9 @@
 # (YAML)
 track: capability
 items:
-  - id: deploy-verify-tools
+  - id: book-schema-model
+    status: active
+    description: typed bookmodel (dataclasses) + validate_book CLI — loader-parity + play-path risk validation over campaign/.enc/.lvl; mutation-tested
     status: active
     description: deploy/verify/lint tooling for the authoring loop
     links: ["demeo-battlemarked-gamebooks#1"]

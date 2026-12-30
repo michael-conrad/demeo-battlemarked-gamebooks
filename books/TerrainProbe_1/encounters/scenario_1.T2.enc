@@ -1,0 +1,21 @@
+encounter T2Intro "Terrain Probe 2 — raised pad" on startRound(round: 1) {  // @0,0
+
+    popup {                                                  // @120,20
+        page(text: "A TALL raised square should stand mid-board (roughly centre-north-east, five-plus tiles wide). Visible? Which board corner is nearest? Exit marker returns to the map.");  // @140,60
+    }
+    end;                                                     // @120,180
+}
+
+encounter T2Exit "Exit to the map" on interact() {          // @0,240
+
+    popup(vote: party) {                                     // @120,280
+        page(text: "Leave the probe boards and return to the overview map?");  // @140,320
+        option(text: "Onward.") {
+            goToWorldMap();                                  // @200,380
+            end;                                             // @200,420
+        }
+        option(text: "Not yet.") {
+            end;                                             // @200,540
+        }
+    }
+}

@@ -1,0 +1,74 @@
+schemaVersion: 24
+guid: 2ae6d858f13941f6be627318f66429f2
+revision: 1
+displayName: Terrain Probes (disposable)
+description: 'Throwaway: 3 levels probing the terrain-height .lvl encoding. Delete after decode.'
+language: en
+loadingScreen: Campaign_1_Embers_Of_Chaos_0
+mapScene: Assets/RG/Scenes/C01_Scenes/CampaignScenes/C01_AGreenPeace_MapScene.unity
+launchSettings:
+- displayName: Terrain Probes
+  sortOrder: 0
+flags: []
+pieces: []
+scenes:
+- version: 13
+  file: levels/TerrainProbe1.lvl
+  sizeX: 16
+  sizeY: 16
+- version: 13
+  file: levels/TerrainProbe2.lvl
+  sizeX: 16
+  sizeY: 16
+scenarios:
+- id: scenario_1
+  displayName: Terrain Probe
+  description: Disposable probe levels.
+  mapPos:
+    x: 0.92
+    y: 0.92
+  markerKind: mainQuest
+  markerIcon: MapMarkersIcon_Tavern
+  steps:
+  - id: T1
+    type: level
+    displayName: '1'
+    level: custom/TerrainProbe1
+    enableAiDirector: false
+    friendlyArea: false
+    spawn:
+      static:
+        heroSpawns: &id001
+        - - 5
+          - 6
+        - - 6
+          - 6
+        - - 5
+          - 7
+        - - 6
+          - 7
+        enemies:
+        - at:
+          - 13
+          - 4
+          piece: 2x2Exit
+          rotation: 0
+          interaction: T1Exit
+    encountersFile: encounters/scenario_1.T1.enc
+  - id: T2
+    type: level
+    displayName: '2'
+    level: custom/TerrainProbe2
+    enableAiDirector: false
+    friendlyArea: false
+    spawn:
+      static:
+        heroSpawns: *id001
+        enemies:
+        - at:
+          - 13
+          - 4
+          piece: 2x2Exit
+          rotation: 0
+          interaction: T2Exit
+    encountersFile: encounters/scenario_1.T2.enc

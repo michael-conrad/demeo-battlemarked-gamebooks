@@ -1,0 +1,3 @@
+encounter ShapeE "Shape E" on interact() {   // @0,0
+
+    popup(vote: party) { page(text: "Shape E."); option(text: "Try (check).", check: ability, ability: Charisma, dc: 10) { popup { page(text: "E pass."); } end; } option(text: "Bail.") { end; } } }

@@ -1,0 +1,10 @@
+encounter piece_3 on interact() {                           // @-19,17
+
+    faceEachOther();                                        // @195,28
+    popup {                                                 // @412,31
+        page(text: "Ihr wollt in die Ruine Drachenstein? \nViele Abenteurer sind schon vor euch gegangen, doch keiner ist zurückgekehrt.\nIn den alten Hallen haust der Drache DRAGONIS. Er hat die Burg verbrannt und alle getötet, die ihn herausforderten. \nBesiegt ihn, damit dieser Ort endlich wieder Frieden findet.", speaker: InteractedPiece);
+    }
+    wait(seconds: 2);                                       // @630,33
+    despawnPiece(actor: InteractedPiece, vfx: VFXD_VortexProp_Blast); // @831,53
+    end;
+}

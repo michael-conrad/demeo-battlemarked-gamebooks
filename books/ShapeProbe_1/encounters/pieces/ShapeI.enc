@@ -1,0 +1,8 @@
+encounter ShapeI "Shape I" on interact() {   // @0,0
+
+    if flags(flags: [ShapeVisited]) goto _browsed;
+    if flags(flags: [ShapeVisited]) goto _live;
+    popup { page(text: "Shape I."); } end;
+    _live: { popup { page(text: "I live."); } end; }
+    _browsed: { popup { page(text: "I browsed."); } end; }
+}

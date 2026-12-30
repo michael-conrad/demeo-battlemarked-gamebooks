@@ -1,0 +1,13 @@
+encounter BackFromScroll "Back to the streets" on interact() {            // @0,0
+
+    popup(vote: party) {                                     // @120,40
+        page(text: "Step back out onto the street of Galath's Crossing?");  // @140,80
+        option(text: "Yes.") {
+            goToNextStep();                                  // @180,140
+            end;                                             // @180,180
+        }
+        option(text: "Stay a while longer.") {
+            end;                                             // @180,300
+        }
+    }
+}

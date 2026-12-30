@@ -1,0 +1,5 @@
+encounter ShapeF "Shape F" on interact() {   // @0,0
+
+    popup { page(text: "Shape F."); }
+    end;
+}

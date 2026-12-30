@@ -1,0 +1,17 @@
+encounter piece_11 on interact() {                          // @10.5857544,93.02752
+
+    parallel {                                              // @292,46
+        lane { }
+        lane {
+            playPieceAnimation(timeline: PTL_ActPoseSwitch, actor: InteractedPiece); // @538.4,56.7999878
+        }
+        lane {
+            setPiecePose(timeline: PTL_ActPoseSwitch, actor: InteractedPiece, pose: Interacted); // @540,188
+        }
+    }
+    giveCard(cards: [AlchemistsFire], target: AllHeroes);   // @540,-85.20001
+    playPieceAnimation(timeline: PTL_SpellNonProjectile, actor: InteractedPiece); // @788,-85.20001
+    wait(seconds: 0.2);                                     // @1036,-85.20001
+    despawnPiece(actor: InteractedPiece, vfx: VFXD_SmokeBomb_Impact_Small); // @1284,-85.20001
+    end;
+}

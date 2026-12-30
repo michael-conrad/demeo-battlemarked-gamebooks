@@ -1,0 +1,64 @@
+encounter piece_2 on interact() {                           // @28.0000153,-157.999939
+
+    if flags(flags: [flag_2]) {                             // @255.799973,-156.6
+        if flags(flags: [flag_5]) {                         // @491.7999,-159.400024
+            cutsceneDialogue {                              // @765.5999,-207.599991
+                page(text: "Iaito Ruyito Chiburi has been saved.");
+            }
+            end;
+        }
+        popup {                                             // @284.400146,219.999985
+            page(text: "The first thing to greet you are the petrified remains of a human warrior, dressed in monk attire with two exotic blades.\n\nYou look over to the Scrivner, who shrugs and looks on curiously.");
+            option(text: "Maybe the stories contained a hint.", check: ability, ability: Intelligence, dc: 8) {
+                popup {                                     // @568.7999,81.6000061
+                    page(text: "Only Iaito was praised for his martial skills. You place a vellum strip on his head and call the name.\n\nBlack stains seep into it like blood, taking the form of strange symbols.");
+                }
+                goto _popup3;
+            } else {
+                popup {                                     // @282.9353,470.623566
+                    page(text: "A few hero descriptions from the stories seem to match this figure.");
+                    option(text: "This must be Wu Tse.") {
+                        goto _popup7;
+                    }
+                    option(text: "This must be Mophus.") {
+                        goto _popup7;
+                    }
+                    option(text: "This must be Iaito.") {
+                        popup {                             // @567.6404,273.3218
+                            page(text: "You place a vellum strip on his head and call the name Iaito.\n\nBlack stains seep into it like blood, taking the form of strange symbols.");
+                        }
+                        goto _popup3;
+                    }
+                }
+            }
+            option(text: "Move on.") {
+                end;
+            }
+        }
+    }
+    cutsceneDialogue {                                      // @253.000183,-8.599976
+        page(text: "You see the petrified remains of a human warrior, dressed in monk attire with two exotic blades.");
+    }
+    end;
+
+    _popup3: {
+        popup {                                             // @854.142761,75.14911
+            page(text: "I am dead...\n..but not defeated.\n\nTake me to the dungeon.\n\nWhat strength I have left...\n..is yours.", speaker: InteractedPiece);
+        }
+        playVfx(vfx: VFXD_Impact_MagicalSecrets_Source, actor: InteractingPiece, anchorTag: Head); // @856.016052,253.299
+        flags(set: [flag_30]);                              // @856.816162,381.299
+        goto _flags6;
+    }
+
+    _popup7: {
+        popup {                                             // @569.2292,478.3756
+            page(text: "You place a vellum strip on his head and call the name, but it is not the right one. Eventually, you strike on the true name, Iaito.\n\nBlack stains seep into it like blood, taking the form of strange symbols.");
+        }
+        goto _flags6;
+    }
+
+    _flags6: {
+        flags(set: [flag_4, flag_5]);                       // @857.61615,510.099
+        end;
+    }
+}

@@ -1,0 +1,8 @@
+encounter ShapeH "Shape H" on interact() {   // @0,0
+
+    faceEachOther();
+    _counter: { popup { page(text: "Shape H.", speaker: InteractedPiece);
+        option(text: "Buy Potion of Healing (50 gold).", requires: gold, gold: 50, goldComparison: EqualOrGreaterThan, goldOwner: Hero, showWhenLocked: true) { removeGold(amount: 50); giveCard(cards: [PotionOfHealing]); goto _counter; }
+        option(text: "Buy Potion of Magic (75 gold).", requires: gold, gold: 75, goldComparison: EqualOrGreaterThan, goldOwner: Hero, showWhenLocked: true) { removeGold(amount: 75); giveCard(cards: [PotionOfMagic]); goto _counter; }
+        option(text: "That's all for now.") { popup { page(text: "\"Mind the step.\"", speaker: InteractedPiece); } end; }
+    } } }

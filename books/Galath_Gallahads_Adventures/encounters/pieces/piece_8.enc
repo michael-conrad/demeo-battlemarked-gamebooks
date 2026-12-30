@@ -1,0 +1,8 @@
+encounter piece_8 "Custodian Yara" on interact() {          // @0,0
+
+    faceEachOther();                                        // @100,20
+    popup {                                                 // @100,60
+        page(text: "The custodian bows her head toward the twin shrines.\n\"Moon and road and coin — the gods keep what the road loses. Leave what you will at the stones, and mind your first prayer.\"", speaker: InteractedPiece);
+    }
+    end;
+}

@@ -1,0 +1,10 @@
+encounter KPIntro "Kit Probe" on startRound(round: 1) {   // @0,0
+
+    popup { page(text: "Top row L-R: TowerOfTwilight, Dungeon, DungeonMossy, DungeonOfDeath, Hotenow, Frostkeep, Ythryn - 1-storey rooms w/ doors. Mid row: 2/3/4-storey TowerOfTwilight. Bottom: wallKitsAbove tests (full plate vs wall ring). Which kits read as houses? Do storeys render taller?"); }
+    end;
+}
+
+encounter LeaveKitBoard "Leave the kit probe" on interact() {
+
+    popup(vote: party) { page(text: "Leave the kit probe?"); option(text: "Onward.") { goToWorldMap(); end; } option(text: "Not yet.") { end; } }
+}

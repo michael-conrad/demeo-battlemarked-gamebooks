@@ -1,0 +1,3 @@
+encounter ShapeB "Shape B" on interact() {   // @0,0
+
+    _popup: { popup { page(text: "Shape B."); option(text: "Buy (50 gold).", requires: gold, gold: 50, goldComparison: EqualOrGreaterThan, goldOwner: Hero, showWhenLocked: true) { removeGold(amount: 50); giveCard(cards: [PotionOfHealing]); goto _popup; } option(text: "Done.") { popup { page(text: "B done."); } end; } } } }

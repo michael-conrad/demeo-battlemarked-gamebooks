@@ -1,0 +1,13 @@
+encounter piece_19 "Temple Warden" on interact() {          // @0,0
+
+    faceEachOther();                                        // @100,20
+    popup(vote: party) {                                    // @120,60
+        page(text: "A warden of the twin shrines inclines his head. \"The nave is open to those who come quietly. The district has been restless since the market moved.\"", speaker: InteractedPiece);
+        option(text: "\"Restless how?\"") {
+            end;
+        }
+        option(text: "\"Our business is our own.\"") {
+            end;
+        }
+    }
+}

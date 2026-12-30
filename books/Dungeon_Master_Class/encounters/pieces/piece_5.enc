@@ -1,0 +1,81 @@
+encounter piece_5 on interact() {                           // @44,46
+
+    if flags(flags: [flag_2]) {                             // @305.6549,43.1972351
+        if flags(flags: [flag_8]) {                         // @553.6549,43.1972351
+            cutsceneDialogue {                              // @801.6549,43.1972351
+                page(text: "Hawk the Fearless has been saved.");
+            }
+            end;
+        }
+        popup {                                             // @556.054932,182.797211
+            page(text: "This one is a bowman in leather armour. There are only a few people that could be.");
+            option(text: "Look for a clue to his identity.", check: ability, ability: Wisdom, dc: 10) {
+                popup {                                     // @804.054932,237.197235
+                    page(text: "One image of a hawk could be a coincidence, but this fellow seams to have really liked hawks.\n\nYou place the strip and call the name, Hawk. After a moment, his true name begins to seep into the vellum.");
+                }
+                goto _popup8;
+            } else {
+                popup {                                     // @557.3971,441.6038
+                    page(text: "This is definitely Leif. Or Linflas. Or Hawk. One of those three.");
+                    option(text: "This must be Leif.") {
+                        goto _popup6;
+                    }
+                    option(text: "This must be Linflas.") {
+                        goto _popup6;
+                    }
+                    option(text: "This must be Hawk.") {
+                        popup {                             // @804.0548,417.997162
+                            page(text: "You place the strip and call the name, Hawk. After a moment, his true name begins to seep into the vellum.");
+                        }
+                        goto _popup8;
+                    }
+                }
+            }
+            option(text: "Move on.") {
+                end;
+            }
+        }
+    }
+    cutsceneDialogue {                                      // @304.054932,180.397247
+        page(text: "This one is a bowman in leather armour.");
+    }
+    end;
+
+    _popup8: {
+        popup {                                             // @1052.05493,237.197235
+            page(text: "Uhnnn... Sorry, I was daydreaming. Or was it a nightmare?", speaker: InteractedPiece);
+            option(text: "Convince Hawk to lend you his strength.", check: ability, ability: Charisma, dc: 10) {
+                popup {                                     // @1302.47766,66.19037
+                    page(text: "One last chance to prove myself? Yes. Yes! I'll be with you.");
+                }
+                playVfx(vfx: VFXD_Impact_MagicalSecrets_Source, actor: InteractingPiece, anchorTag: Head); // @1299.25476,263.59726
+                flags(set: [flag_32]);                      // @1301.65466,408.3973
+                goto _flags11;
+            } else {
+                goto _popup13;
+            }
+            option(text: "Tell him he's free.") {
+                goto _popup13;
+            }
+        }
+    }
+
+    _popup6: {
+        popup {                                             // @804.089,596.636658
+            page(text: "You think you know who he was. You place the strip across his brow and call the name.\n\nThe strip remains blank. It takes a few more tries to hit on the right name.");
+        }
+        goto _flags11;
+    }
+
+    _flags11: {
+        flags(set: [flag_4, flag_8]);                       // @1305.69482,712.4207
+        end;
+    }
+
+    _popup13: {
+        popup {                                             // @1049.562,495.258
+            page(text: "That life is behind me now. It's time to rest.");
+        }
+        goto _flags11;
+    }
+}

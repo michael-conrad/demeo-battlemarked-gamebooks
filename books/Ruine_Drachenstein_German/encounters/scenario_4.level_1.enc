@@ -1,0 +1,126 @@
+encounter event_1 "beginn cleared" on endOfStep(round: 1) { // @44,46
+
+    openDoor(at: [23, 38]);                                 // @285,69
+    flags(set: [flag_2]);                                   // @518,75
+    end;
+}
+
+encounter event_2 "fire" on startRound(round: 1) {          // @44,46
+
+    playVfx(vfx: VFXD_FireArrowBuildupLoop, at: tile, tile: [19, 5]); // @307,114
+    end;
+}
+
+encounter event_3 "new enemys" on tileEntered(round: 1, tiles: [[20, 10]]) { // @44,46
+
+    wait(seconds: 1.5);                                     // @266,101
+    spawnPiece(vfx: VFXD_Impact_Bushpop) {                  // @472,83
+        spawn(piece: VineBlight, at: [17, 2], facing: fixed, rotation: 315);
+    }
+    end;
+}
+
+encounter event_4 "bear" on tileEntered(round: 1, tiles: [[21, 24], [21, 23], [22, 23], [22, 22], [21, 22], [21, 21], [22, 19], [23, 19], [24, 19], [19, 19], [23, 18]]) { // @44,46
+
+    wait();                                                 // @360,111
+    spawnPiece(vfx: VFXD_BearLeapSlam) {                    // @153,305
+        spawn(piece: Bear, at: [20, 18], facing: fixed, rotation: 90);
+        spawn(piece: Bear, at: [25, 15], facing: fixed, rotation: 270);
+    }
+    end;
+}
+
+encounter event_5 "gold" on startRound(round: 1) {          // @44,46
+
+    spawnTileEffect(tileEffect: Gold, amount: 99) {         // @326,116
+        tile(at: [28, 30]);
+    }
+    end;
+}
+
+encounter event_6 "Einführung" on startRound(round: 1) {    // @44,46
+
+    popup {                                                 // @341,97
+        page(text: "„Man erzählt sich, tief im Wald stehe eine Ruine, älter als die Bäume um sie herum, und wer sie betritt, kehre nicht zurück. Unsere Helden haben die Geschichten gehört, sie haben die Warnungen gehört – und sie sind trotzdem gekommen. Ob das mutig war oder töricht, wird sich zeigen, sobald sie die Schwelle überschreiten.“");
+        page();
+    }
+    end;
+}
+
+encounter event_7 "skill check" on tileEntered(round: 1, tiles: [[22, 29], [23, 29], [21, 29], [22, 28]]) { // @-813.5,-421.5
+
+    popup {                                                 // @-391,-410.5
+        page(text: "Trümmer verperren den Gang. Nur eine schmale Lücke führt hindurch");
+        option(check: ability, ability: Dexterity, dc: 10) {
+            popup {                                         // @-122.648865,-397.516541
+                page(text: "Du kriechst unversehrt hindurch");
+            }
+            end;
+        } else {
+            popup {                                         // @-308.3175,-153.781754
+                page(text: "Ein Stein rutscht nach und trifft dich");
+            }
+            spawnInteractable(piece: piece_9, at: [22, 30], facing: fixed, rotation: 270, vfx: VFXD_GroundPound, blockOffsetX: 60, blockOffsetY: -284); // @63,-96.5
+            applyStatusEffects(effects: [Trait_CrushingBlow], actors: [HeroMain]); // @10.4614258,179.400818
+            end;
+        }
+    }
+}
+
+encounter event_8 "skill check dornen" on tileEntered(round: 1, tiles: [[21, 11], [22, 11], [22, 10], [21, 10]]) { // @44,46
+
+    popup {                                                 // @270,111
+        page(text: "„Dornenranken und dichtes Gestrüpp versperren den Weg. Jeder falsche Schritt bedeutet Kratzer – oder Schlimmeres.“");
+        option(text: "", check: ability, ability: Dexterity, dc: 12) {
+            popup {                                         // @556,151
+                page(text: "„Du findest die schmalen Lücken zwischen den Dornen und schlüpfst unversehrt hindurch.“");
+            }
+            end;
+        } else {
+            popup {                                         // @142,398
+                page(text: "„Die Dornen reißen an Kleidung und Haut, als du dich hindurchzwängst.“");
+            }
+            applyStatusEffects(effects: [ThornyVines], actors: [HeroMain]); // @380,494
+            end;
+        }
+    }
+}
+
+encounter event_9 "skill feuerstelle" on tileEntered(round: 1, tiles: [[26, 16], [26, 15], [25, 16], [25, 15]]) { // @44,46
+
+    popup {                                                 // @297,113
+        page(text: "„Zwischen den Bäumen liegt eine alte Feuerstelle. Die Asche ist kalt, aber jemand war hier – und nicht vor allzu langer Zeit.“");
+        option(check: ability, ability: Wisdom, dc: 11) {
+            popup {                                         // @66,228
+                page(text: "„Im Aschebett findest du einen vergessenen Beutel mit Münzen.“");
+            }
+            giveGold(target: MainHero);                     // @334,349
+            end;
+        } else {
+            popup {                                         // @88,540
+                page(text: "„Nur kalte Asche und verkohlte Äste. Nichts Brauchbares.“");
+            }
+            end;
+        }
+    }
+}
+
+encounter event_10 "skill kräuter" on tileEntered(round: 1, tiles: [[25, 18], [26, 18]]) { // @-366,-136.5
+
+    popup {                                                 // @-112,-126
+        page(text: "Am Wegesrand wachsen seltene Beeren. ");
+        option(check: ability, ability: Intelligence, dc: 13) {
+            popup {                                         // @138,-90.5
+                page(text: "du sammelst genug für eine Heilung.");
+            }
+            giveCard(cards: [goodberry]);                   // @422.3911,11.1593781
+            end;
+        } else {
+            popup {                                         // @120.434509,228.849976
+                page(text: " Du verwechselst sie mit giftigen Pflanzen.");
+            }
+            applyStatusEffects(effects: [Poison], actors: [HeroMain]); // @400.16626,231.022217
+            end;
+        }
+    }
+}

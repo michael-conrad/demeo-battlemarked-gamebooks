@@ -4,6 +4,7 @@ Per-machine facts (never committed anywhere in this repo): the game's campaign f
 
 - Campaigns folder (Steam): the Proton prefix's `drive_c/users/steamuser/Documents/Battlemarked/Campaigns/`
 - Player.log: `AppData/LocalLow/Resolution Games/Battlemarked/Player.log` in the same prefix (env var `BATTLEMARKED_PLAYER_LOG` accepted by tools)
+- **Symlink bridge** (optional): any convenient location (e.g. `~/Documents/Battlemarked`) can be symlinked to the prefix's `drive_c/users/steamuser/Documents/Battlemarked` folder — pure view, no copy, transparent to the game and to deploy/verify tooling. The game only scans the `Campaigns` subfolder; sibling folders (e.g. player-added `Battlemaps/`) are ignored by the loader. A dangling link never affects the game (it always reads the real prefix path); if the Steam library/compatdata ever moves, re-point the link.
 
 Deploy: `python3 tools/deploy_books.py [books...] --target <dir>` or `--home <home>` to derive the default. Copies tracked books only; refusals: untracked names, campaign.yaml-less folders; never deletes instance content.
 

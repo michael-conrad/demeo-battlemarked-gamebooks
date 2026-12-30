@@ -1,0 +1,22 @@
+encounter piece_11 "Brakka the Smith" on interact() {       // @0,0
+
+    _counter: {
+        popup {                                             // @120,80
+            page(text: "Brakka wipes soot from her hands.\n\"Steel for sale — the kind that bites back. Coin on the anvil first.\"", speaker: InteractedPiece);
+            option(text: "Buy FrostJavelin (200 gold).", requires: gold, gold: 200, goldComparison: EqualOrGreaterThan, goldOwner: Hero, showWhenLocked: true) {
+                removeGold(amount: 200);                    // @180,180
+                giveCard(cards: [FrostJavelin]);            // @180,220
+                goto _counter;
+            }
+            option(text: "Ask about weapon upgrades.") {
+                popup {                                     // @220,440
+                    page(text: "\"A good base, and I can enchant on top. FrostJavelin today. Fancier work when I trust your luck,\" she says, tapping the anvil twice.", speaker: InteractedPiece);
+                }
+                goto _counter;
+            }
+            option(text: "Leave.") {
+                end;
+            }
+        }
+    }
+}

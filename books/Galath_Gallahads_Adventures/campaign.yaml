@@ -1,0 +1,967 @@
+schemaVersion: 24
+guid: f2657671dde71e28b2fede3a94a44835
+revision: 7
+lastEditedBy: 2459514b00d2ab03675f8a9d1016a261656ad1813b616edf97c8ddecce1b918f
+lastEditedBySignature: 3e0654c7ff1f85e34c1a226df93f50652092a323f6d829722812410913149f5a
+displayName: Galath Gallahad's Adventures
+description: 'Galath''s Crossing dev board: one 32x32 street map; interactive door markers lead into each shop''s courtyard, every exit returns to the street, gates to the overview map.'
+language: en
+loadingScreen: Campaign_1_Embers_Of_Chaos_0
+mapScene: Assets/RG/Scenes/C01_Scenes/CampaignScenes/C01_AGreenPeace_MapScene.unity
+launchSettings:
+- displayName: Galath Gallahad's Adventures
+  sortOrder: 0
+flags:
+- id: GalathTownVisited
+  displayName: GalathTownVisited
+  scope: Campaign
+  description: Set on the party's first arrival at Galath's Crossing; gates the intro narration so it plays once.
+- id: BlessingOfSelune
+  displayName: BlessingOfSelune
+  scope: Campaign
+  description: Set by the Moon Shrine after the party prays once.
+- id: BlessingOfTymora
+  displayName: BlessingOfTymora
+  scope: Campaign
+  description: Set by the Coin Shrine after the party flips a coin once.
+- id: PotionsVisited
+  displayName: PotionsVisited
+  scope: Campaign
+  description: Set when the party enters the Apothecary; gates canonical visit order.
+- id: ScrollsVisited
+  displayName: ScrollsVisited
+  scope: Campaign
+  description: Set when the party enters the Scroll Emporium; gates canonical visit order.
+- id: SuppliesVisited
+  displayName: SuppliesVisited
+  scope: Campaign
+  description: Set when the party enters the Smithy; gates canonical visit order.
+- id: TempleVisited
+  displayName: TempleVisited
+  scope: Campaign
+  description: Set when the party enters the Temple of the Gods; gates canonical visit order.
+pieces:
+- id: piece_1
+  displayName: The Apothecary door
+  nameNumber: 1
+  kind: interactable
+  preset: object
+  overrideStats: false
+  overrideCards: false
+  view: BoulderBarricad
+  size: Medium
+  showBaseplate: true
+  visualScale: 0.5
+  hp: 1
+  attack: 0
+  movementRange: 0
+  interactionFile: encounters/pieces/piece_1.enc
+- id: piece_2
+  displayName: The Scroll Emporium door
+  nameNumber: 1
+  kind: interactable
+  preset: object
+  overrideStats: false
+  overrideCards: false
+  view: BoulderBarricad
+  size: Medium
+  showBaseplate: true
+  visualScale: 0.5
+  hp: 1
+  attack: 0
+  movementRange: 0
+  interactionFile: encounters/pieces/piece_2.enc
+- id: piece_3
+  displayName: The Smithy door
+  nameNumber: 1
+  kind: interactable
+  preset: object
+  overrideStats: false
+  overrideCards: false
+  view: BoulderBarricad
+  size: Medium
+  showBaseplate: true
+  visualScale: 0.5
+  hp: 1
+  attack: 0
+  movementRange: 0
+  interactionFile: encounters/pieces/piece_3.enc
+- id: piece_4
+  displayName: The Temple door
+  nameNumber: 1
+  kind: interactable
+  preset: object
+  overrideStats: false
+  overrideCards: false
+  view: BoulderBarricad
+  size: Medium
+  showBaseplate: true
+  visualScale: 0.5
+  hp: 1
+  attack: 0
+  movementRange: 0
+  interactionFile: encounters/pieces/piece_4.enc
+- id: piece_5
+  displayName: Marla, Apothecary of Galath
+  nameNumber: 1
+  kind: interactable
+  preset: character
+  overrideStats: false
+  overrideCards: false
+  view: Kai
+  size: Medium
+  showBaseplate: true
+  visualScale: 1
+  hp: 3
+  attack: 0
+  movementRange: 0
+  interactionFile: encounters/pieces/piece_5.enc
+- id: piece_6
+  displayName: Vellum, Scrollwright
+  nameNumber: 1
+  kind: interactable
+  preset: character
+  overrideStats: false
+  overrideCards: false
+  view: Zedokar
+  size: Medium
+  showBaseplate: true
+  visualScale: 1
+  hp: 3
+  attack: 0
+  movementRange: 0
+  interactionFile: encounters/pieces/piece_6.enc
+- id: piece_7
+  displayName: Barrow, Provisioner
+  nameNumber: 1
+  kind: interactable
+  preset: character
+  overrideStats: false
+  overrideCards: false
+  view: EmeraldTavernNPCBabris
+  size: Medium
+  showBaseplate: true
+  visualScale: 1
+  hp: 3
+  attack: 0
+  movementRange: 0
+  interactionFile: encounters/pieces/piece_7.enc
+- id: piece_8
+  displayName: Custodian Yara, Keeper of the Twin Shrines
+  nameNumber: 1
+  kind: interactable
+  preset: character
+  overrideStats: false
+  overrideCards: false
+  view: AravilarDurothil
+  size: Medium
+  showBaseplate: true
+  visualScale: 1
+  hp: 3
+  attack: 0
+  movementRange: 0
+  interactionFile: encounters/pieces/piece_8.enc
+- id: piece_9
+  displayName: Moon Shrine
+  nameNumber: 1
+  kind: interactable
+  preset: object
+  overrideStats: false
+  overrideCards: false
+  view: BoulderBarricad
+  size: Medium
+  showBaseplate: true
+  visualScale: 1
+  hp: 1
+  attack: 0
+  movementRange: 0
+  interactionFile: encounters/pieces/piece_9.enc
+- id: piece_10
+  displayName: Coin Shrine
+  nameNumber: 1
+  kind: interactable
+  preset: object
+  overrideStats: false
+  overrideCards: false
+  view: BoulderBarricad
+  size: Medium
+  showBaseplate: true
+  visualScale: 1
+  hp: 1
+  attack: 0
+  movementRange: 0
+  interactionFile: encounters/pieces/piece_10.enc
+- id: piece_11
+  displayName: Brakka the Smith
+  nameNumber: 1
+  kind: interactable
+  preset: character
+  overrideStats: false
+  overrideCards: false
+  view: UthgardtChieftain
+  size: Medium
+  showBaseplate: true
+  visualScale: 1
+  hp: 1
+  attack: 0
+  movementRange: 0
+  interactionFile: encounters/pieces/piece_11.enc
+- id: piece_12
+  displayName: Corvin, Gate Watch
+  nameNumber: 1
+  kind: interactable
+  preset: character
+  overrideStats: false
+  overrideCards: false
+  view: AravilarDurothil
+  size: Medium
+  showBaseplate: true
+  visualScale: 1
+  hp: 1
+  attack: 0
+  movementRange: 0
+  interactionFile: encounters/pieces/piece_12.enc
+- id: piece_13
+  displayName: Cutpurse
+  kind: creature
+  overrideStats: false
+  overrideCards: false
+  view: Kai
+  size: Medium
+  showBaseplate: true
+  visualScale: 1
+  hp: 20
+  attack: 2
+  movementRange: 3
+  cards:
+  - GasBomb
+  - ThrowDagger
+  - KnockOut
+  meleeAttack: MultiAttack
+  aiBehaviour: SkittishScrapper
+  barkGroup: HumanFemale
+  spawnWith:
+  - PoisonCoating
+- id: piece_14
+  displayName: Alley Thug
+  kind: creature
+  overrideStats: false
+  overrideCards: false
+  view: UthgardtChieftain
+  size: Medium
+  showBaseplate: true
+  visualScale: 1
+  hp: 30
+  attack: 5
+  movementRange: 3
+  cards:
+  - LungingAttack
+  - BattleCry
+  - Disarm
+  meleeAttack: MeleeAttack
+  aiBehaviour: BuffingBrawler
+  barkGroup: Uthgardt
+  spawnWith:
+  - CounterAttack
+- id: piece_15
+  displayName: Market Loafer
+  nameNumber: 1
+  kind: creature
+  overrideStats: false
+  overrideCards: false
+  view: Ailin
+  size: Medium
+  showBaseplate: true
+  visualScale: 1
+  hp: 10
+  attack: 0
+  movementRange: 4
+  aiBehaviour: FollowPlayer
+  barkGroup: HumanFemale
+  meleeAttack: MeleeAttack
+  cards: []
+- id: piece_16
+  displayName: Shy Vendor
+  nameNumber: 1
+  kind: creature
+  overrideStats: false
+  overrideCards: false
+  view: Zedokar
+  size: Medium
+  showBaseplate: true
+  visualScale: 1
+  hp: 6
+  attack: 0
+  movementRange: 4
+  aiBehaviour: Skittish
+  barkGroup: HumanFemale
+  meleeAttack: MeleeAttack
+  cards: []
+- id: piece_17
+  displayName: Temple Spirit
+  nameNumber: 1
+  kind: creature
+  overrideStats: false
+  overrideCards: false
+  view: HealingSpirit
+  size: Medium
+  showBaseplate: true
+  visualScale: 1
+  hp: 12
+  attack: 0
+  movementRange: 3
+  aiBehaviour: Skittish
+  meleeAttack: MeleeAttack
+  cards: []
+- id: piece_18
+  displayName: Alley Rat
+  nameNumber: 1
+  kind: creature
+  overrideStats: false
+  overrideCards: false
+  view: Rat
+  size: Medium
+  showBaseplate: true
+  visualScale: 1
+  hp: 3
+  attack: 0
+  movementRange: 6
+  aiBehaviour: Skittish
+  meleeAttack: MeleeAttack
+  cards: []
+- id: piece_19
+  displayName: Temple Warden
+  nameNumber: 1
+  kind: interactable
+  preset: character
+  overrideStats: false
+  overrideCards: false
+  view: AravilarDurothil
+  size: Medium
+  showBaseplate: true
+  visualScale: 1
+  hp: 1
+  attack: 0
+  movementRange: 0
+  interactionFile: encounters/pieces/piece_19.enc
+scenes:
+- version: 13
+  file: levels/GalathCrossing.lvl
+  sizeX: 32
+  sizeY: 32
+- version: 13
+  file: levels/Apothocary.lvl
+  sizeX: 40
+  sizeY: 40
+- version: 13
+  file: levels/ScrollEmporium.lvl
+  sizeX: 24
+  sizeY: 18
+- version: 13
+  file: levels/Smithy.lvl
+  sizeX: 20
+  sizeY: 14
+- version: 13
+  file: levels/TempleOfTheGods.lvl
+  sizeX: 30
+  sizeY: 22
+scenarios:
+- id: scenario_1
+  displayName: Galath's Crossing
+  description: 'The dev town: plaza market, four shop courtyards, gates to the overview map.'
+  mapPos:
+    x: 0.5
+    y: 0.5
+  markerKind: mainQuest
+  markerIcon: MapMarkersIcon_Tavern
+  steps:
+  - id: CityStreets_1
+    type: level
+    displayName: The Streets (1/5)
+    level: custom/GalathCrossing
+    enableAiDirector: false
+    friendlyArea: false
+    spawn:
+      static:
+        heroSpawns:
+        - - 14
+          - 17
+        - - 17
+          - 17
+        - - 14
+          - 14
+        - - 17
+          - 14
+        enemies:
+        - at:
+          - 29
+          - 15
+          piece: 2x2Exit
+          rotation: 270
+          interaction: LeaveCity_1
+        - at:
+          - 15
+          - 2
+          piece: 2x2Exit
+          rotation: 180
+          interaction: LeaveCity_1
+        - at:
+          - 15
+          - 29
+          piece: 2x2Exit
+          rotation: 0
+          interaction: LeaveCity_1
+        - at:
+          - 7
+          - 16
+          piece: piece_1
+          rotation: 0
+        - at:
+          - 23
+          - 16
+          piece: piece_2
+          rotation: 0
+        - at:
+          - 7
+          - 15
+          piece: piece_3
+          rotation: 0
+        - at:
+          - 23
+          - 15
+          piece: piece_4
+          rotation: 0
+        - at:
+          - 14
+          - 17
+          piece: piece_12
+          rotation: 0
+        - at:
+          - 17
+          - 17
+          piece: piece_15
+          rotation: 0
+        - at:
+          - 14
+          - 14
+          piece: piece_16
+          rotation: 0
+        - at:
+          - 17
+          - 16
+          piece: piece_7
+          rotation: 0
+        - at:
+          - 13
+          - 9
+          piece: piece_13
+          rotation: 0
+        - at:
+          - 17
+          - 9
+          piece: piece_13
+          rotation: 90
+        - at:
+          - 13
+          - 22
+          piece: piece_13
+          rotation: 180
+        - at:
+          - 13
+          - 7
+          piece: piece_14
+          rotation: 0
+        - at:
+          - 13
+          - 16
+          piece: DefaultHealingFountain
+          rotation: 0
+    encountersFile: encounters/scenario_1.CityStreets_1.enc
+  - id: ApothFloor
+    type: level
+    displayName: Inside the Apothecary — the dim night parlour
+    level: LevelDefinition_C01_08_EmeraldTavern_Night
+    enableAiDirector: false
+    friendlyArea: false
+    spawn:
+      static:
+        heroSpawns:
+        - - 15
+          - 30
+        - - 14
+          - 30
+        - - 15
+          - 29
+        - - 14
+          - 29
+        enemies:
+        - at:
+          - 12
+          - 29
+          piece: 2x2Exit
+          interaction: BackFromApoth
+          rotation: 180
+    encountersFile: encounters/scenario_1.ApothFloor.enc
+  - id: CityStreets_2
+    type: level
+    displayName: The Streets (2/5)
+    level: custom/GalathCrossing
+    enableAiDirector: false
+    friendlyArea: false
+    spawn:
+      static:
+        heroSpawns:
+        - - 6
+          - 18
+        - - 9
+          - 18
+        - - 6
+          - 17
+        - - 9
+          - 17
+        enemies:
+        - at:
+          - 29
+          - 15
+          piece: 2x2Exit
+          rotation: 270
+          interaction: LeaveCity_2
+        - at:
+          - 15
+          - 2
+          piece: 2x2Exit
+          rotation: 180
+          interaction: LeaveCity_2
+        - at:
+          - 15
+          - 29
+          piece: 2x2Exit
+          rotation: 0
+          interaction: LeaveCity_2
+        - at:
+          - 7
+          - 16
+          piece: piece_1
+          rotation: 0
+        - at:
+          - 23
+          - 16
+          piece: piece_2
+          rotation: 0
+        - at:
+          - 7
+          - 15
+          piece: piece_3
+          rotation: 0
+        - at:
+          - 23
+          - 15
+          piece: piece_4
+          rotation: 0
+        - at:
+          - 14
+          - 17
+          piece: piece_12
+          rotation: 0
+        - at:
+          - 17
+          - 16
+          piece: piece_7
+          rotation: 0
+        - at:
+          - 13
+          - 9
+          piece: piece_13
+          rotation: 0
+        - at:
+          - 17
+          - 9
+          piece: piece_13
+          rotation: 90
+        - at:
+          - 13
+          - 22
+          piece: piece_13
+          rotation: 180
+        - at:
+          - 13
+          - 7
+          piece: piece_14
+          rotation: 0
+        - at:
+          - 13
+          - 16
+          piece: DefaultHealingFountain
+          rotation: 0
+    encountersFile: encounters/scenario_1.CityStreets_2.enc
+  - id: ScrollFloor
+    type: level
+    displayName: Inside the Scroll Emporium — the warm great hall
+    level: LevelDefinition_C01_02_EmeraldTavern
+    enableAiDirector: false
+    friendlyArea: false
+    spawn:
+      static:
+        heroSpawns:
+        - - 16
+          - 30
+        - - 17
+          - 29
+        - - 18
+          - 30
+        - - 16
+          - 28
+        enemies:
+        - at:
+          - 13
+          - 29
+          piece: 2x2Exit
+          interaction: BackFromScroll
+          rotation: 225
+    encountersFile: encounters/scenario_1.ScrollFloor.enc
+  - id: CityStreets_3
+    type: level
+    displayName: The Streets (3/5)
+    level: custom/GalathCrossing
+    enableAiDirector: false
+    friendlyArea: false
+    spawn:
+      static:
+        heroSpawns:
+        - - 22
+          - 18
+        - - 25
+          - 18
+        - - 22
+          - 17
+        - - 25
+          - 17
+        enemies:
+        - at:
+          - 29
+          - 15
+          piece: 2x2Exit
+          rotation: 270
+          interaction: LeaveCity_3
+        - at:
+          - 15
+          - 2
+          piece: 2x2Exit
+          rotation: 180
+          interaction: LeaveCity_3
+        - at:
+          - 15
+          - 29
+          piece: 2x2Exit
+          rotation: 0
+          interaction: LeaveCity_3
+        - at:
+          - 7
+          - 16
+          piece: piece_1
+          rotation: 0
+        - at:
+          - 23
+          - 16
+          piece: piece_2
+          rotation: 0
+        - at:
+          - 7
+          - 15
+          piece: piece_3
+          rotation: 0
+        - at:
+          - 23
+          - 15
+          piece: piece_4
+          rotation: 0
+        - at:
+          - 14
+          - 17
+          piece: piece_12
+          rotation: 0
+        - at:
+          - 13
+          - 13
+          piece: piece_18
+          rotation: 0
+        - at:
+          - 17
+          - 16
+          piece: piece_7
+          rotation: 0
+        - at:
+          - 13
+          - 9
+          piece: piece_13
+          rotation: 0
+        - at:
+          - 17
+          - 9
+          piece: piece_13
+          rotation: 90
+        - at:
+          - 13
+          - 22
+          piece: piece_13
+          rotation: 180
+        - at:
+          - 13
+          - 7
+          piece: piece_14
+          rotation: 0
+        - at:
+          - 13
+          - 16
+          piece: DefaultHealingFountain
+          rotation: 0
+    encountersFile: encounters/scenario_1.CityStreets_3.enc
+  - id: SmithyFloor
+    type: level
+    displayName: Inside the Smithy — the keep's forge halls
+    level: LevelDefinition_C99_01_BasicTutorial
+    enableAiDirector: false
+    friendlyArea: false
+    spawn:
+      static:
+        heroSpawns:
+        - - 29
+          - 8
+        - - 30
+          - 9
+        - - 31
+          - 8
+        - - 30
+          - 7
+        enemies:
+        - at:
+          - 29
+          - 7
+          piece: 2x2Exit
+          interaction: BackFromSmithy
+          rotation: 270
+    encountersFile: encounters/scenario_1.SmithyFloor.enc
+  - id: CityStreets_4
+    type: level
+    displayName: The Streets (4/5)
+    level: custom/GalathCrossing
+    enableAiDirector: false
+    friendlyArea: false
+    spawn:
+      static:
+        heroSpawns:
+        - - 6
+          - 13
+        - - 9
+          - 13
+        - - 6
+          - 14
+        - - 9
+          - 14
+        enemies:
+        - at:
+          - 29
+          - 15
+          piece: 2x2Exit
+          rotation: 270
+          interaction: LeaveCity_4
+        - at:
+          - 15
+          - 2
+          piece: 2x2Exit
+          rotation: 180
+          interaction: LeaveCity_4
+        - at:
+          - 15
+          - 29
+          piece: 2x2Exit
+          rotation: 0
+          interaction: LeaveCity_4
+        - at:
+          - 7
+          - 16
+          piece: piece_1
+          rotation: 0
+        - at:
+          - 23
+          - 16
+          piece: piece_2
+          rotation: 0
+        - at:
+          - 7
+          - 15
+          piece: piece_3
+          rotation: 0
+        - at:
+          - 23
+          - 15
+          piece: piece_4
+          rotation: 0
+        - at:
+          - 14
+          - 17
+          piece: piece_12
+          rotation: 0
+        - at:
+          - 26
+          - 16
+          piece: piece_17
+          rotation: 0
+        - at:
+          - 25
+          - 17
+          piece: piece_19
+          rotation: 0
+        - at:
+          - 17
+          - 16
+          piece: piece_7
+          rotation: 0
+        - at:
+          - 13
+          - 9
+          piece: piece_13
+          rotation: 0
+        - at:
+          - 17
+          - 9
+          piece: piece_13
+          rotation: 90
+        - at:
+          - 13
+          - 22
+          piece: piece_13
+          rotation: 180
+        - at:
+          - 13
+          - 7
+          piece: piece_14
+          rotation: 0
+        - at:
+          - 13
+          - 16
+          piece: DefaultHealingFountain
+          rotation: 0
+    encountersFile: encounters/scenario_1.CityStreets_4.enc
+  - id: TempleFloor
+    type: level
+    displayName: 'The temple nave: the stone undercroft'
+    level: LevelDefinition_C01_09_Hotenow_10
+    enableAiDirector: false
+    friendlyArea: false
+    spawn:
+      static:
+        heroSpawns:
+        - - 31
+          - 29
+        - - 33
+          - 29
+        - - 32
+          - 28
+        - - 32
+          - 30
+        enemies:
+        - at:
+          - 7
+          - 7
+          piece: 2x2Exit
+          interaction: BackFromTemple
+          rotation: 180
+    encountersFile: encounters/scenario_1.TempleFloor.enc
+  - id: CityStreets_5
+    type: level
+    displayName: The Streets (5/5)
+    level: custom/GalathCrossing
+    enableAiDirector: false
+    friendlyArea: false
+    spawn:
+      static:
+        heroSpawns:
+        - - 22
+          - 13
+        - - 25
+          - 13
+        - - 22
+          - 14
+        - - 25
+          - 14
+        enemies:
+        - at:
+          - 29
+          - 15
+          piece: 2x2Exit
+          rotation: 270
+          interaction: LeaveCity_5
+        - at:
+          - 15
+          - 2
+          piece: 2x2Exit
+          rotation: 180
+          interaction: LeaveCity_5
+        - at:
+          - 15
+          - 29
+          piece: 2x2Exit
+          rotation: 0
+          interaction: LeaveCity_5
+        - at:
+          - 7
+          - 16
+          piece: piece_1
+          rotation: 0
+        - at:
+          - 23
+          - 16
+          piece: piece_2
+          rotation: 0
+        - at:
+          - 7
+          - 15
+          piece: piece_3
+          rotation: 0
+        - at:
+          - 23
+          - 15
+          piece: piece_4
+          rotation: 0
+        - at:
+          - 14
+          - 17
+          piece: piece_12
+          rotation: 0
+        - at:
+          - 17
+          - 17
+          piece: piece_15
+          rotation: 0
+        - at:
+          - 17
+          - 16
+          piece: piece_7
+          rotation: 0
+        - at:
+          - 13
+          - 9
+          piece: piece_13
+          rotation: 0
+        - at:
+          - 17
+          - 9
+          piece: piece_13
+          rotation: 90
+        - at:
+          - 13
+          - 22
+          piece: piece_13
+          rotation: 180
+        - at:
+          - 13
+          - 7
+          piece: piece_14
+          rotation: 0
+        - at:
+          - 13
+          - 16
+          piece: DefaultHealingFountain
+          rotation: 0
+    encountersFile: encounters/scenario_1.CityStreets_5.enc

@@ -1,0 +1,50 @@
+encounter piece_38 on interact() {                          // @44,46
+
+    if flags(flags: [flag_2]) {                             // @287.999939,47.99997
+        if flags(flags: [flag_28]) {                        // @535.9999,47.99997
+            cutsceneDialogue {                              // @783.9999,47.99997
+                page(text: "Elija, Lion Of Yaitopya, has been saved.");
+            }
+            end;
+        }
+        popup {                                             // @538.3003,194.43
+            page(text: "Looking strong and noble, even in death, is the petrified body of an aged spellcaster. This one should be easy to identify.");
+            option(text: "This must be Mophus.", requires: flags, flags: [flag_16], flagCheck: All, flagState: Unset, showWhenLocked: false) {
+                goto _popup9;
+            }
+            option(text: "This must be Elija.") {
+                goto _popup5;
+            }
+            option(text: "This must be Nabi.", requires: flags, flags: [flag_11], flagCheck: All, flagState: Unset, showWhenLocked: false) {
+                goto _popup9;
+            }
+            option(text: "This must be Tiggy.", requires: flags, flags: [flag_21], flagCheck: All, flagState: Unset, showWhenLocked: false) {
+                goto _popup9;
+            }
+            option(text: "This must be Gando.", requires: flags, flags: [flag_26], flagCheck: All, flagState: Unset, showWhenLocked: false) {
+                goto _popup9;
+            }
+        }
+    }
+    cutsceneDialogue {                                      // @286.399963,185.200012
+        page(text: "This is the body of an aged spellcaster.");
+    }
+    end;
+
+    _popup9: {
+        popup {                                             // @786.414551,412.056
+            page(text: "Alas, that not the right name. When you do stumble onto the correct name, you are surprised when the soul of Elija addresses you.");
+        }
+        goto _popup5;
+    }
+
+    _popup5: {
+        popup {                                             // @784.808838,229.478241
+            page(text: "Yes, yes, child! Relight the flame, kindle the fire, unleash the maelstrom!\n\nMon Zo Kath Ra!\n\nTake me to the Firestaff. Find the Gem of Power!", speaker: InteractedPiece);
+        }
+        playVfx(vfx: VFXD_Impact_MagicalSecrets_Source, actor: InteractingPiece, anchorTag: Head); // @1034.07324,242.140015
+        flags(set: [flag_115]);                             // @1039.73267,387.909851
+        flags(set: [flag_4, flag_28]);                      // @1283.21094,534.949036
+        end;
+    }
+}

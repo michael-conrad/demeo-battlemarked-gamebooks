@@ -1,0 +1,10 @@
+# Line-ending contract (Dec 28): the Battlemarked campaign editor writes
+# CRLF for campaign data; declare it so git normalizes the index to LF while
+# the worktree keeps CRLF — no warnings, byte-true syncs against the instance.
+* text=auto
+*.lvl text eol=crlf
+*.enc text eol=crlf
+books/**/campaign.yaml text eol=crlf
+books/**/README.md -text
+*.png binary
+books/*.zip binary

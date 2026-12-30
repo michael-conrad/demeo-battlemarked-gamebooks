@@ -1,0 +1,693 @@
+encounter event_1 "Arrive" on startRound(round: 1, letterbox: false) { // @44,46
+
+    spawnTileEffect(tileEffect: SecretTwinkle_HiddenInFoW) { // @292,46
+        tile(at: [4, 7]);
+        tile(at: [2, 7]);
+        tile(at: [4, 11]);
+        tile(at: [2, 11]);
+        tile(at: [11, 34]);
+        tile(at: [2, 38]);
+    }
+    end;
+}
+
+encounter event_2 "Setup" on startRound(round: 1) {         // @44,46
+
+    if flags(flags: [flag_34]) {                            // @286.4,52.4567032
+        popup {                                             // @571.985352,52.6995621
+            page(text: "The soul of Alex grants you stealth. Remember, this only lasts until you take or deal damage.");
+        }
+        applyStatusEffects(effects: [Sanctuary], actors: [HeroMain, HeroSubA, HeroSubB, HeroSubC], duration: indefinite); // @832.051147,48.7999954
+    }
+    if flags(flags: [flag_35]) {                            // @290.0446,263.51178
+        popup {                                             // @575.6299,263.754639
+            page(text: "The soul of Nabi grants you magical protection.");
+        }
+        applyStatusEffects(effects: [DeflectSpell], actors: [HeroMain, HeroSubA, HeroSubB, HeroSubC], duration: indefinite); // @835.6957,259.8551
+        end;
+    }
+    end;
+}
+
+encounter event_3 "Room Trap" on tileEntered(round: 1, tiles: [[5, 13], [4, 13], [3, 13], [2, 13], [1, 13], [1, 14], [2, 14], [3, 14], [4, 14], [5, 14], [5, 15], [4, 15], [3, 15], [2, 15], [1, 15], [1, 16], [2, 16], [3, 16], [4, 16], [5, 16], [5, 17], [4, 17], [3, 17], [2, 17], [1, 17]]) { // @-211.199982,48.4000244
+
+    movePieces {                                            // @36.80002,48.4000244
+        move(actorId: WizEyeTrap, at: [[5, 14]]);
+    }
+    closeDoor(at: [6, 14]);                                 // @35.99997,208.4
+    facePieces(actors: [WizEyeTrap], targetActor: HeroMain); // @283.999969,208.4
+    end;
+}
+
+encounter interaction1 on interact() {                      // @44,46
+
+    popup {                                                 // @292,46
+        page(text: "You found an iron key.");
+    }
+    flags(set: [flag_149]);                                 // @540,46
+    playPieceAnimation(timeline: PTL_SpellNonProjectile, actor: InteractedPiece); // @796.8,43.2000122
+    wait(seconds: 0.2);                                     // @1032.65015,45.0069656
+    despawnPiece(actor: InteractedPiece, vfx: VFXD_Impact_SmokeBomb); // @1268.637,41.3587036
+    end;
+}
+
+encounter event_5 "Combination Check" on startRound(round: 1) { // @44,46
+
+    if flags(flags: [flag_150, flag_151]) {                 // @292,46
+        if flags(check: Any, flags: [flag_152, flag_153]) goto end; // @540,46
+        spawnInteractable(piece: Chest, at: [1, 9], facing: fixed, rotation: 90, interaction: interaction3, vfx: VFXD_Impact_SmokeBomb); // @788,46
+        end;
+    }
+    end;
+}
+
+encounter interaction2 on interact() {                      // @44,46
+
+    if flags(flags: [flag_150]) {                           // @292,46
+        popup {                                             // @540,46
+            page(text: "This lever is up.");
+            option(text: "Pull it down.") {
+                flags(unset: [flag_150]);                   // @788,46
+                goto _triggerEncounter5;
+            }
+            option(text: "Leave it.") {
+                end;
+            }
+        }
+    }
+    popup {                                                 // @542.09436,260.2276
+        page(text: "This lever is down.");
+        option(text: "Pull it up.") {
+            flags(set: [flag_150]);                         // @790.09436,260.2276
+            goto _triggerEncounter5;
+        }
+        option(text: "Leave it.") {
+            end;
+        }
+    }
+
+    _triggerEncounter5: {
+        triggerEncounter(target: event_5);                  // @1036,46
+        end;
+    }
+}
+
+encounter interaction3 on interact() {                      // @44,46
+
+    popup {                                                 // @291.199982,53.9999924
+        page(text: "You found an iron key.");
+    }
+    flags(set: [flag_154]);                                 // @539.199951,53.9999924
+    playPieceAnimation(timeline: PTL_SpellNonProjectile, actor: InteractedPiece); // @796,51.2000046
+    wait(seconds: 0.2);                                     // @1039.2,50.4
+    despawnPiece(actor: InteractedPiece, vfx: VFXD_Impact_SmokeBomb); // @1292.8,49.9999847
+    end;
+}
+
+encounter interaction4 on interact() {                      // @44,46
+
+    if flags(flags: [flag_152]) {                           // @291.199982,52.7999954
+        popup {                                             // @539.199951,52.7999954
+            page(text: "This lever is up.");
+            option(text: "Pull it down.") {
+                flags(unset: [flag_152]);                   // @787.199951,52.7999954
+                goto _triggerEncounter5;
+            }
+            option(text: "Leave it.") {
+                end;
+            }
+        }
+    }
+    popup {                                                 // @541.2943,267.0276
+        page(text: "This lever is down.");
+        option(text: "Pull it up.") {
+            flags(set: [flag_152]);                         // @789.2943,267.0276
+            goto _triggerEncounter5;
+        }
+        option(text: "Leave it.") {
+            end;
+        }
+    }
+
+    _triggerEncounter5: {
+        triggerEncounter(target: event_5);                  // @1035.2,52.7999954
+        end;
+    }
+}
+
+encounter interaction5 on interact() {                      // @44,46
+
+    if flags(flags: [flag_151]) {                           // @303.199982,52.7999954
+        popup {                                             // @551.199951,52.7999954
+            page(text: "This lever is up.");
+            option(text: "Pull it down.") {
+                flags(unset: [flag_151]);                   // @799.199951,52.7999954
+                goto _triggerEncounter5;
+            }
+            option(text: "Leave it.") {
+                end;
+            }
+        }
+    }
+    popup {                                                 // @553.2943,267.0276
+        page(text: "This lever is down.");
+        option(text: "Pull it up.") {
+            flags(set: [flag_151]);                         // @801.2943,267.0276
+            goto _triggerEncounter5;
+        }
+        option(text: "Leave it.") {
+            end;
+        }
+    }
+
+    _triggerEncounter5: {
+        triggerEncounter(target: event_5);                  // @1047.2,52.7999954
+        end;
+    }
+}
+
+encounter interaction6 on interact() {                      // @44,46
+
+    if flags(flags: [flag_153]) {                           // @287.999969,52.0000076
+        popup {                                             // @536,52.0000076
+            page(text: "This lever is up.");
+            option(text: "Pull it down.") {
+                flags(unset: [flag_153]);                   // @784,52.0000076
+                goto _triggerEncounter5;
+            }
+            option(text: "Leave it.") {
+                end;
+            }
+        }
+    }
+    popup {                                                 // @538.09436,266.2276
+        page(text: "This lever is down.");
+        option(text: "Pull it up.") {
+            flags(set: [flag_153]);                         // @786.09436,266.2276
+            goto _triggerEncounter5;
+        }
+        option(text: "Leave it.") {
+            end;
+        }
+    }
+
+    _triggerEncounter5: {
+        triggerEncounter(target: event_5);                  // @1032,52.0000076
+        end;
+    }
+}
+
+encounter event_6 "Gold Puzzle" on tileEntered(round: 1, tiles: [[5, 1], [4, 1], [2, 1], [3, 1], [1, 1], [1, 2], [1, 3], [2, 3], [3, 3], [4, 3], [5, 3], [5, 2]]) { // @44,46
+
+    popup {                                                 // @292,46
+        page(text: "A polished plaque reads:\n\n\"The grave of King Milias the Golden who even in death thirsts for bullion.\"");
+        option(text: "Place a gold coin on the tomb.", requires: gold, gold: 1, goldComparison: EqualOrGreaterThan, goldOwner: Hero, showWhenLocked: true) {
+            removeGold(amount: 1, target: MainHero);        // @540,47.64186
+            goto _spawnPiece2;
+        }
+        option(text: "Place ten gold on the tomb.", requires: gold, gold: 10, goldComparison: EqualOrGreaterThan, goldOwner: Hero, showWhenLocked: true) {
+            removeGold(amount: 10, target: MainHero);       // @545.2846,188.520355
+            goto _spawnPiece8;
+        }
+        option(text: "Place 100 gold on the tomb.", requires: gold, gold: 100, goldComparison: EqualOrGreaterThan, goldOwner: Hero, showWhenLocked: true) {
+            removeGold(target: MainHero);                   // @550.197,324.429657
+            goto _spawnInteractable9;
+        }
+        option(text: "Place 1,000 gold on the tomb.", requires: gold, gold: 1000, goldComparison: EqualOrGreaterThan, goldOwner: Party, showWhenLocked: true) {
+            removeGold(amount: 1000, target: PartyTotal);   // @550.197,471.801178
+            spawnInteractable(piece: PotionRack, at: [1, 5], facing: fixed, rotation: 180); // @798.197,471.801178
+            goto _wait10;
+        }
+        option(text: "Leave it.") {
+            goto _spawnPiece2;
+        }
+    }
+
+    _spawnPiece2: {
+        spawnPiece(vfx: VFXD_Impact_SmokeBomb) {            // @790.9039,32.9615822
+            spawn(piece: piece_52, at: [5, 5], facing: fixed, rotation: 270);
+        }
+        wait(seconds: 0.2);                                 // @1046.3479,34.5990677
+        goto _spawnPiece8;
+    }
+
+    _spawnPiece8: {
+        spawnPiece(vfx: VFXD_Impact_SmokeBomb) {            // @789.999939,174.000015
+            spawn(piece: piece_52, at: [1, 5], facing: fixed, rotation: 180);
+        }
+        goto _wait10;
+    }
+
+    _spawnInteractable9: {
+        spawnInteractable(piece: Chest, at: [3, 5], facing: fixed, rotation: 180, interaction: interaction7, vfx: VFXD_Impact_SmokeBomb); // @1301.99988,170.000092
+        end;
+    }
+
+    _wait10: {
+        wait(seconds: 0.2);                                 // @1045.99976,170
+        goto _spawnInteractable9;
+    }
+}
+
+encounter interaction7 on interact() {                      // @44,46
+
+    popup {                                                 // @292,46
+        page(text: "You found an iron key.");
+    }
+    flags(set: [flag_155]);                                 // @540,46
+    playPieceAnimation(timeline: PTL_SpellNonProjectile, actor: InteractedPiece); // @809.1998,45.94831
+    wait(seconds: 0.2);                                     // @1052.39978,45.1483078
+    despawnPiece(actor: InteractedPiece, vfx: VFXD_Impact_SmokeBomb); // @1305.99988,44.74829
+    end;
+}
+
+encounter interaction8 on interact() {                      // @44,46
+
+    block1: {
+        popup {                                             // @292,46
+            page(text: "This mighty door is unlocked with an iron key.");
+            option(text: "Listen at the door.", check: ability, ability: Wisdom, dc: 10, requires: card, cards: [Stealth], cardCheck: All, cardPresence: Present, cardOwner: Hero, showWhenLocked: false) {
+                goto _popup1;
+            } else {
+                goto _popup1;
+            }
+            option(text: "Pick the lock.", check: ability, ability: Dexterity, dc: 19, requires: card, cards: [Stealth], cardCheck: All, cardPresence: Present, cardOwner: Hero, showWhenLocked: false) {
+                if flags(flags: [flag_156]) {               // @540,46
+                    popup {                                 // @545.020752,-138.616684
+                        page(text: "Unfortunately, you failed the first attempt. You don't get another try. You'll need to use an iron key to get through here.");
+                    }
+                    goto block1;
+                }
+                popup {                                     // @788.788147,-0.9018593
+                    page(text: "You picked the lock!");
+                }
+                despawnPiece(actor: InteractedPiece, vfx: VFXD_GustOfWind); // @1046,26
+                openDoor(at: [18, 9]);                      // @1294,26
+                end;
+            } else {
+                flags(set: [flag_156]);                     // @539.4106,183.184036
+                popup {                                     // @787.4106,188
+                    page(text: "No good. You'll need to ues an iron key.");
+                }
+                goto block1;
+            }
+            option(text: "Use an iron key.", requires: flags, flags: [flag_46, flag_148, flag_149, flag_154, flag_155], flagCheck: Any, flagState: Set, showWhenLocked: false) {
+                despawnPiece(actor: InteractedPiece, vfx: VFXD_GustOfWind); // @1051.41968,383.969849
+                openDoor(at: [18, 9]);                      // @1299.41968,383.969849
+                triggerEncounter(target: event_7);          // @1547.41968,383.969849
+                end;
+            }
+            option(text: "Leave it.") {
+                end;
+            }
+        }
+    }
+
+    _popup1: {
+        popup {                                             // @292,-137.200012
+            page(text: "It's quiet.");
+        }
+        goto block1;
+    }
+}
+
+encounter event_7 "Remove Iron Key" on custom(round: 1) {   // @44,46
+
+    if flags(flags: [flag_46]) {                            // @292,46
+        flags(unset: [flag_46]);                            // @540,-96
+        end;
+    }
+    if flags(flags: [flag_148]) {                           // @540,46
+        flags(unset: [flag_46]);                            // @792.5726,-96.4688339
+        end;
+    }
+    if flags(flags: [flag_149]) {                           // @788,46
+        flags(unset: [flag_46]);                            // @1030.67383,-94.69202
+        end;
+    }
+    if flags(flags: [flag_154]) {                           // @1036,46
+        flags(unset: [flag_46]);                            // @1284.767,-92.9151
+        end;
+    }
+    if flags(flags: [flag_155]) {                           // @1284,46
+        flags(unset: [flag_46]);                            // @1529.97583,-92.91516
+        end;
+    }
+    if flags(flags: [flag_158]) {                           // @1532,49.08484
+        flags(unset: [flag_158]);                           // @1780,49.08484
+        end;
+    }
+    end;
+}
+
+encounter interaction9 on interact() {                      // @51.2000122,234.8
+
+    block1: {
+        popup {                                             // @289.6,233.416687
+            page(text: "This mighty door is unlocked with an iron key.");
+            option(text: "Listen at the door.", check: ability, ability: Wisdom, dc: 10, requires: card, cards: [Stealth], cardCheck: All, cardPresence: Present, cardOwner: Hero, showWhenLocked: false) {
+                goto _popup1;
+            } else {
+                goto _popup1;
+            }
+            option(text: "Pick the lock.", check: ability, ability: Dexterity, dc: 19, requires: card, cards: [Stealth], cardCheck: All, cardPresence: Present, cardOwner: Hero, showWhenLocked: false) {
+                if flags(flags: [flag_157]) {               // @537.6,233.416687
+                    popup {                                 // @542.6207,48.8000031
+                        page(text: "Unfortunately, you failed the first attempt. You don't get another try. You'll need to use an iron key to get through here.");
+                    }
+                    goto block1;
+                }
+                popup {                                     // @786.3882,186.514832
+                    page(text: "You picked the lock!");
+                }
+                despawnPiece(actor: InteractedPiece, vfx: VFXD_GustOfWind); // @1043.6,213.416687
+                openDoor(at: [18, 12]);                     // @1291.6,213.416687
+                end;
+            } else {
+                flags(set: [flag_157]);                     // @537.0106,370.6007
+                popup {                                     // @785.0106,375.4167
+                    page(text: "No good. You'll need to ues an iron key.");
+                }
+                goto block1;
+            }
+            option(text: "Use an iron key.", requires: flags, flags: [flag_46, flag_148, flag_149, flag_154, flag_155], flagCheck: Any, flagState: Set, showWhenLocked: false) {
+                despawnPiece(actor: InteractedPiece, vfx: VFXD_GustOfWind); // @1049.01965,571.386536
+                openDoor(at: [18, 12]);                     // @1297.01965,571.386536
+                triggerEncounter(target: event_7);          // @1545.01965,571.386536
+                end;
+            }
+            option(text: "Leave it.") {
+                end;
+            }
+        }
+    }
+
+    _popup1: {
+        popup {                                             // @289.6,50.2166748
+            page(text: "It's quiet.");
+        }
+        goto block1;
+    }
+}
+
+encounter event_8 "Greeting" on tileEntered(round: 1, tiles: [[17, 16], [17, 17], [17, 18], [17, 19], [18, 19], [18, 18], [18, 17], [18, 16], [19, 19], [19, 18], [16, 18], [16, 19], [15, 19], [15, 18], [20, 19], [20, 18]]) { // @44,46
+
+    popup {                                                 // @292,46
+        page(text: "Runes are carved into the wall at this intersection:\n\n\"If you want to stay alive you better turn and run\"\n\nTo the left is another message: \"I hate cowards\", and to the right is one more: \"I don’t like to be ignored\".");
+    }
+    end;
+}
+
+encounter event_10 "Puzzle Strength" on tileEntered(round: 1, tiles: [[22, 19], [22, 18], [23, 18], [23, 19], [24, 19], [24, 18], [25, 18], [25, 19]]) { // @44,46
+
+    popup {                                                 // @292,46
+        page(text: "Carved in the wall is the message:\n\n\"Test your strengh\"");
+    }
+    end;
+}
+
+encounter event_9 "Coward 1" on tileEntered(round: 1, tiles: [[14, 38], [11, 34]]) { // @44,46
+
+    popup {                                                 // @292,46
+        page(text: "You spot a muddy lever hidden in the rough stone wall. You pull the lever, and hear a grinding sound echo through the cave.");
+    }
+    despawnPiece(actor: Coward1);                           // @540,46
+    end;
+}
+
+encounter event_11 "Coward 2" on tileEntered(round: 1, tiles: [[2, 38]]) { // @44,46
+
+    popup {                                                 // @288.800018,46.4
+        page(text: "You spot another hidden lever. You pull it, and again hear the echo of a grinding sound.");
+    }
+    despawnPiece(actor: Coward2);                           // @536.800049,46.4
+    spawnInteractable(piece: Chest, at: [2, 21], facing: fixed, rotation: 0, interaction: interaction10); // @784.800049,46.4
+    end;
+}
+
+encounter interaction10 on interact() {                     // @44,46
+
+    popup {                                                 // @279.999969,55.0412979
+        page(text: "You found an iron key.");
+    }
+    flags(set: [flag_158]);                                 // @528,55.0412979
+    playPieceAnimation(timeline: PTL_SpellNonProjectile, actor: InteractedPiece); // @784.7999,52.24131
+    wait(seconds: 0.2);                                     // @1020.65015,54.0482635
+    despawnPiece(actor: InteractedPiece, vfx: VFXD_Impact_SmokeBomb); // @1256.637,50.4
+    end;
+}
+
+encounter interaction11 on interact() {                     // @44,46
+
+    block1: {
+        popup {                                             // @288.000061,42.21669
+            page(text: "This mighty door is unlocked with an iron key.");
+            option(text: "Listen at the door.", check: ability, ability: Wisdom, dc: 10, requires: card, cards: [Stealth], cardCheck: All, cardPresence: Present, cardOwner: Hero, showWhenLocked: false) {
+                goto _popup1;
+            } else {
+                goto _popup1;
+            }
+            option(text: "Pick the lock.", check: ability, ability: Dexterity, dc: 19, requires: card, cards: [Stealth], cardCheck: All, cardPresence: Present, cardOwner: Hero, showWhenLocked: false) {
+                if flags(flags: [flag_159]) {               // @536,42.21669
+                    popup {                                 // @541.020752,-142.4
+                        page(text: "Unfortunately, you failed the first attempt. You don't get another try. You'll need to use an iron key to get through here.");
+                    }
+                    goto block1;
+                }
+                popup {                                     // @784.7882,-4.68516541
+                    page(text: "You picked the lock!");
+                }
+                despawnPiece(actor: InteractedPiece, vfx: VFXD_GustOfWind); // @1042,22.21669
+                openDoor(at: [21, 16]);                     // @1290,22.21669
+                end;
+            } else {
+                flags(set: [flag_159]);                     // @535.410645,179.400711
+                popup {                                     // @783.410645,184.21669
+                    page(text: "No good. You'll need to ues an iron key.");
+                }
+                goto block1;
+            }
+            option(text: "Use an iron key.", requires: flags, flags: [flag_46, flag_148, flag_149, flag_154, flag_155], flagCheck: Any, flagState: Set, showWhenLocked: false) {
+                despawnPiece(actor: InteractedPiece, vfx: VFXD_GustOfWind); // @1047.41968,380.186523
+                openDoor(at: [21, 16]);                     // @1295.41968,380.186523
+                triggerEncounter(target: event_7);          // @1543.41968,380.186523
+                end;
+            }
+            option(text: "Leave it.") {
+                end;
+            }
+        }
+    }
+
+    _popup1: {
+        popup {                                             // @288.000061,-140.983337
+            page(text: "It's quiet.");
+        }
+        goto block1;
+    }
+}
+
+encounter interaction12 on interact() {                     // @44,46
+
+    openDoor(at: [26, 4]);                                  // @292,46
+    if piecesOnBoard(piece: piece_42, comparison: MoreThan, count: 0) { // @540,46
+        closeDoor(at: [26, 4]);                             // @788,46
+        end;
+    }
+    despawnPiece(actor: StrengthDoor, vfx: VFXD_GustOfWind); // @790.034,196.895752
+    end;
+}
+
+encounter event_12 "Maintenance (Every Turn)" on repeatingRound(round: 1, every: 1) { // @44,46
+
+    if piecesOnBoard(piece: piece_42, comparison: Exactly, count: 0) { // @292,46
+        despawnPiece(actor: StrengthDoor);                  // @540,46
+        end;
+    }
+    end;
+}
+
+encounter event_13 "Wizard Eye Ambush" on tileEntered(round: 1, tiles: [[32, 21], [32, 22], [31, 23], [31, 24], [31, 22], [31, 21], [32, 23], [32, 25], [32, 24], [31, 25], [30, 25], [30, 26], [31, 26], [32, 26], [33, 26], [33, 25]]) { // @44,46
+
+    openDoor(at: [34, 19]);                                 // @292,46
+    end;
+}
+
+encounter event_14 "Skeleton Ambush 1" on tileEntered(round: 1, tiles: [[19, 28], [19, 29], [18, 29], [18, 28], [17, 28], [17, 29], [16, 29], [16, 28], [15, 28], [15, 29]]) { // @44,46
+
+    spawnPiece {                                            // @292,46
+        spawn(piece: piece_52, at: [26, 25], facing: fixed, rotation: 225);
+        spawn(piece: piece_52, at: [26, 26], facing: fixed, rotation: 225);
+        spawn(piece: piece_52, at: [27, 25], facing: fixed, rotation: 225);
+        spawn(piece: piece_52, at: [27, 26], facing: fixed, rotation: 270);
+    }
+    end;
+}
+
+encounter event_15 "Skeleton Ambush 2" on tileEntered(round: 1, tiles: [[19, 30], [18, 30], [17, 30], [16, 30], [15, 30]]) { // @44,46
+
+    spawnPiece {                                            // @292,46
+        spawn(piece: piece_52, at: [24, 25], facing: fixed, rotation: 315);
+        spawn(piece: piece_52, at: [24, 26], facing: fixed, rotation: 315);
+    }
+    end;
+}
+
+encounter interaction13 on interact() {                     // @44,46
+
+    popup {                                                 // @290.400024,48.0000076
+        page(text: "There is a single potion of strength.");
+        option(text: "Take it.") {
+            giveCard(cards: [PotionOfStrength]);            // @538.4,48.0000076
+            playPieceAnimation(timeline: PTL_SpellNonProjectile, actor: InteractedPiece); // @786.4,48.0000076
+            wait(seconds: 0.2);                             // @1034.40015,48.0000076
+            despawnPiece(actor: InteractedPiece, vfx: VFXD_SmokeBomb_Impact_Small); // @1282.40015,48.0000076
+            end;
+        }
+        option(text: "Leave it.") {
+            end;
+        }
+    }
+}
+
+encounter interaction14 on interact() {                     // @44,46
+
+    popup {                                                 // @296.8,48.7999954
+        page(text: "There is a single potion of speed.");
+        option(text: "Take it.") {
+            giveCard(cards: [PotionOfSpeed]);               // @544.8,48.7999954
+            playPieceAnimation(timeline: PTL_SpellNonProjectile, actor: InteractedPiece); // @792.8,48.7999954
+            wait(seconds: 0.2);                             // @1040.8,48.7999954
+            despawnPiece(actor: InteractedPiece, vfx: VFXD_SmokeBomb_Impact_Small); // @1288.8,48.7999954
+            end;
+        }
+        option(text: "Leave it.") {
+            end;
+        }
+    }
+}
+
+encounter interaction15 on interact() {                     // @44,46
+
+    popup {                                                 // @297.600037,49.6
+        page(text: "There is a single potion of magic.");
+        option(text: "Take it.") {
+            giveCard(cards: [PotionOfMagic]);               // @545.600037,49.6
+            playPieceAnimation(timeline: PTL_SpellNonProjectile, actor: InteractedPiece); // @793.600037,49.6
+            wait(seconds: 0.2);                             // @1041.6001,49.6
+            despawnPiece(actor: InteractedPiece, vfx: VFXD_SmokeBomb_Impact_Small); // @1289.6001,49.6
+            end;
+        }
+        option(text: "Leave it.") {
+            end;
+        }
+    }
+}
+
+encounter interaction16 on interact() {                     // @44,46
+
+    block1: {
+        popup {                                             // @285.600037,42.2166748
+            page(text: "This mighty door is unlocked with an iron key.");
+            option(text: "Listen at the door.", check: ability, ability: Wisdom, dc: 10, requires: card, cards: [Stealth], cardCheck: All, cardPresence: Present, cardOwner: Hero, showWhenLocked: false) {
+                goto _popup1;
+            } else {
+                goto _popup1;
+            }
+            option(text: "Pick the lock.", check: ability, ability: Dexterity, dc: 19, requires: card, cards: [Stealth], cardCheck: All, cardPresence: Present, cardOwner: Hero, showWhenLocked: false) {
+                if flags(flags: [flag_160]) {               // @533.600037,42.2166748
+                    popup {                                 // @538.6208,-142.4
+                        page(text: "Unfortunately, you failed the first attempt. You don't get another try. You'll need to use an iron key to get through here.");
+                    }
+                    goto block1;
+                }
+                popup {                                     // @782.388245,-4.68518066
+                    page(text: "You picked the lock!");
+                }
+                despawnPiece(actor: InteractedPiece, vfx: VFXD_GustOfWind); // @1039.6001,22.2166748
+                openDoor(at: [26, 16]);                     // @1287.6001,22.2166748
+                end;
+            } else {
+                flags(set: [flag_160]);                     // @533.0107,179.4007
+                popup {                                     // @781.0107,184.216675
+                    page(text: "No good. You'll need to ues an iron key.");
+                }
+                goto block1;
+            }
+            option(text: "Use an iron key.", requires: flags, flags: [flag_46, flag_148, flag_149, flag_154, flag_155], flagCheck: Any, flagState: Set, showWhenLocked: false) {
+                despawnPiece(actor: InteractedPiece, vfx: VFXD_GustOfWind); // @1045.01978,380.186523
+                openDoor(at: [26, 16]);                     // @1293.01978,380.186523
+                triggerEncounter(target: event_7);          // @1541.01978,380.186523
+                end;
+            }
+            option(text: "Leave it.") {
+                end;
+            }
+        }
+    }
+
+    _popup1: {
+        popup {                                             // @285.600037,-140.983337
+            page(text: "It's quiet.");
+        }
+        goto block1;
+    }
+}
+
+encounter interaction17 on interact() {                     // @44,46
+
+    block1: {
+        popup {                                             // @289.600037,46.21669
+            page(text: "This mighty door is unlocked with an iron key.");
+            option(text: "Listen at the door.", check: ability, ability: Wisdom, dc: 10, requires: card, cards: [Stealth], cardCheck: All, cardPresence: Present, cardOwner: Hero, showWhenLocked: false) {
+                goto _popup11;
+            } else {
+                goto _popup11;
+            }
+            option(text: "Pick the lock.", check: ability, ability: Dexterity, dc: 19, requires: card, cards: [Stealth], cardCheck: All, cardPresence: Present, cardOwner: Hero, showWhenLocked: false) {
+                if flags(flags: [flag_161]) {               // @537.6,46.21669
+                    popup {                                 // @542.6207,-138.4
+                        page(text: "Unfortunately, you failed the first attempt. You don't get another try. You'll need to use an iron key to get through here.");
+                    }
+                    goto block1;
+                }
+                popup {                                     // @786.3882,-0.6851654
+                    page(text: "You picked the lock!");
+                }
+                despawnPiece(actor: InteractedPiece, vfx: VFXD_GustOfWind); // @1043.59985,26.21669
+                openDoor(at: [29, 22]);                     // @1291.59985,26.21669
+                end;
+            } else {
+                flags(set: [flag_161]);                     // @537.0106,183.4007
+                popup {                                     // @785.0106,188.216675
+                    page(text: "No good. You'll need to ues an iron key.");
+                }
+                goto block1;
+            }
+            option(text: "Use an iron key.", requires: flags, flags: [flag_46, flag_148, flag_149, flag_154, flag_155], flagCheck: Any, flagState: Set, showWhenLocked: false) {
+                despawnPiece(actor: InteractedPiece, vfx: VFXD_GustOfWind); // @1049.01953,384.186523
+                openDoor(at: [29, 22]);                     // @1297.01953,384.186523
+                triggerEncounter(target: event_7);          // @1545.01953,384.186523
+                end;
+            }
+            option(text: "Leave it.") {
+                end;
+            }
+        }
+    }
+
+    _popup11: {
+        popup {                                             // @289.600037,-136.983337
+            page(text: "It's quiet.");
+        }
+        goto block1;
+    }
+}
+
+encounter interaction18 on interact() {                     // @44,46
+
+    flags(set: [flag_163]);                                 // @292,46
+    removeStatusEffects(effects: [DeflectSpell, Sanctuary], actors: [HeroMain, HeroSubA, HeroSubB, HeroSubC]); // @540,46
+    goToNextStep();                                         // @788,46
+    end;
+}

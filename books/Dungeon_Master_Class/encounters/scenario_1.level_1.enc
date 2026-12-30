@@ -1,0 +1,178 @@
+encounter event_1 "Arrive" on startRound(round: 1) {        // @-232.000031,179.6
+
+    parallel {                                              // @-12.7999878,179.59996
+        lane {
+            applyStatusEffects(effects: [Petrified], actors: [Statue1], duration: indefinite); // @150.8477,463.4002
+        }
+        lane {
+            applyStatusEffects(effects: [Petrified], actors: [Statue2], duration: indefinite); // @164.033234,477.150757
+            applyStatusEffects(effects: [Petrified], actors: [Statue3], duration: indefinite); // @177.999908,492.799927
+            applyStatusEffects(effects: [Petrified], actors: [Statue4], duration: indefinite); // @197.999878,507.199951
+            applyStatusEffects(effects: [Petrified], actors: [Statue5], duration: indefinite); // @215.59993,529.6
+            applyStatusEffects(effects: [Petrified], actors: [Statue6], duration: indefinite); // @230.7999,547.999939
+            applyStatusEffects(effects: [Petrified], actors: [Statue9], duration: indefinite); // @252.79364,575.070557
+            applyStatusEffects(effects: [Petrified], actors: [Statue8], duration: indefinite); // @270.799927,603.199951
+            applyStatusEffects(effects: [Petrified], actors: [Statue9], duration: indefinite); // @289.199921,623.199951
+            setPiecePose(actor: Statue1, pose: Special);    // @153.880371,760.399963
+            setPiecePose(actor: Statue4, pose: Downed);     // @183.599823,788.000061
+        }
+        lane {
+            playVfx(vfx: VFXD_BlackIceAura_Loop, at: tile, tile: [23, 13]); // @249.922455,318.5973
+        }
+    }
+    if flags(flags: [flag_38]) {                            // @307.380127,180.926147
+        if flags(flags: [flag_5, flag_6, flag_7, flag_8, flag_9, flag_10, flag_11, flag_12, flag_13]) { // @313.5998,1236.3999
+            popup {                                         // @561.5998,1287.77173
+                page(text: "There are no more souls here to save.");
+                option(text: "Proceed to level 2.") {
+                    goto _goToNextStep19;
+                }
+                option(text: "Stay here.") {
+                    end;
+                }
+            }
+        }
+        popup {                                             // @562.999939,1497.77173
+            page(text: "There are still souls here to save.");
+            option(text: "Proceed to level 2.") {
+                goto _goToNextStep19;
+            }
+            option(text: "Stay here.") {
+                end;
+            }
+        }
+    }
+    spawnInteractable(id: Pantun, piece: piece_3, at: [20, 38], facing: fixed, rotation: 180, vfx: ""); // @556.3317,263.771729
+    popup {                                                 // @563.550964,410.1448
+        page(text: "Wait! In Kelemvor's name, I say wait!", speaker: Pantun);
+    }
+    movePieces {                                            // @567.2005,613.948
+        move(actorId: Pantun, at: [[21, 35]]);
+    }
+    popup(vote: party) {                                    // @565.645752,750.6068
+        page(text: "A frightening figure shuffles up behind you, head bowed and hands raised to look harmless—though the skulls at his belt ruin the effect.\n\nEach step takes more effort than the last, until he halts at the bottom of the steps.");
+        page(text: "I am a humble servant of Jergal. I count the dead and enter their names in the Scroll of the End so they may pass beyond. This cursed place holds its dead fast and bars me at the door. Will you hear my plea?", speaker: Pantun);
+        option(text: "Stop and listen.") {
+            flags(set: [flag_3]);                           // @625.829041,1033.60449
+            popup {                                         // @850.3369,939.094666
+                page(text: "He lifts his head and recounts the names and stories of 24 people who all ended here. The skulls at his belt clack like chattering teeth as he digs through his satchel. Finally, he pulls out a bundle of vellum strips in a white-gloved hand.");
+                page(text: "Take up my task. Find them all. Then lay a strip across each corpse's head and speak their name. This wakes the soul, draws it to you, and tethers it here.\n\nYou'll know it took when the script appears. That is the true name, which I must add to the Scroll of the End. Bring them back to me, completed.", speaker: Pantun);
+                option(text: "Agree.") {
+                    goto _flags20;
+                }
+                option(text: "Ask for payment.") {
+                    popup {                                 // @1054.62012,1081.09473
+                        page(text: "I do not deal in coinage or riches. Would a spell to hide you from the undead be acceptable?", speaker: Pantun);
+                        option(text: "Fine.") {
+                            playPieceAnimation(timeline: PTL_SpellNonProjectile, actor: Pantun); // @1328.10559,1133.09473
+                            applyStatusEffects(effects: [Sanctuary], actors: [HeroMain, HeroSubA, HeroSubB, HeroSubC], duration: rounds, rounds: 9); // @1574.32532,1133.09473
+                            goto _flags20;
+                        }
+                        option(text: "Forget it.") {
+                            goto _popup34;
+                        }
+                    }
+                }
+                option(text: "Refuse.") {
+                    goto _popup34;
+                }
+            }
+        }
+        option(text: "Ignore him and move on.") {
+            goto _popup34;
+        }
+    }
+
+    _goToNextStep19: {
+        goToNextStep();                                     // @945.1953,1526.19775
+        end;
+    }
+
+    _flags20: {
+        flags(set: [flag_2]);                               // @1183.88245,939.094666
+        popup {                                             // @1439.36047,939.094666
+            page(text: "May the Lord of the Dead find you some other day.", speaker: Pantun);
+        }
+        popup {                                             // @1702.01135,939.094666
+            page(text: "There are 24 petrified bodies ahead.\n\nTo free them, you must interact by clicking the [...] speech bubble, and guessing their name.");
+            option(text: "Got it.") {
+                end;
+            }
+        }
+    }
+
+    _popup34: {
+        popup {                                             // @1055.223,1291.09473
+            page(text: "Every soul in there is a loose thread, and you're stepping right over the spool!", speaker: Pantun);
+        }
+        flags(set: [flag_1]);                               // @1292.66052,1275.09473
+        end;
+    }
+
+    _comment30: {
+        comment(text: Poses);                               // @-93.81631,766.4299
+        end;
+    }
+
+    _comment31: {
+        comment(text: Petrification);                       // @-93.81633,497.584656
+        end;
+    }
+}
+
+encounter event_2 "Pantun Insults the Party" on repeatingRound(round: 2, every: 2) { // @44,46
+
+    if flags(flags: [flag_1]) {                             // @46.7586823,180.727264
+        if flags(flags: [flag_2]) goto end;                 // @48.2267151,309.211548
+        if random() {                                       // @292,46
+            if random() {                                   // @532.800049,-32.4000244
+                cutsceneDialogue {                          // @766.5785,-231.5004
+                    page(text: "I have seen damp books with firmer spines than the lot of you!", speaker: Pantun);
+                }
+                end;
+            }
+            cutsceneDialogue {                              // @780.800049,-32.4000244
+                page(text: "Look at you—all sword, no ink, and not a single clean line of succession!", speaker: Pantun);
+            }
+            end;
+        }
+        if random() {                                       // @535.2,120.800018
+            cutsceneDialogue {                              // @783.2,161.599976
+                page(text: "May your biographers spell every name wrong and argue over which one died first!", speaker: Pantun);
+            }
+            end;
+        }
+        cutsceneDialogue {                                  // @767.0711,362.564758
+            page(text: "Fine! Leave them stuck in the dark. Wouldn't want to inconvenience your lunch!", speaker: Pantun);
+        }
+        end;
+    }
+    end;
+}
+
+encounter event_4 "Skeleton Party 1" on tileEntered(round: 1, tiles: [[23, 19], [22, 20], [21, 20], [20, 21], [20, 22], [21, 22], [21, 21], [22, 21], [22, 19], [20, 20], [23, 20], [19, 21], [19, 20], [19, 22], [19, 23], [21, 23], [23, 18], [24, 18], [24, 19], [24, 17], [25, 17], [25, 18], [25, 19]], marker: None) { // @44,46
+
+    spawnPiece(vfx: VFXD_Impact_SpawnRats_Single) {         // @292,46
+        spawn(piece: SkeletonMage, at: [30, 12], facing: fixed, rotation: 315);
+        spawn(piece: SkeletonArcher, at: [31, 12], facing: fixed, rotation: 315);
+        spawn(piece: SkeletonArcher, at: [30, 11], facing: fixed, rotation: 315);
+    }
+    end;
+}
+
+encounter event_5 "Skeleton Party 2" on tileEntered(round: 1, tiles: [[10, 16], [12, 14], [13, 14], [15, 13], [16, 13], [16, 14], [15, 14], [14, 14], [14, 13], [15, 12], [16, 12], [16, 11], [16, 10], [13, 15], [12, 15], [14, 15], [17, 12], [17, 11], [17, 10], [18, 11]]) { // @44,46
+
+    spawnPiece {                                            // @292,46
+        spawn(piece: SkeletonMage, at: [19, 7], facing: fixed, rotation: 0);
+        spawn(piece: SkeletonFighter, at: [18, 8], facing: fixed, rotation: 0);
+        spawn(piece: SkeletonFighter, at: [20, 8], facing: fixed, rotation: 0);
+    }
+    end;
+}
+
+encounter interaction1 on interact() {                      // @44,46
+
+    flags(set: [flag_38]);                                  // @292,46
+    goToNextStep();                                         // @540,46
+    end;
+}

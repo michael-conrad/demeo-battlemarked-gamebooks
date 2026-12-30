@@ -1,0 +1,464 @@
+encounter event_1 "Arrive" on startRound(round: 1) {        // @32.00003,44.00003
+
+    spawnTileEffect(tileEffect: SecretTwinkle_HiddenInFoW) { // @528.4001,51.8399353
+        tile(at: [26, 9]);
+        tile(at: [26, 13]);
+        tile(at: [7, 31]);
+    }
+    popup {                                                 // @780.773438,57.06894
+        page(text: "An inscription at the bottom of the stairs reads:\n\n\"Prepare to meet your doom\"");
+    }
+    applyStatusEffects(effects: [Petrified], actors: [Statue24], duration: indefinite); // @1033.76135,53.48285
+    setPiecePose(actor: Statue24, pose: Special);           // @1036.926,184.384857
+    end;
+
+    _comment1: {
+        comment(text: "Glimmer on levers (never stops)");   // @528.3222,-116.123344
+        end;
+    }
+
+    _comment2: {
+        comment(text: "Puzzle start");                      // @274.735077,-109.266029
+        end;
+    }
+
+    _comment3: {
+        comment(text: "All single-use glimmers");           // @528.3205,338.3724
+        end;
+    }
+
+    _comment4: {
+        comment(text: "Petrify lost souls");                // @1031.24426,-114.000061
+        end;
+    }
+
+    _comment6: {
+        comment(text: "Opening dialogue");                  // @781.095459,-111.442635
+        end;
+    }
+}
+
+encounter event_2 "Rock Pile 1" on tileEntered(round: 1, tiles: [[36, 12], [36, 11], [37, 11], [35, 12], [35, 11], [35, 10], [36, 10], [35, 9], [35, 8], [36, 8], [37, 8], [34, 8], [36, 9], [36, 7], [37, 7], [33, 8], [33, 7], [34, 7], [35, 7]]) { // @44,46
+
+    if random(chancePercent: 33) {                          // @285.600037,48
+        despawnPiece(actor: RockPile1a);                    // @533.600037,48
+        spawnPiece {                                        // @781.600037,48
+            spawn(piece: piece_29, at: [37, 11], facing: fixed, rotation: 180);
+        }
+        end;
+    }
+    if random() {                                           // @290.4001,183.200012
+        despawnPiece(actor: RockPile1b);                    // @534.399963,190.799988
+        spawnPiece {                                        // @784,190
+            spawn(piece: piece_29, at: [36, 9], facing: fixed, rotation: 315);
+        }
+        end;
+    }
+    despawnPiece(actor: RockPile1c);                        // @535.2001,332.4
+    spawnPiece {                                            // @785.600037,332
+        spawn(piece: piece_29, at: [37, 7], facing: fixed, rotation: 45);
+    }
+    end;
+}
+
+encounter event_3 "Rock Pile 2" on tileEntered(round: 1, tiles: [[33, 12], [33, 11], [33, 10], [32, 10], [32, 11], [32, 12], [31, 12], [31, 11], [30, 11], [30, 12], [29, 12], [29, 11]]) { // @44,46
+
+    if random(chancePercent: 33) {                          // @298.400024,44.0000076
+        despawnPiece(actor: RockPile2a);                    // @546.4,44.0000076
+        spawnPiece {                                        // @794.4,44.0000076
+            spawn(piece: piece_29, at: [32, 10], facing: fixed, rotation: 180);
+        }
+        end;
+    }
+    if random() {                                           // @303.200073,179.200012
+        despawnPiece(actor: RockPile2b);                    // @547.199951,186.799988
+        spawnPiece {                                        // @796.8,186
+            spawn(piece: piece_29, at: [33, 10], facing: fixed, rotation: 315);
+        }
+        end;
+    }
+    despawnPiece(actor: RockPile2c);                        // @548.000061,328.4
+    spawnPiece {                                            // @798.4,328
+        spawn(piece: piece_29, at: [33, 11], facing: fixed, rotation: 45);
+    }
+    end;
+}
+
+encounter interaction1 on interact() {                      // @44,46
+
+    popup {                                                 // @304.800018,47.60002
+        page(text: "The door is jammed shut. You'll have to force it open.");
+        option(text: "Smash the door.", check: ability, ability: Strength, dc: 12) {
+            goto _despawnPiece1;
+        } else {
+            end;
+        }
+        option(text: "Call on a big friend to remove the bear-ier.", requires: card, cards: [WildShape, Swipe], cardCheck: Any, cardPresence: Present, cardOwner: Party, showWhenLocked: false) {
+            goto _despawnPiece1;
+        }
+        option(text: "Leave.") {
+            end;
+        }
+    }
+
+    _despawnPiece1: {
+        despawnPiece(actor: InteractedPiece, vfx: VFXD_MeleeImpact_Swipe); // @552.800049,47.60002
+        openDoor(at: [27, 3]);                              // @800.800049,47.60002
+        movePieces {                                        // @1048.8,47.60002
+            move(actorId: InteractingPiece, at: [[26, 4]]);
+        }
+        popup {                                             // @1296.8,47.60002
+            page(text: "The doors heave open onto the precipice of a massive fissure. Across it, you see another structure built into the earth.");
+        }
+        spawnPiece {                                        // @1544.8,47.60002
+            spawn(id: AmbushTrolin1, piece: piece_30, at: [26, 14], facing: fixed, rotation: 90);
+            spawn(id: AmbushTrolin2, piece: piece_30, at: [27, 14], facing: fixed, rotation: 315);
+            spawn(id: AmbushTrolin3, piece: piece_30, at: [27, 15], facing: fixed, rotation: 135);
+        }
+        movePieces(teleport: true) {                        // @1548,187.600021
+            move(actorId: AmbushTrolin1, at: [[24, 6]]);
+        }
+        faceEachOther(mode: customActors, actorA: InteractingPiece, actorB: AmbushTrolin1); // @1546.3999,329.599976
+        playPieceAnimation(timeline: PTL_ActSurprised, actor: InteractingPiece); // @1777.6001,50.7999878
+        movePieces(teleport: true) {                        // @1782.39978,191.999969
+            move(actorId: AmbushTrolin2, at: [[25, 7]]);
+            move(actorId: AmbushTrolin3, at: [[24, 6]]);
+        }
+        end;
+    }
+}
+
+encounter interaction2 on interact() {                      // @44,46
+
+    popup {                                                 // @286.4,45.59999
+        page(text: "Do you want to head back to the surface? You'll be able to skip levels you have completed when you return.");
+        option(text: "Retreat to map.") {
+            goToWorldMap();                                 // @534.4,45.59999
+            end;
+        }
+        option(text: "Stay here.") {
+            end;
+        }
+    }
+}
+
+encounter interaction3 on interact() {                      // @44,46
+
+    popup {                                                 // @292,46
+        page(text: "It's a narrow bridge, but it looks safe enough to cross.");
+        option(text: "Cross it.") {
+            applyStatusEffects(effects: [Confused], actors: [CrazyWorm1, CrazyWorm2], duration: indefinite); // @537.600037,46.3999939
+            movePieces(teleport: true) {                    // @540.800049,194.000015
+                move(actorId: InteractingPiece, at: [[26, 14]]);
+            }
+            end;
+        }
+        option(text: "Leave it.") {
+            end;
+        }
+    }
+}
+
+encounter interaction4 on interact() {                      // @44,46
+
+    movePieces(teleport: true) {                            // @535.2,46.40001
+        move(actorId: InteractingPiece, at: [[25, 8]]);
+    }
+    end;
+}
+
+encounter event_4 "Key 3 Gold 1" on tileEntered(round: 1, tiles: [[37, 15]]) { // @44,46
+
+    popup {                                                 // @292,46
+        page(text: "The corpse had a gold key. You pocket it.");
+    }
+    applyStatusEffects(effects: [QuestKeyHolder], actors: [HeroMain]); // @540,46
+    flags(set: [flag_116]);                                 // @788,46
+    end;
+}
+
+encounter event_5 "Bridge Ambush" on tileEntered(round: 1, tiles: [[37, 32], [37, 31], [37, 30], [36, 33], [35, 33], [34, 33], [33, 33], [32, 33]]) { // @44,46
+
+    spawnPiece {                                            // @292,46
+        spawn(piece: SkeletonFighter, at: [37, 33], facing: fixed, rotation: 90);
+        spawn(piece: SkeletonFighter, at: [31, 33], facing: fixed, rotation: 90);
+        spawn(piece: SkeletonFighter, at: [34, 33], facing: fixed, rotation: 90);
+        spawn(piece: SkeletonFighter, at: [37, 30], facing: fixed, rotation: 135);
+    }
+    end;
+}
+
+encounter interaction5 on interact() {                      // @44,46
+
+    popup {                                                 // @297.085,44.3458862
+        page(text: "Written on the cauldron is:\n\n\"Shortcut - 1 gold\"");
+        option(text: "Toss in a coin.", requires: gold, gold: 1, goldComparison: EqualOrGreaterThan, goldOwner: Hero, showWhenLocked: true) {
+            movePieces(teleport: true) {                    // @541.164856,44.98298
+                move(actorId: InteractingPiece, at: [[9, 3]]);
+            }
+            end;
+        }
+        option(text: "Leave it.") {
+            end;
+        }
+    }
+}
+
+encounter interaction6 on interact() {                      // @44,46
+
+    popup {                                                 // @296.799957,45.59999
+        page(text: "Written on the cauldron is:\n\n\"Shortcut - 1 gold\"");
+        option(text: "Toss in a coin.", requires: gold, gold: 1, goldComparison: EqualOrGreaterThan, goldOwner: Hero, showWhenLocked: true) {
+            movePieces(teleport: true) {                    // @550.4,46
+                move(actorId: InteractingPiece, at: [[23, 38]]);
+            }
+            end;
+        }
+        option(text: "Leave it.") {
+            end;
+        }
+    }
+}
+
+encounter event_6 "Statue Ambush" on tileEntered(round: 1, tiles: [[14, 26], [14, 25], [15, 25], [15, 24], [15, 23], [16, 23], [17, 23], [16, 24], [14, 24], [14, 23], [14, 22], [13, 22], [13, 23], [16, 25], [17, 24], [17, 25], [17, 26]]) { // @44,46
+
+    spawnPiece(vfx: VFXD_Impact_FallOnFloor) {              // @292,46
+        spawn(piece: piece_37, at: [22, 23], facing: fixed, rotation: 270);
+    }
+    end;
+}
+
+encounter event_7 "Far Side Ambush" on tileEntered(round: 1, tiles: [[19, 20], [20, 20], [21, 20], [21, 19], [20, 19], [19, 19], [18, 19], [17, 19], [16, 18], [17, 18], [18, 18], [19, 18], [20, 18], [21, 18], [15, 18], [16, 17], [17, 17], [18, 17], [19, 17], [20, 17], [19, 21], [20, 21], [21, 21], [22, 21]]) { // @44,46
+
+    spawnPiece(vfx: VFXD_Impact_FallOnFloor) {              // @292,46
+        spawn(piece: piece_37, at: [23, 31], facing: fixed, rotation: 45);
+        spawn(piece: piece_37, at: [17, 11], facing: fixed, rotation: 270);
+    }
+    end;
+}
+
+encounter event_8 "Door Ambush" on tileEntered(round: 1, tiles: [[9, 15], [9, 16]]) { // @44,46
+
+    spawnPiece(vfx: VFXD_Impact_FallOnFloor) {              // @292,46
+        spawn(piece: piece_37, at: [4, 11], facing: fixed, rotation: 90);
+        spawn(id: CrazyTrolin, piece: piece_42, at: [5, 17], facing: fixed, rotation: 45);
+    }
+    applyStatusEffects(effects: [Confused], actors: [CrazyWorm3, CrazyTrolin]); // @540,46
+    end;
+}
+
+encounter event_9 "Hall Ambush" on tileEntered(round: 1, tiles: [[7, 15], [6, 15], [6, 16], [7, 16], [7, 17], [6, 17], [5, 17], [5, 16], [5, 15], [4, 15], [4, 16], [4, 17], [4, 18], [5, 18], [6, 18], [7, 18]]) { // @44,46
+
+    spawnPiece(vfx: VFXD_Impact_FallOnFloor) {              // @292,46
+        spawn(id: "", piece: piece_37, at: [13, 11], facing: fixed, rotation: 270);
+        spawn(piece: piece_16, at: [2, 23], facing: fixed, rotation: 0);
+        spawn(piece: piece_16, at: [3, 22], facing: fixed, rotation: 270);
+    }
+    end;
+}
+
+encounter event_10 "Screamer Ambush" on tileEntered(round: 1, tiles: [[2, 27], [3, 27], [4, 27], [4, 26], [3, 26], [5, 26], [5, 27]]) { // @44,46
+
+    spawnPiece(vfx: VFXD_Thunderwave) {                     // @292,46
+        spawn(piece: piece_16, at: [2, 24], facing: fixed, rotation: 90);
+        spawn(piece: piece_16, at: [4, 24], facing: fixed, rotation: 135);
+    }
+    end;
+}
+
+encounter event_11 "Rock Pile 3" on tileEntered(round: 1, tiles: [[7, 31], [8, 31], [8, 32], [9, 31], [10, 32], [10, 33], [10, 31], [10, 30], [9, 32], [7, 32], [10, 29], [11, 29], [11, 30], [11, 31], [11, 33], [11, 32], [11, 34], [10, 34]]) { // @44,46
+
+    if random(chancePercent: 33) {                          // @290.399933,44.7999725
+        despawnPiece(actor: RockPile3a);                    // @538.399963,44.7999725
+        spawnPiece {                                        // @786.399963,44.7999725
+            spawn(piece: piece_29, at: [10, 30], facing: fixed, rotation: 180);
+        }
+        end;
+    }
+    if random() {                                           // @295.199982,179.999985
+        despawnPiece(actor: RockPile3b);                    // @539.1999,187.59996
+        spawnPiece {                                        // @788.799866,186.799973
+            spawn(piece: piece_29, at: [9, 32], facing: fixed, rotation: 315);
+        }
+        end;
+    }
+    despawnPiece(actor: RockPile3c);                        // @539.999939,329.199951
+    spawnPiece {                                            // @790.399963,328.8
+        spawn(piece: piece_29, at: [7, 32], facing: fixed, rotation: 45);
+    }
+    end;
+}
+
+encounter interaction7 on interact() {                      // @44,46
+
+    popup {                                                 // @292,46
+        page(text: "You found a secret button! It opens a secret door to the outside.");
+        option(text: "Go outside.") {
+            movePieces(teleport: true) {                    // @540,46
+                move(actorId: InteractingPiece, at: [[13, 31]]);
+            }
+            end;
+        }
+        option(text: "Ignore it.") {
+            end;
+        }
+    }
+}
+
+encounter interaction8 on interact() {                      // @44,46
+
+    popup {                                                 // @291.999969,45.5999756
+        page(text: "You found a secret button! It opens a secret door into the building.");
+        option(text: "Go inside.") {
+            movePieces(teleport: true) {                    // @540,45.5999756
+                move(actorId: InteractingPiece, at: [[11, 31]]);
+            }
+            end;
+        }
+        option(text: "Ignore it.") {
+            end;
+        }
+    }
+}
+
+encounter event_12 "Prisoner Sign" on tileEntered(round: 1, tiles: [[11, 36], [11, 35], [10, 35], [10, 36], [9, 36], [9, 35]]) { // @44,46
+
+    popup {                                                 // @292,46
+        page(text: "A sign reads:\n\n\"This is my prisoner. Let him suffer.\"");
+    }
+    end;
+}
+
+encounter event_13 "Maintenance (Every Turn)" on repeatingRound(round: 1, every: 1, letterbox: false) { // @44,46
+
+    if piecesOnBoard(piece: piece_42) {                     // @291.199951,184.000031
+        facePieces(actors: [Prisoner], towards: direction, direction: Random); // @541.6,46
+        end;
+    }
+    popup {                                                 // @543.3359,189.776825
+        page(text: "The sign has changed, and now reads:\n\n\"You will regret that.\"");
+    }
+    spawnPiece {                                            // @791.3359,189.776825
+        spawn(piece: piece_30, at: [7, 37], facing: fixed, rotation: 180);
+        spawn(piece: piece_30, at: [6, 37], facing: fixed, rotation: 180);
+        spawn(piece: piece_30, at: [5, 37], facing: fixed, rotation: 270);
+        spawn(piece: piece_30, at: [4, 37], facing: fixed, rotation: 315);
+        spawn(piece: piece_30, at: [7, 34], facing: fixed, rotation: 0);
+        spawn(piece: piece_30, at: [6, 34], facing: fixed, rotation: 270);
+        spawn(piece: piece_30, at: [5, 34], facing: fixed, rotation: 180);
+        spawn(piece: piece_30, at: [4, 34], facing: fixed, rotation: 180);
+        spawn(piece: piece_42, at: [33, 12], facing: fixed, rotation: 90);
+    }
+    end;
+
+    _node1: {
+        comment(text: Prisoner);                            // @293,18.6000061
+        end;
+    }
+}
+
+encounter interaction9 on interact() {                      // @44,46
+
+    popup {                                                 // @292,46
+        page(text: "You found the horn of fear.");
+        option(text: "Take it.") {
+            giveCard(cards: [Fear]);                        // @540,46
+            playPieceAnimation(timeline: PTL_SpellNonProjectile, actor: InteractedPiece); // @788,46
+            wait(seconds: 0.2);                             // @1036,46
+            despawnPiece(actor: InteractedPiece, vfx: VFXD_SmokeBomb_Impact_Small); // @1284,46
+            end;
+        }
+        option(text: "Leave it.") {
+            end;
+        }
+    }
+}
+
+encounter interaction10 on interact() {                     // @44,46
+
+    popup {                                                 // @296.000031,46.3999939
+        page(text: "There is a single potion of magic.");
+        option(text: "Take it.") {
+            giveCard(cards: [PotionOfMagic]);               // @544.000061,46.3999939
+            playPieceAnimation(timeline: PTL_SpellNonProjectile, actor: InteractedPiece); // @792.000061,46.3999939
+            wait(seconds: 0.2);                             // @1040,46.3999939
+            despawnPiece(actor: InteractedPiece, vfx: VFXD_SmokeBomb_Impact_Small); // @1288,46.3999939
+            end;
+        }
+        option(text: "Leave it.") {
+            end;
+        }
+    }
+}
+
+encounter interaction11 on interact() {                     // @44,46
+
+    popup {                                                 // @290.399933,47.19998
+        page(text: "There is a single potion of speed.");
+        option(text: "Take it.") {
+            giveCard(cards: [PotionOfSpeed]);               // @538.399963,47.19998
+            playPieceAnimation(timeline: PTL_SpellNonProjectile, actor: InteractedPiece); // @786.399963,47.19998
+            wait(seconds: 0.2);                             // @1034.3999,47.19998
+            despawnPiece(actor: InteractedPiece, vfx: VFXD_SmokeBomb_Impact_Small); // @1282.3999,47.19998
+            end;
+        }
+        option(text: "Leave it.") {
+            end;
+        }
+    }
+}
+
+encounter interaction12 on interact() {                     // @44,46
+
+    popup {                                                 // @294.4,44
+        page(text: "There is a single potion of strength.");
+        option(text: "Take it.") {
+            giveCard(cards: [PotionOfStrength]);            // @542.4,44
+            playPieceAnimation(timeline: PTL_SpellNonProjectile, actor: InteractedPiece); // @790.4,44
+            wait(seconds: 0.2);                             // @1038.3999,44
+            despawnPiece(actor: InteractedPiece, vfx: VFXD_SmokeBomb_Impact_Small); // @1286.3999,44
+            end;
+        }
+        option(text: "Leave it.") {
+            end;
+        }
+    }
+}
+
+encounter interaction13 on interact() {                     // @44,46
+
+    flags(set: [flag_117]);                                 // @311.600067,42
+    removeStatusEffects(effects: [Dash], actors: [HeroMain, HeroSubA, HeroSubB, HeroSubC]); // @559.6001,44.7999878
+    goToNextStep();                                         // @808.4,45.19998
+    end;
+}
+
+encounter event_14 "Ridge Ambush" on tileEntered(round: 1, tiles: [[21, 27], [21, 28], [22, 28], [21, 29], [21, 30], [20, 30], [22, 31], [21, 31], [20, 31], [19, 31], [23, 28], [22, 27]]) { // @44,46
+
+    spawnPiece {                                            // @292,46
+        spawn(id: RidgeAmbush1, piece: piece_30, at: [19, 25], facing: fixed, rotation: 180);
+        spawn(id: RidgeAmbush2, piece: piece_30, at: [18, 26], facing: fixed, rotation: 315);
+        spawn(id: RidgeAmbush3, piece: piece_30, at: [15, 33], facing: fixed, rotation: 135);
+        spawn(id: RidgeAmbush4, piece: piece_30, at: [16, 34], facing: fixed, rotation: 180);
+    }
+    movePieces(teleport: true) {                            // @540,46
+        move(actorId: RidgeAmbush1, at: [[23, 27]]);
+        move(actorId: RidgeAmbush2, at: [[22, 26]]);
+        move(actorId: RidgeAmbush3, at: [[20, 32]]);
+        move(actorId: RidgeAmbush4, at: [[21, 32]]);
+    }
+    faceEachOther();                                        // @788,46
+    end;
+}
+
+encounter event_15 "Setup" on startRound(round: 1) {        // @44,46
+
+    if flags(flags: [flag_32]) {                            // @299.199982,54.05671
+        popup {                                             // @584.7853,54.29957
+            page(text: "The soul of Hawk grants you edurance.");
+        }
+        applyStatusEffects(effects: [Regenerate], actors: [HeroMain, HeroSubA, HeroSubB, HeroSubC], duration: indefinite); // @844.8511,50.4
+        end;
+    }
+    end;
+}

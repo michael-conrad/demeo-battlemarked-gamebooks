@@ -1,0 +1,61 @@
+encounter piece_7 on interact() {                           // @44,46
+
+    if flags(flags: [flag_2]) {                             // @310.8,44.8000031
+        if flags(flags: [flag_10]) {                        // @558.8,44.8000031
+            cutsceneDialogue {                              // @806.8,44.8000031
+                page(text: "Alex Ander has been saved.");
+            }
+            end;
+        }
+        popup {                                             // @561.5885,194.077637
+            page(text: "The stone remains of a terrified human stand alone on this island in the mists.");
+            option(text: "Perhaps the Doom Scrivner mentioned something useful.", check: ability, ability: Intelligence, dc: 5) {
+                goto _popup5;
+            } else {
+                popup {                                     // @808.3593,432.3991
+                    page(text: "There weren't a lot of stories about cowering. Who was this man?");
+                    option(text: "This must be Alex.") {
+                        goto _popup5;
+                    }
+                    option(text: "This must be Gothmog.") {
+                        goto _popup7;
+                    }
+                    option(text: "This must be Linflas.") {
+                        goto _popup7;
+                    }
+                }
+            }
+            option(text: "Move on.") {
+                end;
+            }
+        }
+    }
+    cutsceneDialogue {                                      // @309.2,182.000015
+        page(text: "The stone remains of a terrified human stand alone on this island in the mists.");
+    }
+    end;
+
+    _popup5: {
+        popup {                                             // @809.2,238.8
+            page(text: "The way he is dressed, and skirting around the battle, you think it must be the rogue Alex Ander.\n\nYou lay the vellum strip atop his head and firmly speak his name.");
+        }
+        popup {                                             // @1043.62256,238.19313
+            page(text: "Lo... Elo... Hello! It's nice to have visitors. Say, you couldn't help me out of here, could you? I can reward you handsomely! Well... not really. \"Can't take it with you\" and all that. But take me with you, and I can still be of use!", speaker: InteractedPiece);
+        }
+        playVfx(vfx: VFXD_Impact_MagicalSecrets_Source, actor: InteractingPiece, anchorTag: Head); // @1304.3999,265.2
+        flags(set: [flag_34]);                              // @1306.7998,410.000061
+        goto _flags12;
+    }
+
+    _popup7: {
+        popup {                                             // @1048.79858,522.2556
+            page(text: "You think you know who he was. You place the strip across his brow and call the name.\n\nThe strip remains blank. It takes a few more tries to hit on the right name.");
+        }
+        goto _flags12;
+    }
+
+    _flags12: {
+        flags(set: [flag_4, flag_10]);                      // @1307.85474,546.6137
+        end;
+    }
+}

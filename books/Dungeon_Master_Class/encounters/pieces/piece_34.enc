@@ -1,0 +1,47 @@
+encounter piece_34 on interact() {                          // @44,46
+
+    if flags(flags: [flag_2]) {                             // @297.599976,47.3217
+        if flags(flags: [flag_25]) {                        // @545.6,47.3217
+            cutsceneDialogue {                              // @793.6,47.3217
+                page(text: "Syra Child Of Nature has been saved.");
+            }
+            end;
+        }
+        popup {                                             // @547.9004,193.75174
+            page(text: "Another lost soul. Whoever this was, she went down swinging, but looks like more of a spellcaster.");
+            option(text: "This must be Chani.", requires: flags, flags: [flag_7], flagCheck: All, flagState: Unset, showWhenLocked: false) {
+                goto _popup6;
+            }
+            option(text: "This must be Mophus.", requires: flags, flags: [flag_13], flagCheck: All, flagState: Unset, showWhenLocked: false) {
+                goto _popup6;
+            }
+            option(text: "This must be Syra.") {
+                popup {                                     // @794.8065,238.328827
+                    page(text: "It's hard to not recognize Daroou, the mute creature from lands unknown who sacrificed himself to save this world.");
+                }
+                popup {                                     // @1044.809,47.19998
+                    page(text: "I'm stuck! Forces that interfere with the natural order are at work here. You must help me to defeat them. You are threatened by it, too!", speaker: InteractedPiece);
+                }
+                playVfx(vfx: VFXD_Impact_MagicalSecrets_Source, actor: InteractingPiece, anchorTag: Head); // @1043.67346,241.461761
+                flags(set: [flag_112]);                     // @1049.33289,387.2316
+                goto _flags10;
+            }
+        }
+    }
+    cutsceneDialogue {                                      // @296,184.521729
+        page(text: "Whoever this was, she went down swinging.");
+    }
+    end;
+
+    _popup6: {
+        popup {                                             // @797.079468,443.827759
+            page(text: "In the end, it turned out to be Syra.");
+        }
+        goto _flags10;
+    }
+
+    _flags10: {
+        flags(set: [flag_4, flag_25]);                      // @1292.81116,534.270752
+        end;
+    }
+}

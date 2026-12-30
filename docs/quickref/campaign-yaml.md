@@ -23,7 +23,8 @@ pieces: [{id: piece_N, displayName, kind: interactable|creature|hero?, preset: c
           portrait, species?, backstory?, customClass?, loot?, defaultInteraction?, npcEncounter?}]
 scenarios: [{id: scenario_N, displayName, description, mapPos {x,y}, markerKind, markerIcon,
              previewImage?, unlockRequirements: [{flags, check: All|Any, negate}],
-             disableScenarioWhenFlagsAreSet?, steps}]
+             disableScenarioWhenFlagsAreSet?, steps}]   # `level:` = LevelDefinition_* or user scene name (wiring under test)
+scenes: [{version, file: levels/<Name>.lvl, sizeX, sizeY}]   # editor-built level inventory (see levels-lvl.md)
 steps: [{id, type: level|shop, displayName, level: LevelDefinition_*,
          enableAiDirector, friendlyArea, spawn {static {heroSpawns, enemies: [{at, piece, rotation, interaction?}}},
          autoSpawns {enabled, enemyList, randomPois?, poiAmounts?}, exitCriterion?, encountersFile}]

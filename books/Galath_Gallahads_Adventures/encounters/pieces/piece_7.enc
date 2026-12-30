@@ -1,0 +1,19 @@
+encounter piece_7 "Barrow, Provisioner" on interact() {     // @0,0
+
+    _counter: {
+        popup {                                             // @120,80
+            page(text: "Barrow slaps the wagon rail.\n\"Barrow's provisions: rations, oil, and the fine art of getting back home alive. Coin first, goods to follow.\"", speaker: InteractedPiece);
+            option(text: "Buy Potion of Strength (75 gold).", requires: gold, gold: 75, goldComparison: EqualOrGreaterThan, goldOwner: Hero, showWhenLocked: true) {
+                removeGold(amount: 75);                     // @180,180
+                giveCard(cards: [PotionOfStrength]);        // @180,220
+                goto _counter;
+            }
+            option(text: "That's all for now.") {
+                popup {                                     // @160,380
+                    page(text: "\"Roads are long,\" Barrow says, tying off a crate. \"Come back heavy-pursed.\"", speaker: InteractedPiece);
+                }
+                end;
+            }
+        }
+    }
+}

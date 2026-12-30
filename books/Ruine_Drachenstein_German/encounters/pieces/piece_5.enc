@@ -1,0 +1,11 @@
+encounter piece_5 on interact() {                           // @44,46
+
+    wait();                                                 // @236,46
+    cutsceneDialogue {                                      // @460,-5
+        page(text: "Ihr sucht DRAGONIS? Dann seit ihr auf dem Richtigen Weg. \nIch habe ihn weiter vorne in der Ruine gesehen. \nFolgt mir, ich zeige euch, wo er haust.\nAber bleibt dicht hinter mi - hier wimmelt es nur so von Gefahren", speaker: InteractedPiece, seconds: 5);
+    }
+    playPieceAnimation(timeline: PTL_ReactSpotDodge, actor: InteractedPiece); // @746,127
+    playVfx(vfx: VFXD_Impact_FireExplosion3x3, actor: InteractedPiece, waitForFinish: true); // @364,255
+    despawnPiece(actor: InteractedPiece, vfx: VFXD_FireBuildupBaseplate); // @728,304
+    end;
+}
