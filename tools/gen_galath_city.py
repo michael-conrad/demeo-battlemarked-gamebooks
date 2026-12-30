@@ -1,20 +1,21 @@
 #!/usr/bin/env python3
 """Generate Galath's Crossing (dev-32) — compact mirror-symmetric town.
 
-Board 32x32 (layout galath_layout L): ring wall with three 2-wide gate gaps,
-four shop compounds each with a 2-wide facade mouth and matching house door.
-Grassy ground (grass on hills/ground is correct); the houses carry TERRAIN
-ROOF-MOUNDS — each mound starts at its wall-top storey height and rises to a
-low plateau crest, painted per shop via groundLayers (stone slate / wood
-planks / stone tiles / mossy stone — corpus-live textures from the PeakRoof
-probe verdicts). One wall kit. Also regenerates the three generated interiors
-(Apothocary is user-authored and left untouched). Prop dressing is parked
-behind ENABLE_PROPS until the live prop names arrive from the editor's
-Assets tabs.
+Board 32x32 (layout galath_layout L): ring wall with three 2-wide gate gaps;
+four shop BUILDINGS fronting the street (the storefronts themselves — no
+compound rings), each with a 2-wide facade mouth aligned to its door marker,
+walls raised to 2 storeys ('1' floors digit on wall cells; temple '2'), and a
+FLAT PLATE ROOF: floors digit on the interior cells hangs plates at the
+wall-top storey (Terrain Probe verdict — plates hover at storey height, never
+from the ground). Paint A/B: apoth + smithy roofs painted via groundLayers
+(does the paint reach storey plates? one boot answers). Ground: grass (grass
+on hills/ground is correct). Storefront doors are parked pending a LIVE
+doorway piece name (Dungeon Doorway2U 01 + Ythryn Door1U 01 both loader-dead).
+Also regenerates the three generated interiors (Apothocary is user-authored
+and left untouched). Prop dressing is parked behind ENABLE_PROPS.
 """
 from pathlib import Path
 import sys
-import uuid
 
 import yaml
 
@@ -120,14 +121,6 @@ def build_city():
     S = STONE
     floors = [["."] * L.G for _ in range(L.G)]
     nc = nr = 2 * L.G + 1
-    terrain = [[".."] * nc for _ in range(nr)]
-    paint = [["."] * nc for _ in range(nr)]
-    DV = "0123456789abcdefghij"
-
-    def put_height(cx, cy, v):
-        """v = 20*storeys (terrain pair: dv(a) storeys + dv(b)/20 fraction)."""
-        assert (v // 20) <= 8, "past the loader storey cap"
-        terrain[cy][cx] = DV[v // 20] + DV[v % 20]
 
     # ring wall with 2-wide gate gaps (avenue mouths + east street mouth);
     # gaps = (x, y) cell pairs from the layout contract's GATE_COLS_ROWS
@@ -136,90 +129,45 @@ def build_city():
     g.vline(0, 1, L.G - 2, *S)
     g.vline(L.G - 1, 1, L.G - 2, *S, gaps=L.GATE_COLS_ROWS["east"])
 
-    # four shop compounds: rings with 2-wide facade mouths (door markers outside)
-    for c in (L.APOTH, L.SCROLL, L.SMITHY, L.TEMPLE):
-        g.rect(c["x0"], c["y0"], c["x1"], c["y1"], *S)
+    # ---- shop buildings: wall rings FRONTING the street with their flat
+    # plate roofs (floors digit on walls = storey height; on interior cells =
+    # hover plates at the wall-top storey). Facade mouths aligned to the door
+    # markers. Paint A/B: apoth + smithy painted (does groundLayers reach
+    # storey plates? — one boot answers), scroll + temple control.
+    layers = []
+    for b in L.BUILDINGS:
+        x0, x1, y0, y1 = b["x0"], b["x1"], b["y0"], b["y1"]
+        rd = b["storeys"]
+        g.rect(x0, y0, x1, y1, "0", "0")            # building walls (kit stone)
+        for yy in range(y0, y1 + 1):
+            for xx in range(x0, x1 + 1):
+                floors[yy][xx] = rd                 # wall storeys = plate level
+        front = y1 if y1 < L.G // 2 else y0         # facade faces the street
+        for x in (b["marker"][0], b["marker"][0] + 1):
+            g.clear(x, front)                       # 2-wide storefront mouth
+            floors[front][x] = "."
+        tex = {"apoth": "stone_ground_moss_aitw",
+               "scroll": "wood_tiling_planks",
+               "smithy": "tiling_stone_01a",
+               "temple": "stone_ground_moss_aitw_mossy_stone"}.get(b["name"])
+        if tex:                                     # paint-reach A/B
+            rows = [["."] * nc for _ in range(nr)]
+            for cy in range(2 * y0, 2 * y1 + 1):
+                for cx in range(2 * x0, 2 * x1 + 1):
+                    rows[cy][cx] = "z"
+            layers.append({"texture": tex, "rows": ["".join(r) for r in rows]})
 
-    # ---- houses inside the yards: wall rings raised to 2 storeys ('1' on wall
-    # cells) with TERRAIN ROOF-MOUNDS — the mound's lowest point sits at the
-    # wall top (never sloping into the yard), rising to a low plateau crest
-    # (+0.5 storey) over the interior. Each roof is painted its own corpus-live
-    # texture via groundLayers (stone slate / wood planks / stone tiles /
-    # mossy stone — PeakRoof probe verdicts). The temple stands a storey taller.
-    # (cx, cy, hx0..hx1, hy0..hy1, wall_storeys, roof texture)
-    houses = [
-        (L.APOTH,  (5, 5, 10, 9),   "1", "stone_ground_moss_aitw"),
-        (L.SCROLL, (21, 5, 26, 9),  "1", "wood_tiling_planks"),
-        (L.SMITHY, (5, 22, 10, 26), "1", "tiling_stone_01a"),
-        (L.TEMPLE, (21, 22, 26, 26), "2", "stone_ground_moss_aitw_mossy_stone"),
-    ]
-    for c, (hx0, hy0, hx1, hy1), rd, roof_tex in houses:
-        g.rect(hx0, hy0, hx1, hy1, rd, "0")         # house walls, raised storeys
-        wall_top = 20 * (int(rd) + 1)               # '1'=2 storeys, '2'=3 storeys
-        crest = wall_top + 10                       # plateau: +0.5 storey
-        # interior corner region — the wall cells' OUTER corners stay at yard
-        # level, so the 0 -> wall-top slope runs UNDER the wall meshes and the
-        # roof emerges exactly at the wall top (no grass skirt outside).
-        ix0, ix1 = 2 * (hx0 + 1), 2 * hx1
-        iy0, iy1 = 2 * (hy0 + 1), 2 * hy1
-        cxm, cym = (ix0 + ix1) // 2, (iy0 + iy1) // 2
-        half_w, half_d = (ix1 - ix0) // 2, (iy1 - iy0) // 2
-        for cy in range(iy0, iy1 + 1):
-            for cx in range(ix0, ix1 + 1):
-                d = max(abs(cx - cxm) / half_w, abs(cy - cym) / half_d)
-                v = crest if d <= 0.3 else wall_top + round((crest - wall_top) * (1 - d))
-                put_height(cx, cy, v)
-                paint[cy][cx] = "z"                 # roof surface, texture below
-
-    # ---- storefront bays: cut each compound's 2-wide facade mouth and the
-    # matching 2-wide door in the house wall behind it — physical entrances
-    # (same class as the gate mouths); shop entry stays marker-carried.
-    for c, (hx0, hy0, hx1, hy1), _rd, _tex in houses:
-        facade = c["y1"] if c["y1"] < L.G // 2 else c["y0"]  # facade faces the street
-        door_row = hy1 if hy1 < L.G // 2 else hy0            # house wall at the bay
-        for x in (c["marker"][0], c["marker"][0] + 1):
-            g.clear(x, facade)
-            floors[facade][x] = "."
-            g.clear(x, door_row)
-            floors[door_row][x] = "."
-
-    # ---- storefront doors: parked pending a LIVE doorway piece name —
-    # both candidates loader-dead ('Dungeon Doorway2U 01', 'Ythryn Door1U 01';
-    # Galath Problems panel, 5 warnings). Batch-probe runs on PeakRoof.
     # ---- plain walls stand 1 storey ('0') where no roof has claimed the cell
     for y in range(L.G):
         for x in range(L.G):
             if g.walls[y][x] == S[0] and floors[y][x] == ".":
                 floors[y][x] = "0"
     w, k = g.dump()
-    # roof paint: one groundLayers entry per house, z over its roof corners
-    layers = []
-    for c, (hx0, hy0, hx1, hy1), _rd, roof_tex in houses:
-        rows = [["."] * nc for _ in range(nr)]
-        for cy in range(2 * hy0, 2 * hy1 + 1):
-            for cx in range(2 * hx0, 2 * hx1 + 1):
-                rows[cy][cx] = "z"
-        layers.append({"texture": roof_tex,
-                       "rows": ["".join(r) for r in rows]})
-    return (w, k, ["".join(r) for r in floors],
-            ["".join(r) for r in terrain], layers)
-
-
-def paint_ground(regions, texture):
-    """Corner-grid groundLayers entry (x1-grammar): (2*G+1) rows of letters,
-    '.' untouched, a..z = texture blend, z = full."""
-    n = 2 * L.G + 1
-    grid = [["."] * n for _ in range(n)]
-    for (x0, y0, x1, y1) in regions:
-        for cy in range(2 * y0, 2 * y1 + 2):
-            for cx in range(2 * x0, 2 * x1 + 2):
-                if 0 <= cx < n and 0 <= cy < n:
-                    grid[cy][cx] = "z"
-    return {"texture": texture, "rows": ["".join(r) for r in grid]}
+    return w, k, ["".join(r) for r in floors], layers
 
 
 def scene(name, size_x, size_y, walls, kits, floors=None, texture="grass_02b",
-          prefabs=None, placements=None, terrain=None, ground_layers=None):
+          prefabs=None, placements=None, ground_layers=None):
     d = {
         "version": 13, "name": name,
         "kits": ["PlebDungeon"],
@@ -228,8 +176,6 @@ def scene(name, size_x, size_y, walls, kits, floors=None, texture="grass_02b",
         "floors": floors if floors is not None else ["." * size_x] * size_y,
         "walls": walls, "wallKits": kits,
     }
-    if terrain is not None:
-        d["terrain"] = terrain
     if ground_layers:
         d["groundLayers"] = ground_layers
     if prefabs:
@@ -240,17 +186,14 @@ def scene(name, size_x, size_y, walls, kits, floors=None, texture="grass_02b",
 
 
 def main():
-    walls, kits, floors, terrain, layers = build_city()
+    walls, kits, floors, layers = build_city()
     print(f"city wall cells: {sum(1 for r in walls for c in r if c != '.')}, "
           f"floored cells: {sum(1 for r in floors for c in r if c != '.')}")
     p = BOOK / "levels" / "GalathCrossing.lvl"
     # CRLF worktree contract (L40): the generator's yaml.dump writes LF; the
     # worktree artifact is CRLF (index stays LF via .gitattributes eol=crlf).
-    # Ground back to grass (grass on hills/ground is correct — user verdict);
-    # the roofs are terrain mounds painted per shop via groundLayers (PeakRoof
-    # probe verdicts), each starting at its wall-top storey height.
     yaml.dump(scene("GalathCrossing", L.G, L.G, walls, kits, floors,
-                    texture="grass_02b", terrain=terrain, ground_layers=layers),
+                    texture="grass_02b", ground_layers=layers),
               open(p, "w", newline="\r\n"), sort_keys=False, width=1000)
     print(f"wrote {p}")
 
