@@ -81,8 +81,10 @@ provenance. (6) Store record + remote issue per the tracker-first convention.
 - **Consistent presence**: merchants spawn on every CityStreets step, matching
   doors/Barrow/Corvin, not district-only like city life.
 - **Overlap policy**: merchant footprints disjoint from every existing piece
-  footprint in both frames; single-cell anchor overlaps with porch heroSpawn
-  tiles permitted (long-proven class, L45).
+  footprint in both frames (stricter than the shipped board itself, where the
+  door pairs and plaza cluster already share cells); single-cell anchor overlaps
+  with porch heroSpawn tiles permitted (board-proven class: Corvin/Loafer/Vendor
+  stand on plaza hero spawns today; L45 for markers).
 
 **User Intent / Original Prompt.** Developer directives, verbatim and dated:
 - 2026-12-30: "analyze the galath campaign town layout, we need actual constructs
@@ -122,7 +124,12 @@ provenance. (6) Store record + remote issue per the tracker-first convention.
   footprint `[y..y+1]×[x..x+1]` SHALL be wall-free and rim-free on the board in
   both frames, and disjoint from every existing campaign-piece 2×2 footprint
   (four doors, three gates, Barrow, fountain, Corvin, city life, rogues) in both
-  frames. Single-cell anchor overlap with porch heroSpawn tiles is permitted.
+  frames. Single-cell anchor overlap with porch heroSpawn tiles is permitted —
+  the class is board-proven today (Corvin, the Market Loafer and the Shy Vendor
+  stand on plaza hero spawns in the shipped board) and L45-proven for markers;
+  note the two west doors and the two east doors already share 2 footprint cells
+  each on the live board, so the merchant disjointness here is stricter than the
+  board itself.
 - **R-2 (spawn wiring)**: `build_galath_campaign.py::city_step()` SHALL spawn all
   four merchants on every CityStreets step via `sp(...)` from `L.MERCHANTS`
   (flipCity conversion, rotation 0), alongside the existing door-marker and
@@ -134,10 +141,13 @@ provenance. (6) Store record + remote issue per the tracker-first convention.
 - **R-4 (gate-gap geometry)**: `Grid.hline`/`vline` SHALL interpret `gaps=` as
   `(x, y)` cell pairs; the ring-wall call sites SHALL pass the three mouths —
   top/bottom rows 0/31 at x15..16, east column 31 at rows 15..16 — and the
-  regenerated `GalathCrossing.lvl` walls grid SHALL carry exactly those six gap
-  cells as the only delta vs the current grid (all other wall cells and every
-  floors/wallKits cell byte-identical in the regenerated file; gap cells carry
-  no floors plate, like every street cell).
+  regenerated `GalathCrossing.lvl` SHALL differ from the current grid exactly at
+  those six mouth cells, in all three affected grids: walls and wallKits cells
+  cut there, floors cells plate-less there (gap cells carry no plate, like every
+  street cell); every other cell of every grid SHALL be content-identical. The
+  regenerated file SHALL be normalized to the repo's CRLF worktree contract (the
+  generator writes LF — lessons L40; the `.gitattributes` contract keeps the
+  index LF, worktree CRLF).
 - **R-5 (book README re-sync)**: the book README SHALL match the shipped board —
   the City-life census corrected (spawned: doors, merchants Marla/Brakka/Vellum/
   Yara at campaign coords, Barrow, Corvin, city life, rogues; unspawned: shrines
@@ -172,7 +182,7 @@ provenance. (6) Store record + remote issue per the tracker-first convention.
 | SC-1 | `L.MERCHANTS` matches R-1 exactly (four pairs, layout coords, comments) | structural | Content read |
 | SC-2 | Campaign spawns: every CityStreets step carries `piece_5 @(5,16)`, `piece_11 @(9,15)`, `piece_6 @(21,16)`, `piece_8 @(21,15)` (campaign coords); piece definitions unchanged | structural | YAML parse + diff before/after |
 | SC-3 | The four merchant footprints are wall-free, rim-free and piece-conflict-free in both frames (doors, gates, Barrow, fountain, Corvin, city life, rogues disjoint) | structural | Assertion script over campaign.yaml spawns + .lvl grids (E13 convention) |
-| SC-4 | Regenerated `GalathCrossing.lvl`: walls grid differs from the pre-fix grid exactly at the six mouth cells (rows 0/31 → `00..00` bands at x15..16; col 31 → `.` at rows 15..16); all other grids byte-identical | structural | Grid diff script |
+| SC-4 | Regenerated `GalathCrossing.lvl`: CRLF-normalized content diff over the walls/floors/wallKits grids vs the pre-fix file = exactly the six mouth cells per grid (rows 0/31 → `..` at x15..16; col 31 → `.` at rows 15..16), nothing else | structural | Grid content-diff script (line-ending-normalized) |
 | SC-5 | Merchant anchors present in `PropPlacer._footprints` | structural | Content read |
 | SC-6 | Book README matches shipped content: true census, gate sentence with mouths, merchant table (campaign coords + what each sells), frost-bargain note, refreshed next steps | structural | Content read cross-checked against campaign.yaml |
 | SC-7 | levels-lvl quickref carries the two-frame placement model with E13 provenance labels | structural | Content read |
@@ -243,9 +253,10 @@ provenance. (6) Store record + remote issue per the tracker-first convention.
   27..30, cols 29..31 minus rim; E13 rim rule keeps col 31 clear of footprints).
   **Resolution**: R-4 + SC-3 script.
 - **Condition**: piece-piece partial overlap is required later (denser town).
-  **Expected**: loader tolerates partial 2×2 sharing (Corvin ∩ fountain live on
-  the shipped board) but this pass introduces none — disjoint anchors by design.
-  **Resolution**: R-1.
+  **Expected**: loader tolerates partial 2×2 sharing — Corvin ∩ fountain and the
+  west/east door pairs share cells on the shipped board today — but this pass
+  introduces none; merchant anchors are disjoint by design, stricter than the
+  live board. **Resolution**: R-1.
 
 ## 10. Completion gate
 
