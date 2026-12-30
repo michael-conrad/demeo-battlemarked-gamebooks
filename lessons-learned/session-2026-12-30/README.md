@@ -148,3 +148,12 @@ delivered the LIVE names the campaign-editor census (L38) could not see:
   while writing fresh PeakRoof content — the absorb-repair-from-repo step is
   PER SAVE, not once; untouched boards must be restored every time.
 ground: instance diff of the 01:32 save; prefab/placements dumps.
+
+## L56 — the door-splice probe rides the dev's wall line
+Dev's row-11 wall (cols 6..10, glyph '8') = the splice bed for
+"Dungeon Doorway2U 01" (kind: door, spawn: door, piece: Door2U, cells
+['wddw']) placed at (7,11): w at 7/10 sits on existing wall glyphs, d at
+8/9 on open cells. One boot verdicts the live name family for the town's
+storefront doors. The town's four 2-wide facade mouths are the exact
+wddw shape.
+ground: this session's probe edit.

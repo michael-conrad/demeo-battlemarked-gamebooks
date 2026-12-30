@@ -425,6 +425,15 @@ prefabs:
   - w
   heights:
   - 1.07
+- id: d00rd00rd00rd00rd00rd00rd00r0001
+  name: Dungeon Doorway2U 01
+  kind: door
+  spawn: door
+  piece: Door2U
+  x: 0
+  y: 0
+  cells:
+  - wddw
 placements:
 - prefab: 766559256cfe2e34d8ce5ee7dc9b147b
   id: d3d28612-091c-4634-92e3-e4b42175a5a5
@@ -511,5 +520,11 @@ placements:
   id: 6d43c609-43c8-4a12-b58f-5fbc1ac0d838
   x: 8
   y: 1
+  level: 0
+  turns: 0
+- prefab: d00rd00rd00rd00rd00rd00rd00r0001
+  id: 89a6663e-e6d7-4eb1-b739-8c2a14cb5982
+  x: 7
+  y: 11
   level: 0
   turns: 0
