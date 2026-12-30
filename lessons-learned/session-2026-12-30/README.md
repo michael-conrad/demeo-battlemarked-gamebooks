@@ -41,15 +41,21 @@ ground: KitProbe_1 not-loading lines in Player.log + retirement diff.
    height data (base-20 pairs, 0..399): a pyramid profile needs NO piece names,
    so it is immune to the prop-name aging that killed the furniture pass. Render
    behavior still UNVERIFIED (T2 pending since L21) and the unit scale is
-   unknown → PeakRoof probe (TerrainProbe_1) ships bare/ringed pyramids at apex
-   20/30/40 for the one-boot verdict.
+   unknown → PeakRoof probe (TerrainProbe_1) ships bare/ringed pyramids for the
+   one-boot verdict. VERDICT PROGRESS (2026-12-30 editor boot): peaks at apex
+   20/30/40 are NOT visible in the editor 3D view (grass shows only its normal
+   mottling); board loads clean, rings render (1-storey grey, 2-storey darker).
+   Re-probed at apex 60/150/300 to settle "does terrain height render at all".
 2. **Stairs prefabs as sloped roofs** — corpus-proven grammar: `Dungeon Stair2U 02`
    carries per-cell heights (0.57→2.25 gradient, with within-row variation
-   `2.25 2 2 2.25`), so a custom heightfield can express a gable/pyramid. Risk:
-   the stairs names are legacy-library (absent from the live Assets census, L38)
-   and the look is stepped, not smooth → one mirrored-pair probe placement.
+   `2.25 2 2 2.25`), so a custom heightfield can express a gable/pyramid. VERDICT
+   (2026-12-30 editor boot): DEAD NAME — the board carries exactly ⚠1 (the L36
+   one-warning-per-dead-name pattern) and no stairs mesh renders; consistent
+   with the L38 live census (no stairs in Points & Objects). Prefab removed
+   from the probe; mechanism retired unless a live stairs-like piece appears.
 3. **Floor plates** — shipped mechanism, texture-bound to the ground (L48).
-ground: corpus prefab dumps; TerrainProbe PeakRoof scene authored this session.
+ground: corpus prefab dumps; TerrainProbe PeakRoof scene authored this session;
+editor screenshot verdicts (Terrain Probes tab, ⚠1 badge on the PeakRoof step).
 
 ## L51 — probe generators must preserve the book guid
 gen_kitprobe.py minted a fresh `uuid4()` guid on every regeneration — the book
