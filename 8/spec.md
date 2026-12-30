@@ -264,3 +264,35 @@ Every SC passes before this spec closes; PR carries the evidence transcripts
 (validate_book before/after, grid diff, campaign spawn diff, verify_campaigns)
 in its body; store artifacts land on `issues-data` with the record linked from
 the remote issue.
+
+## Amendments (approval day, 2026-12-30 — developer directive)
+
+The developer added same-day scope: "the prior version of the map does not
+show store fronts or look like buildings and one has grass floating in the
+air as the roof — all this needs to be evaluated and fixed as a part of this."
+
+Evaluation + fixes, all in the same PR (#10):
+
+1. **Storefronts**: the layout contract (L42/L43, galath_layout docstring)
+   claimed 2-wide facade door bays + house doors, but the dev-32 generator's
+   `rect()` never cut them — the shops shipped as blank facades with boulder
+   markers. Fixed: 2-wide mouths cut in the four facades (rows 12/19 at the
+   bays) + matching house doors (rows 9/22). Same physical-mouth class as the
+   gate mouths; shop entry stays marker-carried. (Supersedes the "sealed
+   compounds" note in the approved spec.)
+2. **Roofs**: plates render with the ground texture (user: "grass floating in
+   the air as the roof"). Ground → `stone_ground_moss_aitw` (corpus-proven
+   under 898 plate cells, DMC Level_2) — stone roofs + paved ground.
+3. **Roof mechanisms ranked** (lessons L50): terrain-sculpted peaks (name-free,
+   strongest — render unverified) and stairs prefabs (corpus-proven per-cell
+   heights, name-aging risk). Both authored on TerrainProbe_1's new PeakRoof
+   scene for the one-boot verdict. wallKitsAbove: loader verdict — rejects our
+   glyphs ("unknown cell '0'"); KitProbe_1 repaired (rows retired) so the kit
+   swatches load.
+
+R-7 amendment: "MUST NOT add prefab placements" now applies to the shipped
+book only; the TerrainProbe_1 PeakRoof scene carries one stairs prefab pair
+as the probe the developer asked for. Galath itself carries no prefabs/props.
+
+Store status: approved-for-implementation; implementation in PR #10
+(https://github.com/michael-conrad/demeo-battlemarked-gamebooks/pull/10).
