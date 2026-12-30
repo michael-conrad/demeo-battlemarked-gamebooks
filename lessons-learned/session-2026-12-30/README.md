@@ -232,3 +232,18 @@ must screenshot + READ the display continuously unprompted — the user is
 not the screenshot app.
 ground: editor screenshot 2026-12-30.
 
+## L62 — floating-floor ROOT CAUSE + the flush build that works (screenshot 1:50:59)
+ROOT CAUSE of "no buildings, just floating floors": the floors digit lifts
+PLATES ONLY — it does not raise wall heights (grid walls render 1 storey
+regardless; the corpus's multi-storey wall+floors pairs such as Dragon_
+Castle's '2'-walls-with-'2'-floors tower ride on wallKitsAbove, which the
+loader rejects — so tall grid walls are simply unavailable). Builds that
+floated: plates '1' over '1' walls, eaves/ridge steps, solid mass with
+raised bands. THE WORKING BUILD: '0' walls + '0' plates — roof slabs sit
+FLUSH on 1-storey wall tops; verified on screen as solid stone buildings
+with brick faces on all sides and attached flat roofs. A building looks
+like a building when roof = wall-top plate. Tall-storey ambitions need
+either wallKitsAbove decoded or prefab wall pieces (Dock Wall Corner 1u 01,
+6 m tall, is a known live candidate).
+ground: editor screenshot + corpus wall/floors pair census.
+
