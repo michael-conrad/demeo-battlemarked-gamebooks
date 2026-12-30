@@ -157,3 +157,16 @@ Dev's row-11 wall (cols 6..10, glyph '8') = the splice bed for
 storefront doors. The town's four 2-wide facade mouths are the exact
 wddw shape.
 ground: this session's probe edit.
+
+## L57 — resave #3: stale-session drop + more live names
+The dev's third save (revision 4) came WITHOUT a reload of my in-flight
+deploy, so the editor wrote around it: the Dungeon Doorway2U 01 probe vanished
+(prefab + placement dropped wholesale). Absorb-repair cycle recovered it; the
+door probe was re-placed onto the wall line as it NOW stands (cols 1..5 of row
+11 — the user's edits move their own walls between saves). New live names:
+**Wooden Windmill 01** (prop, 'x' cell, h 2.21) and **Dock Wall Corner 1u 01**
+(prop, ['ww','ww'], heights 6m — a tall dock-wall piece; the "ground above
+other things" dressing). Standing workflow correction: deployed probes only
+survive the editor if it reloads changed files BEFORE the next save; otherwise
+re-arm after the absorb, every save.
+ground: instance diff of the 01:35 save; prefab dumps.

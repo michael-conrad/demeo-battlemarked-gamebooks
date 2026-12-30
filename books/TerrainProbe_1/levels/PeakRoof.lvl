@@ -380,6 +380,26 @@ groundLayers:
   - '...................................................'
   - '...................................................'
 prefabs:
+- id: 361b95a878a989946877fc46f26e12bc
+  name: Dock Wall Corner 1u 01
+  kind: prop
+  x: 0
+  y: 0
+  cells:
+  - x
+  heights:
+  - 2.21
+- id: 3fdbf7ed84a416f4e8c29876fd45b2dc
+  name: Wooden Windmill 01
+  kind: prop
+  x: 0
+  y: 0
+  cells:
+  - ww
+  - ww
+  heights:
+  - 6 6
+  - 6 6
 - id: 498c629263cf7b54ea1621c87a7ac188
   name: Carved Stone 05a
   kind: prop
@@ -425,15 +445,6 @@ prefabs:
   - w
   heights:
   - 1.07
-- id: d00rd00rd00rd00rd00rd00rd00r0001
-  name: Dungeon Doorway2U 01
-  kind: door
-  spawn: door
-  piece: Door2U
-  x: 0
-  y: 0
-  cells:
-  - wddw
 placements:
 - prefab: 766559256cfe2e34d8ce5ee7dc9b147b
   id: d3d28612-091c-4634-92e3-e4b42175a5a5
@@ -522,9 +533,133 @@ placements:
   y: 1
   level: 0
   turns: 0
-- prefab: d00rd00rd00rd00rd00rd00rd00r0001
-  id: 89a6663e-e6d7-4eb1-b739-8c2a14cb5982
-  x: 7
-  y: 11
+- prefab: 3fdbf7ed84a416f4e8c29876fd45b2dc
+  x: 0
+  y: 10
   level: 0
   turns: 0
+- prefab: 3fdbf7ed84a416f4e8c29876fd45b2dc
+  x: 0
+  y: 0
+  level: 0
+  turns: 0
+- prefab: 361b95a878a989946877fc46f26e12bc
+  x: 2
+  y: 10
+  level: 0
+  turns: 0
+- prefab: 361b95a878a989946877fc46f26e12bc
+  x: 2
+  y: 10
+  level: 0
+  turns: 0
+- prefab: 361b95a878a989946877fc46f26e12bc
+  x: 2
+  y: 9
+  level: 0
+  turns: 0
+- prefab: 361b95a878a989946877fc46f26e12bc
+  x: 2
+  y: 8
+  level: 0
+  turns: 0
+- prefab: 361b95a878a989946877fc46f26e12bc
+  x: 2
+  y: 7
+  level: 0
+  turns: 0
+- prefab: 361b95a878a989946877fc46f26e12bc
+  x: 2
+  y: 6
+  level: 0
+  turns: 0
+- prefab: 361b95a878a989946877fc46f26e12bc
+  x: 0
+  y: 2
+  level: 0
+  turns: 0
+- prefab: 361b95a878a989946877fc46f26e12bc
+  x: 0
+  y: 2
+  level: 0
+  turns: 0
+- prefab: 361b95a878a989946877fc46f26e12bc
+  x: 0
+  y: 3
+  level: 0
+  turns: 0
+- prefab: 361b95a878a989946877fc46f26e12bc
+  x: 0
+  y: 1
+  level: 0
+  turns: 0
+- prefab: 361b95a878a989946877fc46f26e12bc
+  x: 0
+  y: 1
+  level: 0
+  turns: 0
+decorations:
+- prefab: 17f1bf26b41c55c4e93a8fcaf39f006c
+  x: -3.599
+  y: 4.391
+  z: -3.75
+  rx: 0
+  ry: 180
+  rz: 0
+  scale: 1
+- prefab: 17f1bf26b41c55c4e93a8fcaf39f006c
+  x: -4.95
+  y: 8.322
+  z: -3.75
+  rx: 0
+  ry: 180
+  rz: 0
+  scale: 1
+- prefab: 17f1bf26b41c55c4e93a8fcaf39f006c
+  x: -3.137
+  y: 9.271
+  z: -3.75
+  rx: 0
+  ry: 180
+  rz: 0
+  scale: 1
+- prefab: 60c0484da8a5a5847bb025af3158735e
+  x: -5.25
+  y: 4.897
+  z: 4.068
+  rx: 0
+  ry: 270
+  rz: 0
+  scale: 1
+- prefab: 60c0484da8a5a5847bb025af3158735e
+  x: -5.25
+  y: 7.372
+  z: 5.064
+  rx: 0
+  ry: 270
+  rz: 0
+  scale: 1
+- prefab: 9c394c90db2b8e24b9a79c207d0bd785
+  x: -5.253
+  y: 3.655
+  z: 5.288
+  rx: 0
+  ry: 270
+  rz: 0
+  scale: 1
+- prefab: 9c394c90db2b8e24b9a79c207d0bd785
+  x: -4.404
+  y: 3.865
+  z: 2.01
+  rx: 0
+  ry: 180
+  rz: 0
+  scale: 1
+- prefab: c8a112e9330f8194ea1733e94f577369
+  x: -5.253
+  y: 2.641
+  z: 4.471
+  rx: 0
+  ry: 270
+  rz: 0
+  scale: 1
