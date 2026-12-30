@@ -104,3 +104,21 @@ re-serialized prefabs. Editor churn: "Reload Changed Files" button flags
 on-disk deploys as reloadable while unsaved editor changes exist.
 ground: this session's editor screenshots + metadata strings grep
 (groundElevation, GroundLevel, FloorLevelAt, BaseLevel, StartLevel).
+
+## L54 — the resave round-trip (editor save absorbed, repaired, deployed back)
+User saved the level editor mid-session; absorb wholesale per the standing
+rule. Verdicts: (a) groundLayers masks round-trip CORNER-EXACT (z-masks byte-
+equivalent), plus a user-painted mud blob (live texture mud_01_mud_2 from the
+Paint Texture picker — new live-name evidence); (b) the terrain writer DROPS
+zero-height corners ('00' -> '..') — shape-equivalent; (c) **groundElevation
+does NOT round-trip** — the editor's writer omits the key on save (loader
+acceptance still unverified; treat as editor/engine-internal until a load
+probe says otherwise); (d) the known E14 digit-row mangle + int displayNames
+hit the untouched probe boards (repaired from repo per procedure); (e) .enc
+comment-offset churn is canonical-form-only (kept). Staleness check: the
+absorbed terrain matched HEAD exactly for every mound — the editor session
+had reloaded the deployed files (the "Reload Changed Files" flow works);
+remaining risk: an editor tab holding a STALE board (e.g. the Galath tab open
+since before the roof deploys) clobbers repo content on save — reload the
+changed files per tab before editing.
+ground: instance diff of the 01:26 save + HEAD comparison.

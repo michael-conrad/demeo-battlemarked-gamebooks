@@ -1,21 +1,21 @@
-encounter T1Intro "Terrain Probe 1 — flat" on startRound(round: 1) {      // @0,0
+encounter T1Intro "Terrain Probe 1 — flat" on startRound(round: 1) { // @0,0
 
-    popup {                                                  // @120,20
-        page(text: "FLAT control board — floor plates everywhere, no terrain. Compare with Probe 2: only Probe 2 shows a plateau. Exit marker advances to Probe 2.");  // @140,60
+    popup {                                                 // @120,20
+        page(text: "FLAT control board — floor plates everywhere, no terrain. Compare with Probe 2: only Probe 2 shows a plateau. Exit marker advances to Probe 2.");
     }
-    end;                                                     // @120,180
+    end;
 }
 
 encounter T1Exit "Exit to Probe 2" on interact() {          // @0,240
 
-    popup(vote: party) {                                     // @120,280
-        page(text: "Step across the exit marker to Probe 2 (the raised-pad board)?");  // @140,320
+    popup(vote: party) {                                    // @120,280
+        page(text: "Step across the exit marker to Probe 2 (the raised-pad board)?");
         option(text: "Onward.") {
-            goToNextStep();                                  // @200,380
-            end;                                             // @200,420
+            goToNextStep();                                 // @200,380
+            end;
         }
         option(text: "Not yet.") {
-            end;                                             // @200,540
+            end;
         }
     }
 }

@@ -1,6 +1,8 @@
 schemaVersion: 24
 guid: 2ae6d858f13941f6be627318f66429f2
-revision: 1
+revision: 2
+lastEditedBy: 2459514b00d2ab03675f8a9d1016a261656ad1813b616edf97c8ddecce1b918f
+lastEditedBySignature: 758c086aba7778d44ad0064a7f482eef2e959a3a884667c45051e4567683c0bb
 displayName: Terrain Probes (disposable)
 description: 'Throwaway: 3 levels probing the terrain-height .lvl encoding (flat control + raised pad + roof-mound texture matrix on PeakRoof). Delete after decode.'
 language: en
@@ -9,8 +11,6 @@ mapScene: Assets/RG/Scenes/C01_Scenes/CampaignScenes/C01_AGreenPeace_MapScene.un
 launchSettings:
 - displayName: Terrain Probes
   sortOrder: 0
-flags: []
-pieces: []
 scenes:
 - version: 13
   file: levels/TerrainProbe1.lvl
@@ -42,7 +42,7 @@ scenarios:
     friendlyArea: false
     spawn:
       static:
-        heroSpawns: &id001
+        heroSpawns:
         - - 5
           - 6
         - - 6
@@ -56,8 +56,8 @@ scenarios:
           - 13
           - 4
           piece: 2x2Exit
-          rotation: 0
           interaction: T1Exit
+          rotation: 0
     encountersFile: encounters/scenario_1.T1.enc
   - id: T2
     type: level
@@ -67,14 +67,22 @@ scenarios:
     friendlyArea: false
     spawn:
       static:
-        heroSpawns: *id001
+        heroSpawns:
+        - - 5
+          - 6
+        - - 6
+          - 6
+        - - 5
+          - 7
+        - - 6
+          - 7
         enemies:
         - at:
           - 13
           - 4
           piece: 2x2Exit
-          rotation: 0
           interaction: T2Exit
+          rotation: 0
     encountersFile: encounters/scenario_1.T2.enc
   - id: PeakRoof
     type: level
@@ -98,6 +106,6 @@ scenarios:
           - 7
           - 7
           piece: 2x2Exit
-          rotation: 0
           interaction: PeakExit
+          rotation: 0
     encountersFile: encounters/scenario_1.PeakRoof.enc

@@ -1,21 +1,21 @@
-encounter PeakIntro "Peaked roofs" on startRound(round: 1) {   // @0,0
+encounter PeakIntro "Peaked roofs" on startRound(round: 1) { // @0,0
 
-    popup {                                                  // @120,20
-        page(text: "Bare grass hill; stone mound with the outer-skirt profile; wood + stone-tile mounds with the under-wall profile (roof emerges AT the wall top). Compare the bases: which starts at the wall top?");  // @140,60
+    popup {                                                 // @120,20
+        page(text: "Bare grass hill; stone mound with the outer-skirt profile; wood + stone-tile mounds with the under-wall profile (roof emerges AT the wall top). Compare the bases: which starts at the wall top?");
     }
-    end;                                                     // @120,180
+    end;
 }
 
 encounter PeakExit "Leave the roof probe" on interact() {   // @0,240
 
-    popup(vote: party) {                                     // @120,280
-        page(text: "Leave the probe boards and return to the overview map?");  // @140,320
+    popup(vote: party) {                                    // @120,280
+        page(text: "Leave the probe boards and return to the overview map?");
         option(text: "Onward.") {
-            goToWorldMap();                                  // @200,380
-            end;                                             // @200,420
+            goToWorldMap();                                 // @200,380
+            end;
         }
         option(text: "Not yet.") {
-            end;                                             // @200,540
+            end;
         }
     }
 }
