@@ -1,7 +1,7 @@
 encounter PeakIntro "Peaked roofs" on startRound(round: 1) {   // @0,0
 
     popup {                                                  // @120,20
-        page(text: "Bare grass hill; stone slate roof (flat crest); WOOD PLANK roof (crest 4); STONE TILE roof (crest 5). flagstones and grass_04_flagstones fell back to grass - which textures actually bind? Which is the best roof?");  // @140,60
+        page(text: "Bare grass hill; stone mound with the outer-skirt profile; wood + stone-tile mounds with the under-wall profile (roof emerges AT the wall top). Compare the bases: which starts at the wall top?");  // @140,60
     }
     end;                                                     // @120,180
 }

@@ -83,3 +83,24 @@ the editor frame but mirrored onto the P3 ring's east wall in the game frame
 both-frames-open strip west of the rings (cols 6..7). The two-frame discipline
 (E13 model) applies to probe boards as much as to the town.
 ground: validator error transcript before/after the relocation.
+
+## L53 — the LEVEL editor decodes (in-editor session with screenshots)
+Edit Level view (live, screenshot-driven): Build tool palette = Select(1),
+Draw Walls(2), Erase(3), Place Objects(4), Floor(5), Paint Texture(6),
+Fill(7), Sculpt Ground(8), Block Walking(9) — plus the **Floor Level slider
+(0..8)**: every Ground tool applies AT that storey ("starting a ground above
+other things" — the user's discovery). Piece placements carry the same field
+(`level:` = storey). The serialized level-level key is **groundElevation**
+(camelCase, with GROUND_ELEVATION_NOT_SET in the il2cpp strings) — absent
+from every corpus .lvl because the sentinel default ships unset.
+Properties → General: Name, File Name, Ground Texture (dropdown), Auto Spawns
+("Too Open" + "Auto Spawns bring enemies in where the Heroes can't see
+them"), Used By, Lighting/Atmosphere presets, Audio, Battlemap export.
+ASSETS PANEL (LEVEL editor): Walls / **Doorways / Stairs / Ladders** / Props /
+Decorations tabs — the L38 "no doors/stairs" verdict was the CAMPAIGN-editor
+census; the level-editor library HAS them. Live-name harvest path: drag one
+Doorway + one Stairs in the editor, SAVE, absorb (standing rule), decode the
+re-serialized prefabs. Editor churn: "Reload Changed Files" button flags
+on-disk deploys as reloadable while unsaved editor changes exist.
+ground: this session's editor screenshots + metadata strings grep
+(groundElevation, GroundLevel, FloorLevelAt, BaseLevel, StartLevel).

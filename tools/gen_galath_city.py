@@ -2,11 +2,12 @@
 """Generate Galath's Crossing (dev-32) — compact mirror-symmetric town.
 
 Board 32x32 (layout galath_layout L): ring wall with three 2-wide gate gaps,
-four shop-compound rings (apoth/scroll/smithy/temple) each with a 2-wide
-facade mouth and a matching house door behind it (storefront entrances).
-One wall kit. Floors digit '0' = 1 storey; house roof plates render with the
-ground texture, so the town ground is stone (stone_ground_moss_aitw) to give
-the roofs a stone look. Also regenerates the three generated interiors
+four shop compounds each with a 2-wide facade mouth and matching house door.
+Grassy ground (grass on hills/ground is correct); the houses carry TERRAIN
+ROOF-MOUNDS — each mound starts at its wall-top storey height and rises to a
+low plateau crest, painted per shop via groundLayers (stone slate / wood
+planks / stone tiles / mossy stone — corpus-live textures from the PeakRoof
+probe verdicts). One wall kit. Also regenerates the three generated interiors
 (Apothocary is user-authored and left untouched). Prop dressing is parked
 behind ENABLE_PROPS until the live prop names arrive from the editor's
 Assets tabs.
@@ -118,6 +119,15 @@ def build_city():
     g = Grid(L.G, L.G)
     S = STONE
     floors = [["."] * L.G for _ in range(L.G)]
+    nc = nr = 2 * L.G + 1
+    terrain = [[".."] * nc for _ in range(nr)]
+    paint = [["."] * nc for _ in range(nr)]
+    DV = "0123456789abcdefghij"
+
+    def put_height(cx, cy, v):
+        """v = 20*storeys (terrain pair: dv(a) storeys + dv(b)/20 fraction)."""
+        assert (v // 20) <= 8, "past the loader storey cap"
+        terrain[cy][cx] = DV[v // 20] + DV[v % 20]
 
     # ring wall with 2-wide gate gaps (avenue mouths + east street mouth);
     # gaps = (x, y) cell pairs from the layout contract's GATE_COLS_ROWS
@@ -126,35 +136,52 @@ def build_city():
     g.vline(0, 1, L.G - 2, *S)
     g.vline(L.G - 1, 1, L.G - 2, *S, gaps=L.GATE_COLS_ROWS["east"])
 
-    # four shop compounds: sealed rings (door = interaction marker outside)
+    # four shop compounds: rings with 2-wide facade mouths (door markers outside)
     for c in (L.APOTH, L.SCROLL, L.SMITHY, L.TEMPLE):
         g.rect(c["x0"], c["y0"], c["x1"], c["y1"], *S)
 
-    # ---- houses inside the yards: walls 2 storeys ('1' on wall cells),
-    # roof plates ('1') on the interior cells — plates meet the raised wall
-    # tops and close the building. The temple house stands a storey taller.
+    # ---- houses inside the yards: wall rings raised to 2 storeys ('1' on wall
+    # cells) with TERRAIN ROOF-MOUNDS — the mound's lowest point sits at the
+    # wall top (never sloping into the yard), rising to a low plateau crest
+    # (+0.5 storey) over the interior. Each roof is painted its own corpus-live
+    # texture via groundLayers (stone slate / wood planks / stone tiles /
+    # mossy stone — PeakRoof probe verdicts). The temple stands a storey taller.
+    # (cx, cy, hx0..hx1, hy0..hy1, wall_storeys, roof texture)
     houses = [
-        (L.APOTH,  (5, 5, 10, 9),   (7, 8),  9,  "1"),
-        (L.SCROLL, (21, 5, 26, 9),  (23, 24), 9,  "1"),
-        (L.SMITHY, (5, 22, 10, 26), (7, 8),  22, "1"),
-        (L.TEMPLE, (21, 22, 26, 26), (23, 24), 22, "2"),
+        (L.APOTH,  (5, 5, 10, 9),   "1", "stone_ground_moss_aitw"),
+        (L.SCROLL, (21, 5, 26, 9),  "1", "wood_tiling_planks"),
+        (L.SMITHY, (5, 22, 10, 26), "1", "tiling_stone_01a"),
+        (L.TEMPLE, (21, 22, 26, 26), "2", "stone_ground_moss_aitw_mossy_stone"),
     ]
-    for c, (hx0, hy0, hx1, hy1), bays, frow, rd in houses:
-        g.rect(hx0, hy0, hx1, hy1, "1", "0")        # house walls, 2 storeys
-        for yy in range(hy0, hy1 + 1):
-            for xx in range(hx0, hx1 + 1):
-                floors[yy][xx] = rd                 # roof plate over the house
+    for c, (hx0, hy0, hx1, hy1), rd, roof_tex in houses:
+        g.rect(hx0, hy0, hx1, hy1, rd, "0")         # house walls, raised storeys
+        wall_top = 20 * (int(rd) + 1)               # '1'=2 storeys, '2'=3 storeys
+        crest = wall_top + 10                       # plateau: +0.5 storey
+        # interior corner region — the wall cells' OUTER corners stay at yard
+        # level, so the 0 -> wall-top slope runs UNDER the wall meshes and the
+        # roof emerges exactly at the wall top (no grass skirt outside).
+        ix0, ix1 = 2 * (hx0 + 1), 2 * hx1
+        iy0, iy1 = 2 * (hy0 + 1), 2 * hy1
+        cxm, cym = (ix0 + ix1) // 2, (iy0 + iy1) // 2
+        half_w, half_d = (ix1 - ix0) // 2, (iy1 - iy0) // 2
+        for cy in range(iy0, iy1 + 1):
+            for cx in range(ix0, ix1 + 1):
+                d = max(abs(cx - cxm) / half_w, abs(cy - cym) / half_d)
+                v = crest if d <= 0.3 else wall_top + round((crest - wall_top) * (1 - d))
+                put_height(cx, cy, v)
+                paint[cy][cx] = "z"                 # roof surface, texture below
 
     # ---- storefront bays: cut each compound's 2-wide facade mouth and the
     # matching 2-wide door in the house wall behind it — physical entrances
     # (same class as the gate mouths); shop entry stays marker-carried.
-    for c, _hh, bays, frow, _rd in houses:
+    for c, (hx0, hy0, hx1, hy1), _rd, _tex in houses:
         facade = c["y1"] if c["y1"] < L.G // 2 else c["y0"]  # facade faces the street
-        for x in bays:
+        door_row = hy1 if hy1 < L.G // 2 else hy0            # house wall at the bay
+        for x in (c["marker"][0], c["marker"][0] + 1):
             g.clear(x, facade)
             floors[facade][x] = "."
-            g.clear(x, frow)
-            floors[frow][x] = "."
+            g.clear(x, door_row)
+            floors[door_row][x] = "."
 
     # ---- plain walls stand 1 storey ('0') where no roof has claimed the cell
     for y in range(L.G):
@@ -162,7 +189,17 @@ def build_city():
             if g.walls[y][x] == S[0] and floors[y][x] == ".":
                 floors[y][x] = "0"
     w, k = g.dump()
-    return w, k, ["".join(r) for r in floors]
+    # roof paint: one groundLayers entry per house, z over its roof corners
+    layers = []
+    for c, (hx0, hy0, hx1, hy1), _rd, roof_tex in houses:
+        rows = [["."] * nc for _ in range(nr)]
+        for cy in range(2 * hy0, 2 * hy1 + 1):
+            for cx in range(2 * hx0, 2 * hx1 + 1):
+                rows[cy][cx] = "z"
+        layers.append({"texture": roof_tex,
+                       "rows": ["".join(r) for r in rows]})
+    return (w, k, ["".join(r) for r in floors],
+            ["".join(r) for r in terrain], layers)
 
 
 def paint_ground(regions, texture):
@@ -179,7 +216,7 @@ def paint_ground(regions, texture):
 
 
 def scene(name, size_x, size_y, walls, kits, floors=None, texture="grass_02b",
-          prefabs=None, placements=None):
+          prefabs=None, placements=None, terrain=None, ground_layers=None):
     d = {
         "version": 13, "name": name,
         "kits": ["PlebDungeon"],
@@ -188,6 +225,10 @@ def scene(name, size_x, size_y, walls, kits, floors=None, texture="grass_02b",
         "floors": floors if floors is not None else ["." * size_x] * size_y,
         "walls": walls, "wallKits": kits,
     }
+    if terrain is not None:
+        d["terrain"] = terrain
+    if ground_layers:
+        d["groundLayers"] = ground_layers
     if prefabs:
         d["prefabs"] = prefabs
     if placements:
@@ -196,17 +237,17 @@ def scene(name, size_x, size_y, walls, kits, floors=None, texture="grass_02b",
 
 
 def main():
-    walls, kits, floors = build_city()
+    walls, kits, floors, terrain, layers = build_city()
     print(f"city wall cells: {sum(1 for r in walls for c in r if c != '.')}, "
           f"floored cells: {sum(1 for r in floors for c in r if c != '.')}")
     p = BOOK / "levels" / "GalathCrossing.lvl"
     # CRLF worktree contract (L40): the generator's yaml.dump writes LF; the
     # worktree artifact is CRLF (index stays LF via .gitattributes eol=crlf).
-    # Ground: stone_ground_moss_aitw (corpus-proven, DMC Six_Doors ships it
-    # under 898 roof-plate cells) — roof plates render with the ground texture,
-    # so a stone ground turns the grass roofs into stone roofs (user verdict).
+    # Ground back to grass (grass on hills/ground is correct — user verdict);
+    # the roofs are terrain mounds painted per shop via groundLayers (PeakRoof
+    # probe verdicts), each starting at its wall-top storey height.
     yaml.dump(scene("GalathCrossing", L.G, L.G, walls, kits, floors,
-                    texture="stone_ground_moss_aitw"),
+                    texture="grass_02b", terrain=terrain, ground_layers=layers),
               open(p, "w", newline="\r\n"), sort_keys=False, width=1000)
     print(f"wrote {p}")
 
