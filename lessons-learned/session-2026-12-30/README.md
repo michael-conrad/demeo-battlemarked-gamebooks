@@ -204,3 +204,31 @@ Twilight Door2U, Dungeon Of Death Doorway1U/2U. Also decoded off this
 round's screenshot: the dead-name warning fires PER STEP for one level+name
 (5 steps = 5 rows). Properties General "X/36" readout still undecoded.
 ground: Galath editor screenshot; door probes deployed.
+
+## L60 — plate roofs CONFIRMED + paint reach (screenshot verdict, reload 1:45:54)
+Galath tab after Reload Changed Files, Problems panel: "No problems. This
+Campaign is ready to play." The building roofs render as FLAT SLABS hovering
+one storey up (dark parallelograms from perspective — NOT ground-patched
+hills), exactly the editor Floor-tool mechanism the dev identified. Paint
+reach A/B verdict: groundLayers DOES colour storey plates — the smithy's
+plates render cobble-tiling (tiling_stone_01a), the apoth's render grey-moss
+(stone_ground_moss_aitw), the unpainted scroll/temple render plain dark.
+All four roofs now painted. Also: KitProbe_1 was silently not-loading
+(Player.log "not-loading ... wallKitsAbove storey 1: unknown cell '0'") —
+stale probe layers from earlier experiments; stripped from the instance,
+✓0 after. verify_campaigns grep for 'not-loading' is now a standing check.
+ground: editor screenshot + Player.log.
+
+## L61 — sloped plate roofs verified (screenshot, Galath ✓0)
+The stepped-slope build renders as real roofs: eaves plate '1' flush with
+the facade wall, mid-band plates '2' a step up, inner 2-storey side walls
+under the first step (dev's "slope the floating roofs + walls under them"
+directive, implemented as discrete storey-height steps). groundLayers paint
+FOLLOWS the slope (paint masks are footprint-wide; textures visibly band by
+plate height: cobble bands vs offset darker mid-band). wood_tiling_planks on
+the scroll shop reads unambiguously as wooden roof planks — a strong default
+for houses. Temple ('2'/'3' storeys) renders tallest. PROCESS: the agent
+must screenshot + READ the display continuously unprompted — the user is
+not the screenshot app.
+ground: editor screenshot 2026-12-30.
+
