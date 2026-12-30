@@ -440,3 +440,54 @@ groundLayers:
   - '.................................................................'
   - '.................................................................'
   - '.................................................................'
+prefabs:
+- id: 1d00r51u01y00e00000000000000a001
+  name: Ythryn Door1U 01
+  kind: door
+  spawn: door
+  piece: Door1U
+  x: 0
+  y: 0
+  cells:
+  - wdw
+placements:
+- prefab: 1d00r51u01y00e00000000000000a001
+  x: 6
+  y: 12
+  level: 0
+  turns: 0
+- prefab: 1d00r51u01y00e00000000000000a001
+  x: 7
+  y: 12
+  level: 0
+  turns: 0
+- prefab: 1d00r51u01y00e00000000000000a001
+  x: 22
+  y: 12
+  level: 0
+  turns: 0
+- prefab: 1d00r51u01y00e00000000000000a001
+  x: 23
+  y: 12
+  level: 0
+  turns: 0
+- prefab: 1d00r51u01y00e00000000000000a001
+  x: 6
+  y: 19
+  level: 0
+  turns: 0
+- prefab: 1d00r51u01y00e00000000000000a001
+  x: 7
+  y: 19
+  level: 0
+  turns: 0
+- prefab: 1d00r51u01y00e00000000000000a001
+  x: 22
+  y: 19
+  level: 0
+  turns: 0
+- prefab: 1d00r51u01y00e00000000000000a001
+  x: 23
+  y: 19
+  level: 0
+  turns: 0

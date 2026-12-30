@@ -170,3 +170,22 @@ other things" dressing). Standing workflow correction: deployed probes only
 survive the editor if it reloads changed files BEFORE the next save; otherwise
 re-arm after the absorb, every save.
 ground: instance diff of the 01:35 save; prefab dumps.
+
+## L58 — the door verdict + the wallKitsAbove loader verdict (screenshot-driven)
+Editor Problems panel, verbatim: **"This Level uses 'Dungeon Doorway2U 01',
+which is no longer in the game. You can't see it, but the Tiles it covers
+still behave the same."** — the Dooleys corpus Doorway2U name is DEAD in the
+current build (L36 pattern), while the editor-picked `Ythryn Door1U 01`
+alongside it raised NO warning → the strict rule (L36/L46 restated): only
+editor-harvested names ship; corpus-derived names are candidates to probe.
+wallKitsAbove FINAL VERDICT (for now): the editor's own writer emits upper-
+storey layers the LOADER rejects ("unknown cell '1'" ×8 storeys, 8 blocking
+errors) — our '0' failed too; the layer's true alphabet is undecoded and the
+mechanism stays retired (layers stripped; editor-built upper storeys cannot
+ship until decoded). DOOR PLACEMENT FRAME decoded from 21 corpus ground-
+storey door placements (Dragon_Castle/Wald/Dungeon): placements are FILE-
+frame — the d cells sit on open (cut) cells in file coordinates in every
+discriminating sample; the flipped frame always puts holes on walls. The
+town now carries 8 door placements (2 per mouth, file-frame) with the live
+Ythryn Door1U piece. ground: this session's editor screenshot + corpus
+placement cross-reference.

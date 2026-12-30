@@ -183,6 +183,25 @@ def build_city():
             g.clear(x, door_row)
             floors[door_row][x] = "."
 
+    # ---- storefront doors: the LIVE doorway piece harvested from the editor's
+    # own save (Ythryn Door1U 01 — kind: door, spawn: door, piece: Door1U,
+    # cells ['wdw']; the corpus name Dungeon Doorway2U 01 is loader-dead).
+    # One placement per mouth cell, FILE placement frame (the corpus samples
+    # put door holes on open cells in file coordinates, never flipped).
+    # Placements carry no id (L55: optional); the prefab id is fixed so
+    # regenerations are byte-stable.
+    door_prefab_id = "1d00r51u01y00e00000000000000a001"
+    prefabs = [{"id": door_prefab_id, "name": "Ythryn Door1U 01", "kind": "door",
+                "spawn": "door", "piece": "Door1U", "x": 0, "y": 0,
+                "cells": ["wdw"]}]
+    door_placements = []
+    for c, (hx0, hy0, hx1, hy1), _rd, _tex in houses:
+        facade = c["y1"] if c["y1"] < L.G // 2 else c["y0"]
+        for x in (c["marker"][0], c["marker"][0] + 1):
+            door_placements.append({"prefab": door_prefab_id,
+                                    "x": x - 1, "y": facade, "level": 0,
+                                    "turns": 0})   # d cell of 'wdw' lands on x
+
     # ---- plain walls stand 1 storey ('0') where no roof has claimed the cell
     for y in range(L.G):
         for x in range(L.G):
@@ -199,7 +218,7 @@ def build_city():
         layers.append({"texture": roof_tex,
                        "rows": ["".join(r) for r in rows]})
     return (w, k, ["".join(r) for r in floors],
-            ["".join(r) for r in terrain], layers)
+            ["".join(r) for r in terrain], layers, prefabs, door_placements)
 
 
 def paint_ground(regions, texture):
@@ -237,7 +256,7 @@ def scene(name, size_x, size_y, walls, kits, floors=None, texture="grass_02b",
 
 
 def main():
-    walls, kits, floors, terrain, layers = build_city()
+    walls, kits, floors, terrain, layers, prefabs, placements = build_city()
     print(f"city wall cells: {sum(1 for r in walls for c in r if c != '.')}, "
           f"floored cells: {sum(1 for r in floors for c in r if c != '.')}")
     p = BOOK / "levels" / "GalathCrossing.lvl"
@@ -247,7 +266,8 @@ def main():
     # the roofs are terrain mounds painted per shop via groundLayers (PeakRoof
     # probe verdicts), each starting at its wall-top storey height.
     yaml.dump(scene("GalathCrossing", L.G, L.G, walls, kits, floors,
-                    texture="grass_02b", terrain=terrain, ground_layers=layers),
+                    texture="grass_02b", terrain=terrain, ground_layers=layers,
+                    prefabs=prefabs, placements=placements),
               open(p, "w", newline="\r\n"), sort_keys=False, width=1000)
     print(f"wrote {p}")
 

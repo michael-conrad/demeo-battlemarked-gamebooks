@@ -37,8 +37,11 @@ TempleFloor           LevelDefinition_C01_09_Hotenow_10            ← piece_4 d
 - Four shop-compound rings, each with a **2-wide storefront mouth cut in the
   facade** (rows 12/19 at the door bays) and the matching 2-wide door in the
   house wall behind it — the entrance sightline runs street → bay → yard →
-  house door. Shop entry stays marker-carried (the door piece popup), the same
-  interaction-carried philosophy as the gates.
+  house door. Each mouth carries real door pieces: `Ythryn Door1U 01`
+  (kind: door, piece: Door1U — harvested live from the editor's own save;
+  the corpus name `Dungeon Doorway2U 01` is loader-dead). Shop entry stays
+  marker-carried (the door piece popup), the same interaction-carried
+  philosophy as the gates.
 - Houses: raised wall rings + roof plates at storey height (floors digit '1'
   walls + '1' plates; temple at '2'), per lessons L43.
 - **Ground is `stone_ground_moss_aitw`** (corpus-proven: DMC Six_Doors ships it
