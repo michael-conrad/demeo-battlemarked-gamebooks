@@ -129,22 +129,19 @@ def build_city():
     g.vline(0, 1, L.G - 2, *S)
     g.vline(L.G - 1, 1, L.G - 2, *S, gaps=L.GATE_COLS_ROWS["east"])
 
-    # ---- shop buildings: SOLID wall mass under the whole footprint, with the
-    # sloped plate roof riding the wall tops (dev verdict: perimeter-only +
-    # thin rings read as floating floors — every plate needs wall beneath).
-    # Eaves band walls = wall-top storeys ('1'; temple '2'), mid-band walls
-    # one storey taller so the top surface steps up toward the ridge — a
-    # stepped gable on a solid building. Facade mouths cut 2-wide through the
-    # mass at the door markers (a recessed doorway niche).
+    # ---- shop buildings: SOLID wall mass under the whole footprint, plates
+    # FLUSH at the wall top ('0' walls + '0' plates = a 1-storey house with a
+    # flat roof sitting on it — the only wall/plate pairing verified to touch;
+    # the corpus's multi-storey pairs ride on wallKitsAbove, which the loader
+    # rejects, so tall grid walls are unavailable). Temple keeps its greater
+    # footprint as the grand mass. Mouths cut 2-wide at the door markers.
     layers = []
     for b in L.BUILDINGS:
         x0, x1, y0, y1 = b["x0"], b["x1"], b["y0"], b["y1"]
-        rd = b["storeys"]                       # eaves wall/plate storeys
-        ridge = chr(ord(rd) + 1)                # mid-band wall/plate storeys
         for yy in range(y0, y1 + 1):
             for xx in range(x0, x1 + 1):
                 g.put(xx, yy, "0", "0")         # solid mass (kit stone)
-                floors[yy][xx] = rd if yy in (y0, y1) else ridge
+                floors[yy][xx] = "0"            # roof flush at wall top
         front = y1 if y1 < L.G // 2 else y0     # facade faces the street
         for x in (b["marker"][0], b["marker"][0] + 1):
             g.clear(x, front)                   # 2-wide storefront mouth
