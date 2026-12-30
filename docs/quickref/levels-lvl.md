@@ -48,7 +48,9 @@ walls:                    # wall-piece grid; glyphs below
 wallKits:                 # per-wall-cell kit index (digit = kits[i]); parity with walls;
 - '....'                  # OPTIONAL — absent means kit 0 [Dooleys corpus]
 wallKitsAbove:            # storey-keyed upper wall layers: [{storey: N, rows: [...]}]
-                          # — upper-storey facade/roof walls [metadata; probe: KitProbe]
+                          # — parses, but our wall glyphs are UNKNOWN CELLS there
+                          # ("unknown cell '0'" — KitProbe_1 load failure); glyph
+                          # alphabet undecoded; roofs come from floors plates
 terrain:                  # corner-grid heightfield: 2*sizeY+1 rows of 2*(2*sizeX+1)
 - '..................'    # chars — one two-char base-20 pair per corner
                           # (dv '0'-'9'=0..9, 'a'-'j'=10..19; value = dv(a)*20+dv(b));
@@ -117,6 +119,27 @@ spawnZones:               # editor auto-generates a 4x4-cell zone grid ("x y w h
   (door +4, wardrobe +9 in the one observed building). x is shared with the wall grid.
   Decode confidence: moderate (fits both observed placements exactly); re-verify on
   the next editor-placed save.
+
+## Campaign-piece placement on custom levels (the two-frame model)
+
+Every campaign piece spawned on a custom scene obeys a two-frame discipline —
+**our validated-tooling semantics mirroring the editor Problems panel (validator
+E13, panel count 1:1)**, never engine-loader evidence:
+
+- **Two frames**: the editor frame reads spawn coordinates directly against the
+  .lvl grid (`walls[y][x]`); the game frame mirrors them (`walls[sizeY-1-y][x]`).
+  A placement must be legal in both.
+- **Medium-piece footprints**: a Medium piece covers `[y..y+1]×[x..x+1]` from its
+  anchor — four cells, in both frames. (`2x2Exit` spans the same, E12.)
+- **Rim blocking**: the board's outermost ring (row/col 0 and size-1) is
+  force-unwalkable (`ForceOuterRingBlocking`) — any footprint cell on the rim is
+  defective in both frames.
+- **Severity split**: wall/rim/off-board cells where both frames agree = **error**
+  (the editor's count, 1:1); single-frame disagreement = **warning/note** (game
+  frame = runtime visual); heroSpawns are checked 1×1 (E9) under the same frames.
+- **Self-mirror bands** (the middle two rows/cols) are both-frame-safe by
+  construction — the dev-town's street band (rows 15/16) carries the doors,
+  merchants and city life for exactly this reason.
 
 ## Visual decode via battlemap export (evidence: render×1 + authored-corpus roundtrip)
 
