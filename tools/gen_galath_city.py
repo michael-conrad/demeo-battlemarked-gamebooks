@@ -182,6 +182,23 @@ def build_city():
         for x in range(L.G):
             if g.walls[y][x] == S[0] and floors[y][x] == ".":
                 floors[y][x] = "0"
+
+    # ---- RENDERING DISCRIMINATOR: one lone test gable (no walls, no plates)
+    # on empty grass near the SW corner — if this renders, terrain+encoding
+    # are fine and the hidden gables are being masked by building plates.
+    tx0, tx1, ty0, ty1 = 3, 8, 27, 31
+    c0, c1 = 2 * ty0, 2 * ty1 + 2
+    mid, half = (c0 + c1) / 2, (c1 - c0) / 2
+    for cy in range(c0, c1 + 1):
+        v = 50 - (50 - 20) * abs(cy - mid) / half
+        for cx in range(2 * tx0, 2 * tx1 + 2 + 1):
+            terrain[cy][cx] = enc(round(max(0, v)))
+    tmask = [["."] * nc for _ in range(nr)]
+    for cy in range(c0, c1 + 1):
+        for cx in range(2 * tx0, 2 * tx1 + 2 + 1):
+            tmask[cy][cx] = "z"
+    layers.append({"texture": "wood_tiling_planks",
+                   "rows": ["".join(r) for r in tmask]})
     w, k = g.dump()
     return w, k, ["".join(r) for r in floors], layers, ["".join(r) for r in terrain]
 

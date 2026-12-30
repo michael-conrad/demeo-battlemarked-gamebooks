@@ -247,3 +247,18 @@ either wallKitsAbove decoded or prefab wall pieces (Dock Wall Corner 1u 01,
 6 m tall, is a known live candidate).
 ground: editor screenshot + corpus wall/floors pair census.
 
+## L63 — peaked wooden gable roofs RENDER (screenshot verdict)
+The gabled terrain roofs on the town render: straight slopes from a
+1-storey eaves line to 2/2.25-storey ridges (apoth/scroll 40, smithy/
+temple 45), vertical drop at eave rim + gable ends, all painted
+wood_tiling_planks — visible on screen as sloped tan/brown roof surfaces
+riding the solid wall masses. Lone-test-gable discriminator (no walls/
+plates, SW grass) also rendered — terrain + pair encoding are sound; the
+earlier "flat render" was a STALE FRAME (screenshot taken immediately
+after deploy, before the editor's live reload completed — editor live-
+reloads per the dev, but the frame lags). DISCIPLINE: after deploy, wait
+for the reload to land before reading the screen; a second delayed shot
+is the check. Roofs are now peaked + wooden per the dev's verdicts; ridge
+height/pitch tuning is open if the mass reads low.
+ground: editor screenshots (immediate vs +12s), generator diff, Player.log.
+
