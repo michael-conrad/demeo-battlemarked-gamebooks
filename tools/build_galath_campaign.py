@@ -66,7 +66,7 @@ CITY_INTRO = '''encounter CityIntro "First steps in Galath" on startRound(round:
     if flags(flags: [GalathTownVisited]) goto end;           // @120,20
     flags(set: [GalathTownVisited]);                         // @120,60
     popup {                                                  // @120,100
-        page(text: "GALATH'S CROSSING (dev board). One avenue runs north to south, one street east to west; the Apothecary, Scroll Emporium, Smithy and Temple hold four sealed courtyards around the plaza — each door opens its own store interior. The ring wall is broken by the north, south and east gates.");  // @140,140
+        page(text: "GALATH'S CROSSING (dev board). One avenue runs north to south, one street east to west; the Apothecary, Scroll Emporium, Smithy and Temple hold four walled courtyards around the plaza — each door opens its own store interior. The ring wall is broken by the north, south and east gates.");  // @140,140
     }
     end;                                                     // @120,240
 }'''
