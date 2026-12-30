@@ -276,7 +276,7 @@ def parse_campaign(d: dict, path: str, probs: _Problems) -> Campaign:
     for i, fl in enumerate(_need_list(d, "flags", path, probs, required=False) or []):
         p = f"{path} [flags[{i}]]"
         scope = _need_str(fl, "scope", p, probs) or "Campaign"
-        if scope not in ("Campaign", "ScenarioStep"):
+        if scope not in ("Campaign", "ScenarioStep", "Scenario"):
             probs.warn(p, f"unobserved flag scope {scope!r}")
         fid = _need_str(fl, "id", p, probs) or ""
         c.flag_ids.add(fid)
@@ -357,8 +357,8 @@ def parse_campaign(d: dict, path: str, probs: _Problems) -> Campaign:
         if mk not in V.MARKER_KINDS:
             probs.warn(sp, f"unobserved markerKind {mk!r} (only {sorted(V.MARKER_KINDS)} observed)")
         icon = _need_str(sc, "markerIcon", sp, probs) or ""
-        if not icon.startswith("MapMarkersIcon_"):
-            probs.warn(sp, f"markerIcon {icon!r} does not start with MapMarkersIcon_")
+        if not (icon.startswith("MapMarkersIcon_") or icon.startswith("icon_")):
+            probs.warn(sp, f"markerIcon {icon!r} does not start with MapMarkersIcon_ or icon_")
         scenario = Scenario(
             id=_need_str(sc, "id", sp, probs) or "",
             displayName=_need_str(sc, "displayName", sp, probs) or "",

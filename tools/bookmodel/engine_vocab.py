@@ -11,10 +11,10 @@ TRIGGERS: dict[str, tuple[str, ...]] = {
     "startRound": ("round",),
     "repeatingRound": ("round", "every"),
     "allEnemiesDead": ("round",),
-    "tileEntered": ("round", "tiles"),
+    "tileEntered": ("round", "tiles", "marker"),   # marker observed as None [DMC]
     "endOfStep": ("round",),
     "interact": (),
-    "custom": (),  # open-questions: spelling/args unexercised
+    "custom": ("round",),  # exercised ×6 in DMC (spelling + round arg); semantics unproven
 }
 
 STATEMENTS: frozenset[str] = frozenset({
@@ -90,10 +90,14 @@ GROUND_TEXTURES: frozenset[str] = frozenset({
     "forest_grass_no_grid_ruins", "forest_grass_no_grid_ruins_2", "limbo_ground",
     "limbo_ground_cracks", "mud_01", "mud_01_mossy_stone", "mud_01_mud",
     "mud_01_mud_2", "mud_01a", "mossy_stone", "mud_01_mud",
+    # committed reference corpus (DMC/Ruine)
+    "stone_ground_moss_aitw", "snow_dirty_01",
 })
 
-# Observed marker vocabularies (corpus)
-MARKER_KINDS = {"mainQuest"}            # observed; anything else warns
+# Observed marker vocabularies (corpus: sample campaigns + the committed reference
+# books DMC/Ruine — markerKinds dungeon/sideQuest proven there; our generated books
+# contribute nothing here)
+MARKER_KINDS = {"mainQuest", "sideQuest", "dungeon"}
 SCENE_VERSION = 13                      # observed .lvl "version"; loader gates on format version
 SCENE_MIN_SIZE, SCENE_MAX_SIZE = 3, 128  # loader-enforced per axis [log: size probe]
 

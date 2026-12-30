@@ -231,7 +231,7 @@ def parse_lvl(d: dict, path: str, probs: _Problems) -> Lvl:
     for pr in d.get("prefabs") or []:
         pp = f"{path} prefab {pr.get('name') or '?'}"
         kind = pr.get("kind") or "prop"
-        if kind not in ("prop", "door"):
+        if kind not in ("prop", "door", "ladder", "stairs"):
             probs.warn(pp, f"unobserved prefab kind {kind!r}")
         if kind == "door" and not (pr.get("spawn") == "door" and pr.get("piece")):
             probs.warn(pp, "door prefab without spawn: door / piece: <engine piece>")
