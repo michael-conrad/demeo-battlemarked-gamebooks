@@ -262,3 +262,18 @@ is the check. Roofs are now peaked + wooden per the dev's verdicts; ridge
 height/pitch tuning is open if the mass reads low.
 ground: editor screenshots (immediate vs +12s), generator diff, Player.log.
 
+## L64 — THE ROOF CONCEPT (dev-decoded): terrain CANNOT make roofs
+Dev: "that is sculpted into a peaked form." Terrain is SCULPTED geometry:
+even a triangular profile renders smoothed/rounded — no crisp planar
+faces, no sharp ridge, no overhang silhouette. A roof is architectural
+geometry; the terrain system and plates cannot express it. CONSEQUENCE:
+peaked roofs come only from real roof PIECES in the game's asset set
+(editor-picker harvested, per the live-name rule). Terrain roofs
+(sculpted triangles) and inset "slopes" are retired; the town reverted to
+the verified building state: solid wall masses + flat roofs flush at the
+wall top, per-building groundLayers paint. The lone test gable and the
+PeakRoof gable prisms were sculpture probes, not roof probes — their
+verdict is now read correctly: shapes render, but they will always read
+sculpted, never architectural.
+ground: editor screenshots + dev verdict.
+
