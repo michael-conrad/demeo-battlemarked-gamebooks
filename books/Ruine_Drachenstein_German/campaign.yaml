@@ -1,6 +1,6 @@
 schemaVersion: 24
 guid: 7986d5daf6534779817714f88b76a4ed
-revision: 21
+revision: 58
 lastEditedBy: 8f6332d54a47971cb7d51e4fc42eff85929549e60e6648bc3115e160ced39a7e
 lastEditedBySignature: 50dfd955706ba61dc25ffc4417e3eb3898e4deff58dcda6ef87653f1e6b1569b
 displayName: Ruine Drachenstein (German)
@@ -19,6 +19,9 @@ flags:
 - id: flag_3
   displayName: enemys killed
   scope: Campaign
+- id: flag_4
+  displayName: tot check
+  scope: ScenarioStep
 enemyLists:
 - id: enemyList_1
   displayName: Encounter 1 Enemy List
@@ -403,6 +406,9 @@ pieces:
   aiBehaviour: BuffingBrawler
   spawnWith:
   - DeflectSpell
+  - GlyphOfWarding
+  immuneTo:
+  - Stunned
 - id: piece_15
   displayName: Elite Skelett Bogenschütze
   kind: creature
@@ -412,7 +418,7 @@ pieces:
   size: Medium
   showBaseplate: true
   visualScale: 1.3
-  hp: 25
+  hp: 35
   attack: 5
   movementRange: 3
   cards:
@@ -423,8 +429,9 @@ pieces:
   barkGroup: Skeleton
   tags:
   - Polymorphable
-  - Shovable
   - SleightOfHandTarget
+  immuneTo:
+  - Stunned
 scenes:
 - version: 13
   file: levels/Dragon_Castle.lvl
@@ -671,6 +678,7 @@ scenarios:
           - 7
           piece: Chest
           interaction: interaction2
+          interactionUses: once
           rotation: 0
         - at:
           - 11
@@ -794,7 +802,7 @@ scenarios:
           piece: piece_7
           rotation: 225
         - at:
-          - 31
+          - 30
           - 2
           piece: BlackRaven
           rotation: 270
@@ -913,7 +921,7 @@ scenarios:
           - 4
           - 7
           piece: Chest
-          rotation: 270
+          rotation: 135
         - at:
           - 16
           - 11
@@ -1126,3 +1134,22 @@ scenarios:
       enemyList: enemyList_2
     exitCriterion: keyAndNoEnemiesNear
     encountersFile: encounters/scenario_4.level_3.enc
+  - id: level_6
+    type: shop
+    displayName: Shop 3
+    enableAiDirector: false
+    friendlyArea: false
+    shop:
+      slots:
+      - kind: class
+      - kind: class
+      - kind: class
+      - kind: class
+      - kind: potion
+      - kind: potion
+      - kind: potion
+      - kind: potion
+      - kind: general
+      - kind: general
+      - kind: general
+      - kind: general

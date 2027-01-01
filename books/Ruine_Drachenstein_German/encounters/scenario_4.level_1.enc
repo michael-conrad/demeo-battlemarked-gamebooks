@@ -11,7 +11,7 @@ encounter event_2 "fire" on startRound(round: 1) {          // @44,46
     end;
 }
 
-encounter event_3 "new enemys" on tileEntered(round: 1, tiles: [[20, 10]]) { // @44,46
+encounter event_3 "new enemys" on tileEntered(round: 1, tiles: [[20, 10], [18, 9], [22, 11]]) { // @44,46
 
     wait(seconds: 1.5);                                     // @266,101
     spawnPiece(vfx: VFXD_Impact_Bushpop) {                  // @472,83
@@ -42,16 +42,15 @@ encounter event_6 "Einführung" on startRound(round: 1) {    // @44,46
 
     popup {                                                 // @341,97
         page(text: "„Man erzählt sich, tief im Wald stehe eine Ruine, älter als die Bäume um sie herum, und wer sie betritt, kehre nicht zurück. Unsere Helden haben die Geschichten gehört, sie haben die Warnungen gehört – und sie sind trotzdem gekommen. Ob das mutig war oder töricht, wird sich zeigen, sobald sie die Schwelle überschreiten.“");
-        page();
     }
     end;
 }
 
 encounter event_7 "skill check" on tileEntered(round: 1, tiles: [[22, 29], [23, 29], [21, 29], [22, 28]]) { // @-813.5,-421.5
 
-    popup {                                                 // @-391,-410.5
+    popup {                                                 // @-522,-418.5
         page(text: "Trümmer verperren den Gang. Nur eine schmale Lücke führt hindurch");
-        option(check: ability, ability: Dexterity, dc: 10) {
+        option(text: "Versuche über die Trümmer zu klettern", check: ability, ability: Dexterity, dc: 10) {
             popup {                                         // @-122.648865,-397.516541
                 page(text: "Du kriechst unversehrt hindurch");
             }
@@ -67,11 +66,11 @@ encounter event_7 "skill check" on tileEntered(round: 1, tiles: [[22, 29], [23, 
     }
 }
 
-encounter event_8 "skill check dornen" on tileEntered(round: 1, tiles: [[21, 11], [22, 11], [22, 10], [21, 10]]) { // @44,46
+encounter event_8 "skill check dornen" on tileEntered(round: 1, tiles: [[21, 10], [26, 13], [23, 12]]) { // @44,46
 
     popup {                                                 // @270,111
         page(text: "„Dornenranken und dichtes Gestrüpp versperren den Weg. Jeder falsche Schritt bedeutet Kratzer – oder Schlimmeres.“");
-        option(text: "", check: ability, ability: Dexterity, dc: 12) {
+        option(text: "Bahne dir vorsichtig einen Weg hindurch", check: ability, ability: Dexterity, dc: 12) {
             popup {                                         // @556,151
                 page(text: "„Du findest die schmalen Lücken zwischen den Dornen und schlüpfst unversehrt hindurch.“");
             }
@@ -90,7 +89,7 @@ encounter event_9 "skill feuerstelle" on tileEntered(round: 1, tiles: [[26, 16],
 
     popup {                                                 // @297,113
         page(text: "„Zwischen den Bäumen liegt eine alte Feuerstelle. Die Asche ist kalt, aber jemand war hier – und nicht vor allzu langer Zeit.“");
-        option(check: ability, ability: Wisdom, dc: 11) {
+        option(text: "Untersuche die Feuerstelle", check: ability, ability: Wisdom, dc: 11) {
             popup {                                         // @66,228
                 page(text: "„Im Aschebett findest du einen vergessenen Beutel mit Münzen.“");
             }
@@ -102,6 +101,9 @@ encounter event_9 "skill feuerstelle" on tileEntered(round: 1, tiles: [[26, 16],
             }
             end;
         }
+        option(text: "Geh weiter") {
+            end;
+        }
     }
 }
 
@@ -109,7 +111,7 @@ encounter event_10 "skill kräuter" on tileEntered(round: 1, tiles: [[25, 18], [
 
     popup {                                                 // @-112,-126
         page(text: "Am Wegesrand wachsen seltene Beeren. ");
-        option(check: ability, ability: Intelligence, dc: 13) {
+        option(text: "Pflück die Beeren", check: ability, ability: Intelligence, dc: 13) {
             popup {                                         // @138,-90.5
                 page(text: "du sammelst genug für eine Heilung.");
             }
@@ -122,5 +124,29 @@ encounter event_10 "skill kräuter" on tileEntered(round: 1, tiles: [[25, 18], [
             applyStatusEffects(effects: [Poison], actors: [HeroMain]); // @400.16626,231.022217
             end;
         }
+        option(text: "Lass die Beeren in ruhe") {
+            end;
+        }
     }
+}
+
+encounter event_11 "skill hinterhalt" on tileEntered(round: 1, tiles: [[27, 30], [27, 29]]) { // @44,46
+
+    popup {                                                 // @309,75
+        page(text: "„Du spürst es, bevor du es hörst: Etwas ist hinter dir. Die Luft verändert sich, die Stille wird schwer – und dann bewegt es sich.“");
+    }
+    wait(seconds: 0.5);                                     // @548.3688,162.3252
+    parallel {                                              // @328,277
+        lane {
+            spawnPiece(vfx: VFXD_Impact_Bushpop) {          // @59,278
+                spawn(piece: VineBlight, at: [25, 27], facing: fixed, rotation: 45);
+            }
+        }
+        lane {
+            spawnPiece(vfx: VFXD_Antagonize_start) {        // @579,542
+                spawn(piece: MimicActive, at: [27, 27], facing: fixed, rotation: 0);
+            }
+        }
+    }
+    end;
 }
