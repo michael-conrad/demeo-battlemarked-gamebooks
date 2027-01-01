@@ -89,13 +89,13 @@ floors:
 - '.................................11.....'
 - '.................................11.....'
 walls:
-- '........................................'
+- '......bb................................'
 - '........................................'
 - '........................................'
 - '........................................'
 - '........................................'
 - '.......111...111........................'
-- '.......111...1111....bbbb1..............'
+- '.......11c...c111....bbbb1..............'
 - '.................C2222C222..............'
 - '.................2.......C..............'
 - '.................2.......2..............'
@@ -107,14 +107,14 @@ walls:
 - '.............0..0..............a0.......'
 - '.............0000...bb1111111a..........'
 - '...0bbcbbcbb........bb..................'
-- '...........b........bb..................'
+- '...........b........bb...............a..'
 - '...........b........bb..................'
 - '...........c........bb..................'
 - '...........b00000000b...................'
 - '...........0........a...................'
 - '...........0........0...................'
 - '...........0.......baababa.abbbaaaaaaa..'
-- '...aaaaa.aa0.........a...........a......'
+- '...baaaa.aa0.........a...........a......'
 - '...........a.........a..................'
 - '...........a.....................a......'
 - '.....................a..1bb.bbb110......'
@@ -122,15 +122,15 @@ walls:
 - '...00a.abbbb000bbba.aaa.1......11aaaaa..'
 - '...0....a.......a.....a.1.111..11aa.....'
 - '........a.......a.....0.b.b.1..11aa.....'
-- '........a.......a.....0.b.b.11111Ba.....'
+- '........a.......a.....0.b.b.c1111Ba.....'
 - '........a..aa...a.....0Bb.b......BB.....'
 - '........a..ab...a.....0..........BB.....'
 - '...0....a..ba.........B..........BB.....'
 - '...........aa...a................BB.....'
 - '........a.......a.....0..........BB.....'
-- '........a................0.......BB.....'
+- '........a................0.......Bb.....'
 wallKits:
-- '........................................'
+- '......00................................'
 - '........................................'
 - '........................................'
 - '........................................'
@@ -148,7 +148,7 @@ wallKits:
 - '.............2..2..............00.......'
 - '.............2222...0000000000..........'
 - '...000000000........00..................'
-- '...........0........00..................'
+- '...........0........00...............0..'
 - '...........0........00..................'
 - '...........0........00..................'
 - '...........0000000000...................'
@@ -198,7 +198,7 @@ wallKitsAbove:
   - '........................................'
   - '........................................'
   - '...................1..1.1...1...........'
-  - '........................................'
+  - '...1....................................'
   - '........................................'
   - '........................................'
   - '........................................'
@@ -212,7 +212,7 @@ wallKitsAbove:
   - '...........1............................'
   - '........................................'
   - '........................................'
-  - '........................................'
+  - '..................................1.....'
 - storey: 2
   rows:
   - '........................................'
@@ -221,7 +221,7 @@ wallKitsAbove:
   - '........................................'
   - '........................................'
   - '........................................'
-  - '........................................'
+  - '.........1...1..........................'
   - '.................2.......2..............'
   - '.................2.......2..............'
   - '.................2.......2..............'
@@ -248,7 +248,7 @@ wallKitsAbove:
   - '........................................'
   - '........................................'
   - '........................................'
-  - '........................................'
+  - '............................1...........'
   - '........................................'
   - '........................................'
   - '........................................'
@@ -395,21 +395,21 @@ groundLayers:
   - '.................................................................................'
   - '.................................................................................'
   - '..............abbba......................aaa.....................................'
-  - '............ceegffdb........bddba.......abccb............abba........abcba.......'
-  - '..........aejnomljgecbcbabceilkhc.......bdeeca........abcefdca......acefeb.......'
-  - '..........cjqsssqlihggfffgilqurohb....aacfhecaaaba...adeikjigda.....chkkhda......'
-  - '........abgnqpqqqmkjkklllmosxtqojc..acdehikhdbdefeb..beilnnljfca....fmooida......'
-  - '.......abdhnlmoqqmklmnnnortvvsrpjc..dgjlponkfcglmjea.bfknooligdb..adjpspjd.......'
-  - '.......acgimklqspnkkmmmnonppqssqicaafkoqrtspkjnqqmga.bfjmmkjgfca.abgmsrmgb.......'
-  - '.......cfhjkmnrsolkklkllmnmnpsqlgdabfkortsssportsmfa.beijhgedcba.adkproid........'
+  - '............ceegffdb........bddba.......abccb............aaba........abcb........'
+  - '..........aejnomljgecbcbabceilkhc.......bdeeca........abcefdca......aced.........'
+  - '..........chmqssqlihggfffgilqurohb....aacfhecaaaba...adeikjigda.....chkg.........'
+  - '........abgghnqqqmkjkklllmosxtqojc..acdehikhdbdefeb..beilnnljfca....fmoj.........'
+  - '........bdhcckoqqmklmnnnortvvsrpjc..dgjlponkfcglmjea.bfknooligdb..adjpsl.........'
+  - '.......acgfadkqspnkkmmmnonppqssqicaafkoqrtspkjnqqmga.bfjmmkjgfca.abgmsrl.........'
+  - '.......cfhfeimrsolkklkllmnmnpsqlgdabfkortsssportsmfa.beijhgedcba.adkproib........'
   - '.......bfjjjjlpomkhjllmllklnnomlifcbdilmoorrpoppmie..acgjhffedb..agkppkea........'
   - '.......chklifhjjighknnnnmljiiinoolfbbeggfhmnomjjgda..adhjklkigca.bfknkhb.........'
   - '.......djppkgfjjhghlpsqpomjgeiqsrrkdaabbbdfghfecaa....dilnponkea.beikjea.........'
-  - '......afnolljjkmlllnrponnmkggnspprpgcaaaabbcecbbaa...aejnqsqnkea.adgjhe..........'
-  - '......agokhhlmprrpppqmnllnlklrtporqhecbaabccddefedcbabejpttqlhca..cfiigb.........'
-  - '......afnieejptxwurrrmmlknnnpuqoorniffeccdefhjlmmkjgecdiptsoiea...cgjjgc.........'
-  - '.......dniccjpvwvurqonmknpppqqpkmrlijkkjhghilorrptsokfcinrplfa....bhkljda........'
-  - '.......eolddhmqusspmolnlntsspljjkmhinrsqmkjkmqronqutojdfjmmjea....bhllhea........'
+  - '......afnnlljjkmlllnrponnmkggnspprpgcaaaabbcecbbaa...aejnqsqnkea.adgjhe..........'
+  - '......agljhhlmprrpppqmnllnlklrtporqhecbaabccddefedcbabejpttqlhca..cfiigb.........'
+  - '......aflgeejptxwurrrmmlknnnpuqoorniffeccdefhjlmmkjgecdiptsoiea...cgjjgc.........'
+  - '.......dmhccjpvwvurqonmknpppqqpkmrlijkkjhghilorrptsokfcinrplfa....bhkljda........'
+  - '.......eokddhmqusspmolnlntsspljjkmhinrsqmkjkmqronqutojdfjmmjea....bhllhea........'
   - '......agolfcdimqqsnjljhkorstpmjflkgiqpqqpkiikoronquvqkfeghhfc.....djnlhda........'
   - '......bfmnhfefkorqkgejiinruvvrlhnihkrqprnhffgjnprtusojfddeecaa...afjooib.........'
   - '......beimnjjlnormhedglmosvwxvrlmhhkqqrqjeccdfjlmopolhedcccbba...afkookeb........'
@@ -420,17 +420,17 @@ groundLayers:
   - '........abejnrssrstvxxvsqnnorsrolllmjlkjgfffghiiihgedbabcdfffedca....aabbbaa.....'
   - '........adhmqtuutpqtyzzxspnpqqpoooolkkjihhghijkllljhfdcbcdffffdca.bcdcbabbaa.....'
   - '........bejosvwupklpvzzyvrnmnnnmprqmkkjkkjjjkmopqqomjgeccdeffedbaaehigcaaaaa.....'
-  - '.......acglquwwrniinuzzzwsomlkmmooponmlmmmllnprqtvurnkhecdeeedcbacglmjeaaaa......'
-  - '.......achlruwwsnjinuzzzwsomkkjkloononopqpooprutuwzwrnjfddeeedca.chmnmfa.........'
-  - '.......adhmruvusonnruyzxuqomljjjkmnopprssrqpprvuvxzzupkgeefffecbacglnmga.........'
-  - '.......adhmqssrqprrswyyvtqnmkjjklnnoqstuutrppqtwxyzzvqlhggghhgecaadimlica........'
-  - '.......adhloqqpnoqtwxyxuspomkjkkmnpqrtuvvtronoquvyzxuqlihijjjifdb.cflljfb........'
-  - '.......bdhknoommnquwyxwutrpomlkkmoprssuvvurommopsvvurokiiklmljhebabehkifc........'
-  - '.......behknnnlmnrvxxxvusnkmpnllnoomoosvvuspmmlmosrqoljjjlmnmkheba.bfggea........'
-  - '......abeilnonmmorvwvvwurmijnqnnoonmmpsvwvtqpommqqpnljiikmnonkhdbaacefeca........'
-  - '......acfjmpqqppqsusrtvvtokmrtqpoppopruwxxvtrrqqrqoljihikmnonkgdbbceffeca........'
-  - '......acfjorstrrrssqnouvvtqttvsqqqqrrtuwxywvutttsqnkhghikmnnmjgdcegiiigeba.......'
-  - '......acfkpuwuttutspnptuxywyyvsrqrrrstuwxxwvuuutspmjgfgikmnnmjgefhjmmljgda.......'
+  - '.......acglquwwrniinuzzzwsomlkmmooponmlmmmllnprqtvurnkhecdeeedcbacglmje..aa......'
+  - '.......achlruwwsnjinuzzzwsomkkjkloononopqpooprutuwzwrnjfddeeedca.chmnm...........'
+  - '.......adhmruvusonnruyzxuqomljjjkmnopprssrqpprvuvxzzupkgeefffecbacglne...........'
+  - '.......adhmqssrqprrswyyvtqnmkjjklnnoqstuutrppqtwxyzzvqlhggghhgecaadimc...........'
+  - '.......adhloqqpnoqtwxyxuspomkjkkmnpqrtuvvtronoquvyzxuqlihijjjifdb.cflf...........'
+  - '.......bdhknoommnquwyxwutrpomlkkmoprssuvvurommopsvvurokiiklmljhebabehk...........'
+  - '........ehknnnlmnrvxxxvusnkmpnllnoomoosvvuspmmlmosrqoljjjlmnmkheba.bfggea........'
+  - '........eilnonmmorvwvvwurmijnqnnoonmmpsvwvtqpommqqpnljiikmnonkhdbaacefeca........'
+  - '........fjmpqqppqsusrtvvtokmrtqpoppopruwxxvtrrqqrqoljihikmnonkgdbbceffeca........'
+  - '.......cfjorstrrrssqnouvvtqttvsqqqqrrtuwxywvutttsqnkhghikmnnmjgdcegiiigeba.......'
+  - '.......cfkpuwuttutspnptuxywyyvsrqrrrstuwxxwvuuutspmjgfgikmnnmjgefhjmmljgda.......'
   - '......acfkqxxxvwwurqrrtuwyzywurqrqrrsttuwwvttttsrolhgghjmnoomkhghknpqolhfcaa.....'
   - '......abfkrzyxxxxuqooprtvxxvtrqpqrrsttttuusrrrsrpnkihhjlnopomkjijmprrpmjgdba.....'
   - '.......bflswvwwwyuolmortuvutqoonpqrststsusrqrrsspnlkkkmnoponmkjjkmpqqolifdcba....'
@@ -438,14 +438,14 @@ groundLayers:
   - '......adhnppnpprttmkknqstutrpnmnoqrrspnpsuttrqnmoppopqpponljihhhijkkjifecbba.....'
   - '......bejopnnnpooqmkknqttusqqpooqrqrqomptuvwspnnprrqqqqomlihgffffgghiihfcba......'
   - '......bfkpronpopnomllortuuqorrrqrqsronnqtuuvuqppqurpppomkigedddddegjnpomieb......'
-  - '......bfjnqrqrroopmlmpsuwurprqqpoppqnprrrrrturprttqonllkigecbbbbcflrwutsqjda.....'
+  - '......adjnqrqrroopmlmpsuwurprqqpoppqnprrrrrturprttqonllkigecbbbbcflrwutsqjda.....'
   - '......bfjpsttustrommosvwxurqrssrprqqqqqqpoonqrqssqnmljihfeddcbabekszwusstogb.....'
   - '......bfmsxvuvuutomoquwxxwutuvvuussqpopqpnmklmnppomljjhfeeeddcdflszzyvutsric.....'
   - '......bgmuxwwxxxtomosuvxyyxxwwvtsqpoopqssrnkiikmnomlkjiheeeeffjovzzzyyxwwric.....'
   - '......bffntyyyyxspopuvwwyzyxvutsqomlnqvvuutoihhkmnnnmlkjhgffhkpvzzzzzzyyxogb.....'
-  - '......bccepzxxvwtoorvuttvxxwuttromkjnuxwuuxtmhhjlnopppomjhfhjnpvzzzzzzzzsjda.....'
-  - '......bcccpyuqpqspptuqppsvwvuuusoliipruutqrxqifhknprrsrolihiopswyzzzzzzrkea......'
-  - '......accgqxslknrpqurnlmpuxwwxxvrmjknoppkefmtkfgjmprsssqnkjlsrswyzzzzunhca.......'
+  - '......accepzxxvwtoorvuttvxxwuttromkjnuxwuuxtmhhjlnopppomjhfhjnpvzzzzzzzzsjda.....'
+  - '.......cccpyuqpqspptuqppsvwvuuusoliipruutqrxqifhknprrsrolihiopswyzzzzzzrkea......'
+  - '......accgqxslknrpqurnlmpuxwwxxvrmjknoppkefmtkfgjmprsssqnkjlsrswyzzzzunhb........'
   - '......adjqxvrmimqosrommnpuxvtsuxtpoppoplc..cpmgfiloqsssrpnorsrsvyzzzrjea.........'
   - '......aejqxytonopptqooprtwwronquvrwtstunb..amoggilnpqrrsqrtwutuwyzzqida..........'
   - '......bfkrxzwtsroptrqrtvwzvpkkntxxxrrszqg..eopiijmopqqrruwyyxxxyzypida...........'
@@ -475,25 +475,25 @@ groundLayers:
   - '.................................................................................'
   - '.................................................................................'
   - '.................................................................................'
-  - '..................................aaaaa...aaaaaa.......aa........................'
-  - '.................................abccccbbabccccbaaa.abcdddccbaa...aabbbaa........'
-  - '................................abcefghgfeeefffedbbbcfhkllljhfcbabdefgfeca.......'
-  - '................................acehkmnnlkjjjjihgedehmqvyyxuqlheegknqqnkgda......'
-  - '................................bcfkosvwvtqoonmljhhjntyxwutvwtnkkovzywutnhca.....'
-  - '................................bcglszyywtrusrqomkkntyvuqopqsvtprxzzwroorlfb.....'
-  - '................................acgnwwvurqorvutspnnqyxuqnllnptwuxzzxrkikqohc.....'
-  - '................................acgovspnjklotwsnmpruzxtolkknqsvvzzxskedhpqhca....'
-  - '................................acgotokihfgjopliimsuzxtpmmopstwuyyvohbdksphca....'
-  - '................................acfmtokhfgggjkhfgmtuzxuqprsuvwtrwytlecgovngc.....'
+  - '..................................aaa......aaaaa.......a.........................'
+  - '.................................abcccb..abccccbaaa.abcdddccb.....aabbb..........'
+  - '................................abcefghgfeeefffedbbbcfhkllljhfcbabdefgfec........'
+  - '................................acehkmnnlkjjjjihgedehmqvyyxuqlheegknqqnkgc.......'
+  - '................................bcfkosvwvtqoonmljhhjntyxwutvwtnkkovzywutn........'
+  - '................................bcglszyywtrusrqomkkntyvuqopqsvtprxzzwroog........'
+  - '................................acgnwwvurqorvutspnnqyxuqnllnptwuxzzxrkikd........'
+  - '................................acgovspnjklotwsnmpruzxtolkknqsvvzzxskedhh........'
+  - '................................acgotokihfgjopliimsuzxtpmmopstwuyyvohbdkp........'
+  - '................................acfmtokhfgggjkhfgmtuzxuqprsuvwtrwytlecgovne......'
   - '................................acfksqnmkkhhjkjjmqttwywsprttuvqpuysmggmtrkeb.....'
   - '................................acfjotsstrmlkmppssrstyvrponoqspotxtokmrwohdb.....'
   - '................................acehknpqpomlmnppoooorvvqnljkloqpsxuqopuslgda.....'
   - '.................................acegijjihgghijkjjjmquupligiloqqsxvsprupjfca.....'
   - '..................................bcdeeedcccdeefffgkotupjffinrpprvwtqqsnheca.....'
-  - '...................................aabbaaaaaaabbbbdimsvqjfgkqqonoruspppkfdba.....'
-  - '................................................a.bflqvqlhjnrpmklnqronojfcba.....'
-  - '..................................................adinstpmmppmjiikormmqmieba.....'
-  - '..................................................acfjnqrrqomjgfgjooklpsmgca.....'
+  - '...................................aabbaaaaaaabbbbdimsvqjfgkqqonoruspppkfdb......'
+  - '................................................a.bflqvqlhjnrpmklnqronojfcb......'
+  - '..................................................adinstpmmppmjiikormmqmieb......'
+  - '..................................................acfjnqrrqomjgfgjooklpsmgc......'
   - '...................................................acfikllljhfddejpoiiovqjeb.....'
   - '....................................................acefgggedcbbdipniimtskfb.....'
   - '.....................................................abccccbaa.achoplknsrkfb.....'
@@ -631,17 +631,17 @@ groundLayers:
 - texture: limbo_cracks
   rows:
   - '.................................................................................'
-  - '.................abbbccba........................................................'
-  - '...............acga....dida......................................................'
-  - '...............bg.........dbaa...................................................'
-  - '...............d..............ca.................................................'
-  - '...............e...............ca................................................'
-  - '..............bh...............ea................................................'
-  - '..............di...............da................................................'
-  - '..............ej.....afijgb...fc.................................................'
-  - '..............dnd...chkmnmkgeeca.................................................'
-  - '..............ahlfccfiklmmlifb...................................................'
-  - '...............cgmljkikmnmlida...................................................'
+  - '.................a.....aa........................................................'
+  - '...............a.................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '................................a................................................'
+  - '...............................b.................................................'
+  - '..............a..............aca.................................................'
+  - '..............af...........ada...................................................'
+  - '...............cgc.......agida...................................................'
   - '................bddedddegfeca....................................................'
   - '...................aabbaaa.......................................................'
   - '....................aaaaa........................................................'
@@ -714,18 +714,18 @@ groundLayers:
 - texture: dirt_01_mud
   rows:
   - '...................abbcba........................................................'
-  - '...............acegjlnmifca......................................................'
-  - '..............adipyzzzzvqlgeccbba................................................'
-  - '..............ciszzzzzzzzzvsqnjfca...............................................'
-  - '.............aeozzzzzzzzzzzzzzwnfb...............................................'
-  - '.............bgrzzzzzzzzzzzzzzzsic...............................................'
-  - '.............bhrzzzzzzzzzzzzzzzsib...............................................'
-  - '.............bhqzzzzzzzzzzzzzzzohdccba...........................................'
-  - '.............afpzzzzzytqpsxzzztnkjihfdcba........................................'
-  - '..............dlvzzzwromlmosuuutrqomkhecb........................................'
-  - '..............bgntwwtqonmmnqtxzzwtqomjgdba.......................................'
-  - '..............acgknpoonmlmnptyzyuqnljhfdba.......................................'
-  - '................bdfgiijiiijlpstrmigfeecba........................................'
+  - '...............acegfjnmifca......................................................'
+  - '..............add.........ceccbba................................................'
+  - '..............c...............ccca...............................................'
+  - '..............................cdfb...............................................'
+  - '...............................bdc...............................................'
+  - '...............................dgb...............................................'
+  - '.............................aekhdccb............................................'
+  - '............................flonkjihf............................................'
+  - '..............da...........fpuutrqomh............................................'
+  - '..............bgh.........hqtxyywtqoh............................................'
+  - '..............acgkjhgeefimnptyzyuqnlja...........................................'
+  - '................bdfgiijiiijlpstrmigfeec..........................................'
   - '..................abcdeeeedehjkiecbaaaaa.........................................'
   - '.....................aabbbaabccba................................................'
   - '.................................................................................'
@@ -796,87 +796,87 @@ groundLayers:
   - '.................................................................................'
 - texture: grass_04
   rows:
-  - '.................................................................................'
-  - '.................................................................................'
-  - '.................................................................................'
-  - '.................................................................................'
-  - '.................................................................................'
-  - '.................................................................................'
-  - '.................................................................................'
-  - '.................................................................................'
-  - '.................................................................................'
-  - '.................................................................................'
-  - '.................................................................................'
-  - '.................................................................................'
-  - '.................................................................................'
-  - '......................aaaa.......................................................'
-  - '............abbaaaa..abbcba...aaaa...............................................'
-  - '...........aceedccba.bcddca..bdeeca..............................................'
-  - '...........cegggedddbcefeca.aehihda..............................................'
-  - '.........abfijiigghedfgggfc.afikjfb................................bbbb..........'
-  - '.........bejnmkiiijgfghhhhfddghjifb...............................aceecb.........'
-  - '.........cglonigfhhgffgiikjjiggffc................................bdeedb.........'
-  - '.......aadgkmlhcdggecdcfhjlljgdcb.................................bceedb.........'
-  - '......aabdgihfdbcdeddbbcehjkifcbba.................................bccba.........'
-  - '......abccfhfdbabcdeecbabdfgfeeddca.................................ab...........'
-  - '......acegghfcaabcegfdcbaabdcddggec..............................................'
-  - '......bcgknnjebaadfggfdcbba..bfjjgd..............................................'
-  - '......adjorrnhc.acgfggeddba..bfjkhd........a...aaa...............................'
-  - '......bfjquupidabeffegghfca...ikkhea...aabbcbabceca..............................'
-  - '......beiqwwpjdcdeffggijgc..bejomgcbbccddfffeefhifda.............................'
-  - '......adhnvvrmieggfefhikhb..djppoidcdfggghhhgghklida................aaa..........'
-  - '......acgntwvqmiigfdehjjgc.afkppnhdfhjiihihgffhklid................aabba.........'
-  - '......acglrtutokhfeeehhigc..dhmnjfbehijhfffeddehhfc................abbbba........'
-  - '......acehlppnlkgdbcceffeb..bdhhebbdiihgdccbbaceeca................abbbaa........'
-  - '......abcdfhhiifcaaabbddcb...abb..adhihfb......aaa.................aabba.........'
-  - '.......abbabcdecb....abbbccba.....adgihea...................aaa......aa..........'
-  - '.........a....a........bcegfda....achiidb.....aaa..........aabba.................'
-  - '.........aaa....aaa....adhjifdccbabfhjgd.....abdba...abcba.bcbba.................'
-  - '.......acddca..acddb...bdhlkhgffebceiihc.....ceffca.acefeccdfdba.................'
-  - '.......beggec..cfjifa..adhijiihigddfhifb....adfhgda.begiggffgfca.................'
-  - '.......bfihfc.aejonjd..abeggijjifddgihfc....adhihdb.behihgggggc..................'
-  - '.......beggebaahlqqle...acdefhihfddfhgfb....aegifd..acfgeeeffdb..................'
-  - '.......adeeccbcglpqle....abdffgecadfhhda....acefec...acdcabddba..................'
-  - '.......adeeccdegkllhea...aabdddcaaceedba....abdedb....aa...aa....................'
-  - '......acffeeeghfhghgca.....abccbaabccba......abcba..abaa...aa....................'
-  - '......behigffijgdcccba...acbaaaa.acdccbb....acfeda.bdddb..bcdbb..................'
-  - '......beijjfgiigcabba...dgihe..aceehggec...adgjjgd.ceffcaacefdb..................'
-  - '.......eijhhfiifc.aa....glomhdbcgikmkkgdb..adjnmkdaceffdbbdffeca.................'
-  - '.......cghhghhifb.acddaahmqplgceijlmmjgdb..adimmidabcedb..ceeeb..................'
-  - '.......begghgghfdbdghfdafkomhfdegjjkjheb....bfiigc.aacba..bccca..................'
-  - '.......adfffgfhgfdgilkeadfiffbcdfgeedbb......bddca..........a....................'
-  - '........bcddceffdegjljfa..ca.abbbbbb...............................aaababb.......'
-  - '........aababbdccceghgda......aa..............aaababaa.accaa.aaaaa.bcdeeedb......'
-  - '.......aa...abbbbaabcba..abbba.......bbca..abccdcddccbacefddabccbbcdefihgfda.....'
-  - '......abbcbcdcccaa.abaa..bdedb......bdfgeaacdggghhffdbceghfdccdddccdfghhigea.....'
-  - '.....acdeeefhgfdcbbcddbaacegfdb.....dgjifcadfiklkihfdbceghfdccdddcbcefghgfdb.....'
-  - '.....acdfhjjljjhfffeeeda.cfhgdcbbaabfjljgcadhilmkjhfdaadeeecbcdccbbaccdeedca.....'
-  - '.....dikljjllljkkihfeeca.dgiheegeeddikmjfbacgjlljhfca..abbb.aabaaa..bccdcbaa.....'
-  - '....bgnpnjhkljkjlkhfedb.adikhhhihighkllid..beijjiecb................befeedaa.....'
-  - '....cjqtplihihhkkifdcbb.aehjhiijkjjiljhedbbbehjhfba.....aa..........cefgfdba.....'
-  - '....djospjgffegfhgeccbbaaehihgghjhiiihffffdcehigea.abbacccb.aaa.....ceggfeca.....'
-  - '.....fklkgbdedeeeecccdcbbcefeddeegegfeegigedcefeb.abddedfecbbbba....adefgdcb.....'
-  - '.....cfomebccbbbbbbbdedbaabbb.aabbcccbceggecbcddb.befdfgffcbbcba....aabccdca.....'
-  - '.....bkttlfaaaabbbabcdcca........aaab.bdeedaacdca.dfhggffecabcba......aabbba.....'
-  - '....ajuwwuj.bbdcca.abeffdb........bdedbceeb.bcdcbbehgfcdccbbdddb........aa.......'
-  - '....ajvwwwjaeijib.bbeijjgd........dhiheeffdabcccbbcffeb.a.acfgeca................'
-  - '.....irwwsibgnolgddehlnmjea.aaa..beilkjjiifcabbbaabdcba...adghgca................'
-  - '.....ailoibdhmqmhbehkmmlje.dfgea.aejjkjijjfc.aaa.aabba....adghgda................'
-  - '.......aba.afklkfbfikkjhfcchklie..cfgfeeggfb.......a......acefeca................'
-  - '......acccb.cfgfcaehihfdc.djoolf...ccc.cccc...............aabbba.................'
-  - '.....aceggeb.bca.adhhfca..dhmnjf......................a.befea....................'
-  - '.....aehjieb.....cfjifca...fikhe....................bcddikliea...................'
-  - '.....adhjheb....adilkgb....bijeb...............bbbbacefhkmomgb...................'
-  - '.....abegfea.aaabfjkifb...cgjkhda.bcba........beegcbdihiloolga...................'
-  - '.......bccb.adefehhigda...cinokeacfhfc..acdca.cinnjihjjijilhe....................'
-  - '........abcaafjkhfeigd....dimmje.djljfb.cehfc.elrsojikkihijfeeee.................'
-  - '........deeddgklifdghda...bgkkgcaelmlgcaeijieaflssokgljkjihijmmie................'
-  - '.......cdiiffegigffijgd...bdeeca.dilieaafjkjfadimojijkikmolljqqmf................'
-  - '.......cfiigdcdedefijgd.....bb...begfcaaehhge..dfhfhghjilnllknoke................'
-  - '.......adggdc.ab.bdfgdb...........aaaa.abddca...bcdcghdgiljhfikhe................'
-  - '........bccc......bccc..................aaba......ccffffeffcaeec.................'
-  - '...................................................ccfcdbbbba....................'
-  - '....................................................ccc..aa......................'
+  - suqmpyzzqlouwribabcbaa..........acefggiklmqvvtpnouxwrkebabcdcbceghhgeffgffilnlfb.
+  - zzxtxzywupszzxmffknnkgeccbbaaaa.cehjmquxyzzzzzyssxxyyyqlhjjljhjprononnnmmpvzzxne.
+  - zzzuyvrmmmovzypjomlkijjkmmjgfeddfknqvzzzzzzzzyxtrooptwxysrttqorqmmmmmmmmmmpwzzuha
+  - zzzstommmmmqxztpmmkgfdfijlmpqmjjlpsxzzzzzzzzzyvpmmmmmmruxyyxurtmmmmmmmmmmmmvzzykb
+  - zyvpmmmmmmmmwytmmlhd..aeilmmprpqrtwzzzzzzzzzzxtmlmmmmmmpuxywsnqmmmmmmmmmmmmvzzxmf
+  - yummmmmmmmmmuvpmmlhd...ehkmmmmqrsuxzzzzzzzzzzxtmmmmmmmmmosusnjimmmmmmmmmmmpyzxsok
+  - wommmmmmmmmovsommljgcbcfjlmmmmppprtyzzzzzzzzzyvqmmmmmmmmmmoqnjhhjlmmmmmmmopooqrpm
+  - pmmmmmmmmmmuwurmmmljhhhjklmmmlljklkovwutvxyzyyxwsommmmmmmmmmooljkmmmmmmmorpprvurm
+  - jommmmmmoruxxxvtrstwvwtqmmmmheffeeegkpmmmswyyyyysrusnmmmmmmmmmmmmmmmmmmmmmmoswywo
+  - gpmmmosuwxqpprtwyyzzzzzzxusldaabaabdimmmmnuxyywrlluxvrpmmmmmmmmmmmmmmmmmmmmmmmsxp
+  - fptruwzzzsliiiimrzzzzzzzzxpfa.....achmmmmmuyxupkggmvyxvqmmmmmmmmmnpnmmmmmmmmmmmtr
+  - fquuwyzzzsmlkheehlprsuutqlea.......aelmmmpvvrolgcadimqstpmmmmmmmopmkjlmmmmmmmmmrr
+  - fqssuxzzztqpojdaabdfghgfca..........bfkorqnjiigca..abdeggfefjmmpmhfdcdhmmmmmmmmsr
+  - gpqqtxyytpqrpjea....aabaaa...........abcccbbccb........aa..adgihebaa.abehmmmmmpws
+  - jqqqsvwwpklmmjeaaaa..abbcba...aaaa..........................abbba.......cjmmmrwyu
+  - jsqqrssqogfhiifdccba.bcddca..bdeeca.....................................emmmsxzzv
+  - kqrqqpnmmeaeghggedddbcefeca.aehihda....................................aimmmqxzzr
+  - iosqqommldbfijiigghedfgggfc.afikjfb................................bbbbajmmmmvzwm
+  - fnsrqpmmgcejnmkiiijgfghhhhfddghjifb...............................aceeccgmmmmvxph
+  - dkrrrsphbcglonigfhhgffgiikjjiggffc................................bdeedbcmmmqwvng
+  - dlrrsukdadgkmlhcdggecdcfhjlljgdcb.................................bceedb.dmsvxxsk
+  - dnsrtujcbdgihfdbcdeddbbcehjkifcbba.................................bccba.agpxzzvn
+  - fqtstticccfhfdbabcdeecbabdfgfeeddca.................................ab...bgqxzzxq
+  - jutsssfcegghfcaabcegfdcbaabdcddggec......................................bhqyzzxr
+  - nwtrqqgcgknnjebaadfggfdcbba..bfjjgd......................................bjtzzzzs
+  - pwtpmmedjorrnhc.acgfggeddba..bfjkhd........a...aaa.......................bkxzzzzt
+  - qwsnmmggjquupidabeffegghfca...ikkhea...aabbcbabceca......................cmzzzzzu
+  - rxsnmmifiqwwpjdcdeffggijgc..bejomgcbbccddfffeefhifda.....................dpzzzzzv
+  - rxtpmmjghnvvrmieggfefhikhb..djppoidcdfggghhhgghklida................aaa.afqzzzzzs
+  - tyvsrrkfgntwvqmiigfdehjjgc.afkppnhdfhjiihihgffhklid................aabbabgozzzzzn
+  - qzywvrjfglrtutokhfeeehhigc..dhmnjfbehijhfffeddehhfc................abbbbbelwzzztg
+  - ozzywnheehlppnlkgdbcceffeb..bdhhebbdiihgdccbbaceeca................abbbaacitzzznd
+  - pxzzumhdddfhhiifcaaabbddcb...abb..adhihfb......aaa.................aabba.ahtzzzpd
+  - pxzzvohdbbabcdecb....abbbccba.....adgihea...................aaa......aa..aguzzzuf
+  - tzzzyrjcaa....a........bcegfda....achiidb.....aaa..........aabba.........agyzzzzi
+  - wzzzzuldaaaa....aaa....adhjifdccbabfhjgd.....abdba...abcba.bcbba..........gzzzzzk
+  - zzzzzzogdddca..acddb...bdhlkhgffebceiihc.....ceffca.acefeccdfdba..........gyzzzzk
+  - zzzzzzsjfggec..cfjifa..adhijiihigddfhifb....adfhgda.begiggffgfca.......abagvzzzzk
+  - zzzzzzvkhihfc.aejonjd..abeggijjifddgihfc....adhihdb.behihgggggc......aejkhhrzzzzn
+  - tzzzzzwlgggebaahlqqle...acdefhihfddfhgfb....aegifd..acfgeeeffdb......fqzzvpszzzzr
+  - ozzzzztkgeeccbcglpqle....abdffgecadfhhda....acefec...acdcabddba.....bmzzzzzzzzzzy
+  - lwzzzypjgeeccdegkllhea...aabdddcaaceedba....abdedb....aa...aa.......duzzzzzzzzzzz
+  - jsyzzuokifeeeghfhghgca.....abccbaabccba......abcba..abaa...aa.......fwzzzzzzzzzzz
+  - ktzzzzupligffijgdcccba...acbaaaa.acdccbb....acfeda.bdddb..bcdbb.....etzzzzzzzzzzw
+  - mxzzzzzwpkjfgiigcabba...dgihe..aceehggec...adgjjgd.ceffcaacefdb.....cmzzzzzzzzzzt
+  - rzzzzzzzslhhfiifc.aa....glomhdbcgikmkkgdb..adjnmkdaceffdbbdffeca....afnsqmoyzzzzr
+  - xzzzzzzzsihghhifb.acddaahmqplgceijlmmjgdb..adimmidabcedb..ceeeb......adgfcfqzzzzp
+  - zzzzzzzzmgghgghfdbdghfdafkomhfdegjjkjheb....bfiigc.aacba..bccca........aaacnzzzzm
+  - zzzzzzzsgfffgfhgfdgilkeadfiffbcdfgeedbb......bddca..........a.............aitzzuj
+  - zzzzzzzkdcddceffdegjljfa..ca.abbbbbb...............................aaababb.emtupg
+  - xzzzzzyicababbdccceghgda......aa..............aaababaa.accaa.aaaaa.bcdeeedbcioqmf
+  - rzzzzzyjb...abbbbaabcba..abbba.......bbca..abccdcddccbacefddabccbbcdefihgfdchmpnh
+  - qzzzzzykccbcdcccaa.abaa..bdedb......bdfgeaacdggghhffdbceghfdccdddccdfghhigebfmqpj
+  - pzzzzzwlfeefhgfdcbbcddbaacegfdb.....dgjifcadfiklkihfdbceghfdccdddcbcefghgfdcelqql
+  - rzzzzzsjghjjljjhfffeeeda.cfhgdcbbaabfjljgcadhilmkjhfdaadeeecbcdccbbaccdeedcadkqrn
+  - szzzzzwomjjllljkkihfeeca.dgiheegeeddikmjfbacgjlljhfca..abbb.aabaaa..bccdcbaaciprn
+  - uzzzzzxsnjhkljkjlkhfedb.adikhhhihighkllid..beijjiecb................befeedaabhnpm
+  - tzzzzzyvplihihhkkifdcbb.aehjhiijkjjiljhedbbbehjhfba.....aa..........cefgfdbabgmol
+  - rzzzzyttpjgffegfhgeccbbaaehihgghjhiiihffffdcehigea.abbacccb.aaa.....ceggfecaafkmk
+  - ozzzxrnlkgbdedeeeecccdcbbcefeddeegegfeegigedcefeb.abddedfecbbbba....adefgdcbaeiki
+  - jvzzxngomebccbbbbbbbdedbaabbb.aabbcccbceggecbcddb.befdfgffcbbcba....aabccdcaadhih
+  - hwzzzonttlfaaaabbbabcdcca........aaab.bdeedaacdca.dfhggffecabcba......aabbbabfkmk
+  - izzzzzywwuj.bbdcca.abeffdb........bdedbceeb.bcdcbbehgfcdccbbdddb........accehotur
+  - lzzzzzzwwwjaeijib.bbeijjgd........dhiheeffdabcccbbcffeb.a.acfgeca......bhossuzzzy
+  - pzzzzzwwwsibgnolgddehlnmjea.aaa..beilkjjiifcabbbaabdcba...adghgca.....aixzzzzzzzz
+  - uzzzzumloibdhmqmhbehkmmlje.dfgea.aejjkjijjfc.aaa.aabba....adghgda.....crzzzzzzzzz
+  - zzzzzpcaba.afklkfbfikkjhfcchklie..cfgfeeggfb.......a......acefeca.....evzzzzzzzzz
+  - zzzzzmccccb.cfgfcaehihfdc.djoolf...ccc.cccc...............aabbba......dtzzzzzzzzz
+  - zzzzxjdeggeb.bca.adhhfca..dhmnjf......................a.befea.......acfozzzzzzzzz
+  - tzzzqgfhjieb.....cfjifca...fikhe....................bcddikliea......dlrtwzzzzzzzz
+  - kqvsmgehjheb....adilkgb....bijeb...............bbbbacefhkmomgb.....alzzzzwzzzzzzw
+  - dkpqmfdegfea.aaabfjkifb...cgjkhda.bcba........beegcbdihiloolga.....cuzzzzvxzzzzzr
+  - fmssngbbccb.adefehhigda...cinokeacfhfc..acdca.cinnjihjjijilhe......dyzzzzxuzzzzuo
+  - ktzxqib.abcaafjkhfeigd....dimmje.djljfb.cehfc.elrsojikkihijfeeee...cwzzzzzzzzzzxr
+  - rzzztjc.deeddgklifdghda...bgkkgcaelmlgcaeijieaflssokgljkjihijmmie..bqzzzzzzzzzzzx
+  - vzzzxmeddiiffegigffijgd...bdeeca.dilieaafjkjfadimojijkikmolljqqmf..akzzzzzzzzzzzz
+  - wzzzztjefiigdcdedefijgd.....bb...begfcaaehhge..dfhfhghjilnllknoke...gwzzzzzzzzzzz
+  - tzzzzzofdggdc.ab.bdfgdb...........aaaa.abddca...bcdcghdgiljhfikhe...dozzzzzzzzzzz
+  - nwzzzzoebccc......bccc..................aaba......ccffffeffcaeec....bizzzzzqwzzzz
+  - hnvzzuld...........................................ccfcdbbbba.......afszzztjnyzzw
+  - cfkookfa............................................ccc..aa..........dnyzyofgnttm
 - texture: dirt_04a
   rows:
   - '.................................................................................'
@@ -1043,7 +1043,265 @@ groundLayers:
   - '.................................................................................'
   - '.................................................................................'
   - '.................................................................................'
+- texture: grass_01
+  rows:
+  - '.................................................................................'
+  - '.................................................................................'
+  - '....................aaaa.........................................................'
+  - '...................aaaaaa........................................................'
+  - '...................ab.baa........................................................'
+  - '...................abab.a........................................................'
+  - '....................aaaa.........................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+- texture: dirt_rocky_big
+  rows:
+  - '.................................................................................'
+  - '.................................................................................'
+  - '..................abcbba.........................................................'
+  - '..................befhfcba.......................................................'
+  - '.................aehkmjgca.......................................................'
+  - '.................aehklkhdb.......................................................'
+  - '.................acfijifca.......................................................'
+  - '..................aceeecba.......................................................'
+  - '....................a.aa.........................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+- texture: mud_01a
+  rows:
+  - '.....................agmmmmmmmmmmmea............................bcccbcbcbb.......'
+  - '......aceec.....acefeehmmmmmmmmmmmd............aabbaa.........achklkljlmmjd......'
+  - '.....dhmmmkd...bgmmmmmmmmmmmmmmmmhb..........abdhkkjfcbaa.....cimmmmmmmmmmjc.....'
+  - '...bfkmmmmmib.bjmmmmmmmmmmmjimmmgb...........adjmmmmmmheba....fmmmmmmmmmmmmd.....'
+  - .adimmmmmmmmcafmmmmmmmmmmmmmjhgeb............bfmmmmmmmmjeba..agmmmmmmmmmmmmd.....
+  - aemmmmmmmmmmedjmmmmmmmmmmmmmmmifca...........bfmmmmmmmmmkgdb.agmmmmmmmmmmmja.....
+  - ckmmmmmmmmmkdgkmmmmmmmmmmmmmmmjfca...........adimmmmmmmmmmkgbbhmmmmmmmmmmkd......
+  - dmmmmmmmmmmecehmmmmmmmmmmmmmmmiecaaaacefdba.aabcgkmmmmmmmmmmkjmmmmmmmmmmkheca....
+  - dkmmmmmmkhebbbdfhgfcccehmmmmliedcbbcejmmmgcaaaaaabeglmmmmmmmmmmmmmmmmmmmmmmkgca..
+  - bgmmmkgecbbaa.abaa......beghfcabcccdimmmmlebaaa...abdhjmmmmmmmmmmmmmmmmmmmmmmmgb.
+  - adfhec...................bbbaaaabccejmmmmmeaaa.....aabdimmmmmmmmmljlmmmmmmmmmmmfb
+  - bdeeca.........................aabbchmmmmjda...........djmmmmmmmkfehkmmmmmmmmmmhb
+  - cfggeb...........................aa.cgjkhda............adkmmmmmjdaadfghmmmmmmmmgb
+  - cgiifbaaaaa..........................abba...............aceffedb...aabcgmmmmmmjca
+  - cgiigdccdddba.............................................aaaa........achmmmmhca.
+  - cfiihggikljgca.........................................................bgmmmgb...
+  - behiijlmmmmmfa.........................................................cjmmmib...
+  - begiikmmmmmmib.........................................................dlmmmmd...
+  - beghijmmmmmmib.........................................................ckmmmmda..
+  - behhhgjmmmmmga.........................................................agmmmic...
+  - cfhhgefjmmmjda..........................................................bfhgdb...
+  - beghfdcegigda............................................................abba....
+  - bdfgfdcbbcba.....................................................................
+  - acfggfdbaa.......................................................................
+  - .cfhiigdba.......................................................................
+  - .cfjmmjgda.......................................................................
+  - .cglmmmhdb.......................................................................
+  - .bglmmmhda.......................................................................
+  - .bfjmmjfba.......................................................................
+  - .adghhfca........................................................................
+  - ..acdcb..........................................................................
+  - '...aaa...........................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
+  - '.................................................................................'
 prefabs:
+- id: 0f292f02ab5eaf847aad47955938b4a9
+  name: Dwarven Runestone 02
+  kind: prop
+  x: 0
+  y: 0
+  cells:
+  - xx
+  heights:
+  - 2.28 2.28
 - id: 11a4424fd764aa546a7384b8ce0b12d0
   name: Cage Metal 01
   kind: prop
@@ -1057,6 +1315,19 @@ prefabs:
   - 3.05 3.05 3.05
   - 3.05 3.05 3.05
   - 3.05 3.05 3.05
+- id: 16c81fa24e6fa9447b9adbe912fc7a03
+  name: Heather Bush 02
+  kind: prop
+  x: -1
+  y: -1
+  cells:
+  - xxxx
+  - xxxx
+  - xxx.
+  heights:
+  - 0.57 0.57 0.57 0.57
+  - 0.57 0.57 0.57 0.57
+  - 0.57 0.57 0.57 0
 - id: 1758072614e22434d835fa1d636d1097
   name: Frost Keep Ladder Default
   kind: ladder
@@ -1131,6 +1402,15 @@ prefabs:
   - x
   heights:
   - 10
+- id: 26f1afca608fd944fb9d5248e969bc93
+  name: Wood Beam Lantern 01
+  kind: prop
+  x: 0
+  y: 0
+  cells:
+  - x
+  heights:
+  - 2.5
 - id: 286e0a385e8812846b32d5c813f573d4
   name: Dungeon Mossy Doorway1U 01
   kind: door
@@ -1235,6 +1515,17 @@ prefabs:
   - x
   heights:
   - 1
+- id: 52e62ffbd4e7d0947a8218063f059749
+  name: Heather Bush 03
+  kind: prop
+  x: -1
+  y: 0
+  cells:
+  - xxx
+  - xx.
+  heights:
+  - 0.44 0.44 0.44
+  - 0.44 0.44 0
 - id: 550810392558c204780530760b950631
   name: FOGS Pillar 01a
   kind: prop
@@ -1277,6 +1568,15 @@ prefabs:
   - x
   heights:
   - 0.52
+- id: 65f79652747e1d743a363e74b7dd7823
+  name: Cave Mushroom 04a
+  kind: prop
+  x: 0
+  y: 0
+  cells:
+  - x
+  heights:
+  - 0.66
 - id: 671a0a6aa59834146ba6940323e3a868
   name: Tall Pine 03
   kind: prop
@@ -1308,6 +1608,15 @@ prefabs:
   - 4.3 4.3
   - 4.3 4.3
   - 0.13 0.13
+- id: 74b51ff1d0604b743ab7cfd6ab58ca97
+  name: Flower 01
+  kind: prop
+  x: 0
+  y: 0
+  cells:
+  - x
+  heights:
+  - 0.47
 - id: 7796dc7f41b3ca54b9708a99312858e8
   name: Dungeon Wall 5URuined 01
   kind: prop
@@ -1355,6 +1664,17 @@ prefabs:
   heights:
   - 1 1
   - 0 1
+- id: 873d9d3f356950849929600442995fac
+  name: Heather Shrub 01
+  kind: prop
+  x: 0
+  y: 0
+  cells:
+  - xx
+  - xx
+  heights:
+  - 0.32 0.32
+  - 0.32 0.32
 - id: 882b6f5820c52394e92ee0d19dbc36bb
   name: Goblin Brazier 01
   kind: prop
@@ -1429,6 +1749,24 @@ prefabs:
   - x
   heights:
   - 3
+- id: 99c702d1198684643a9e163e96133bcb
+  name: Grass Tuft Basket 01
+  kind: prop
+  x: 0
+  y: 0
+  cells:
+  - x
+  heights:
+  - 0.07
+- id: 9a0b9f0c6d2239b479c89d39a85d6cfa
+  name: Flower 01a
+  kind: prop
+  x: 0
+  y: 0
+  cells:
+  - x
+  heights:
+  - 0.47
 - id: a23178f7ed729874abf9af6e46a884b7
   name: Meat Rack 01
   kind: prop
@@ -1507,6 +1845,17 @@ prefabs:
   - xxx
   heights:
   - 1.04 1.04 1.04
+- id: c22b6eb0f04fd8c4fbcfecf68c232afe
+  name: Mushroom Big 01
+  kind: prop
+  x: 0
+  y: 0
+  cells:
+  - xx
+  - xx
+  heights:
+  - 1.2 1.2
+  - 1.2 1.2
 - id: c36c89b89cc08a744b79096e6035155f
   name: Stack Of Sacks 01
   kind: prop
@@ -1516,6 +1865,21 @@ prefabs:
   - x
   heights:
   - 0.86
+- id: c6a5de14dce314b44b74956313947daf
+  name: Heather Bush 01
+  kind: prop
+  x: -3
+  y: -2
+  cells:
+  - xxxxxxx
+  - xxxxxxx
+  - xxxxxxx
+  - '...xx..'
+  heights:
+  - 0.57 0.57 0.57 0.57 0.57 0.57 0.57
+  - 0.57 0.57 0.57 0.57 0.57 0.57 0.57
+  - 0.57 0.57 0.57 0.57 0.57 0.57 0.57
+  - 0 0 0 0.57 0.57 0 0
 - id: c7573f05979584f4bb87d354c332b9c1
   name: Bunk Bed 01a
   kind: prop
@@ -1527,6 +1891,15 @@ prefabs:
   heights:
   - 2.02
   - 2.02
+- id: c76f008be5fbcb743b90158418ee8941
+  name: Cave Mushroom 01b
+  kind: prop
+  x: 0
+  y: 0
+  cells:
+  - x
+  heights:
+  - 1.16
 - id: cecc6e6e28568b54aa7ead7c24cf4454
   name: Nimergan 01a
   kind: prop
@@ -1565,6 +1938,17 @@ prefabs:
   - xxx
   heights:
   - 1.04 1.04 1.04
+- id: dc52b56e58eb8d34fa570194833a5229
+  name: Highland Bush 03
+  kind: prop
+  x: 0
+  y: 0
+  cells:
+  - xx
+  - xx
+  heights:
+  - 0.43 0.43
+  - 0.43 0.43
 - id: dded7024a2308e54f90c779fb160711b
   name: Goblin Tent 3x3 01
   kind: prop
@@ -1605,6 +1989,28 @@ prefabs:
   - x
   heights:
   - 0.36
+- id: ec2f7a14938850a40862ee611193abed
+  name: Highland Bush 02
+  kind: prop
+  x: -1
+  y: -1
+  cells:
+  - xxx
+  - xxx
+  - xxx
+  heights:
+  - 0.47 0.47 0.47
+  - 0.47 0.47 0.47
+  - 0.47 0.47 0.47
+- id: edf7464b805ee9d479affa00c7edf0e6
+  name: Dwarven Runestone 01
+  kind: prop
+  x: 0
+  y: 0
+  cells:
+  - xx
+  heights:
+  - 2.87 2.87
 - id: f028e980d11439b48b42d5796bb9cd56
   name: Fallen Pine Tree 01
   kind: prop
@@ -1700,6 +2106,15 @@ prefabs:
   - w
   heights:
   - 1.07
+- id: fbb4f57b2f50c7d4b8ff2ed8900ca531
+  name: Tanned Hide Rack 1x1
+  kind: prop
+  x: 0
+  y: 0
+  cells:
+  - x
+  heights:
+  - 1.9
 - id: fd9d4192940c63f42ad897ea6124f30a
   name: Wooden Bridge Head 01
   kind: prop
@@ -2486,8 +2901,8 @@ placements:
   level: 0
   turns: 1
 - prefab: f028e980d11439b48b42d5796bb9cd56
-  x: 39
-  y: 23
+  x: 38
+  y: 22
   level: 0
   turns: 1
 - prefab: a84e1a6ed215b914ab9a850f6a9823a5
@@ -2720,11 +3135,831 @@ placements:
   y: 14
   level: 0
   turns: 2
+- prefab: 1b70db0a05212c94e9c126e7b84df0a5
+  x: 12
+  y: 37
+  level: 0
+  turns: 0
+- prefab: 1b70db0a05212c94e9c126e7b84df0a5
+  x: 9
+  y: 36
+  level: 0
+  turns: 1
+- prefab: 5f45ef730b940404281026a88046891c
+  x: 2
+  y: 36
+  level: 0
+  turns: 1
+- prefab: 1b70db0a05212c94e9c126e7b84df0a5
+  x: 1
+  y: 25
+  level: 0
+  turns: 2
+- prefab: 1b70db0a05212c94e9c126e7b84df0a5
+  x: 29
+  y: 38
+  level: 0
+  turns: 2
+- prefab: 5f45ef730b940404281026a88046891c
+  x: 20
+  y: 39
+  level: 0
+  turns: 2
+- prefab: 5f45ef730b940404281026a88046891c
+  x: 39
+  y: 26
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 13
+  y: 37
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 12
+  y: 36
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 13
+  y: 36
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 11
+  y: 36
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 11
+  y: 37
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 14
+  y: 37
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 8
+  y: 37
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 6
+  y: 36
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 6
+  y: 37
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 7
+  y: 34
+  level: 2
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 3
+  y: 30
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 2
+  y: 29
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 2
+  y: 32
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 15
+  y: 36
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 16
+  y: 36
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 17
+  y: 35
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 26
+  y: 34
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 27
+  y: 34
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 27
+  y: 35
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 27
+  y: 36
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 27
+  y: 37
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 28
+  y: 38
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 28
+  y: 35
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 26
+  y: 35
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 25
+  y: 35
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 23
+  y: 35
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 24
+  y: 35
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 25
+  y: 36
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 33
+  y: 36
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 32
+  y: 37
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 34
+  y: 38
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 34
+  y: 37
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 23
+  y: 36
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 22
+  y: 36
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 38
+  y: 29
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 38
+  y: 24
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 37
+  y: 23
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 38
+  y: 21
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 38
+  y: 25
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 39
+  y: 26
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 39
+  y: 19
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 39
+  y: 17
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 38
+  y: 20
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 1
+  y: 1
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 1
+  y: 2
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 1
+  y: 3
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 2
+  y: 4
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 2
+  y: 5
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 2
+  y: 7
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 1
+  y: 7
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 1
+  y: 5
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 2
+  y: 20
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 2
+  y: 22
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 2
+  y: 23
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 2
+  y: 24
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 1
+  y: 23
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 1
+  y: 22
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 1
+  y: 31
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 1
+  y: 32
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 2
+  y: 36
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 38
+  y: 27
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 35
+  y: 1
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 36
+  y: 1
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 39
+  y: 1
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 39
+  y: 2
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 37
+  y: 2
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 39
+  y: 3
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 39
+  y: 7
+  level: 0
+  turns: 3
+- prefab: aaaa17fd4b6f4ca4eb758693a741f391
+  x: 39
+  y: 5
+  level: 0
+  turns: 3
+- prefab: 99c702d1198684643a9e163e96133bcb
+  x: 5
+  y: 30
+  level: 0
+  turns: 3
+- prefab: 99c702d1198684643a9e163e96133bcb
+  x: 12
+  y: 37
+  level: 0
+  turns: 3
+- prefab: 99c702d1198684643a9e163e96133bcb
+  x: 15
+  y: 37
+  level: 0
+  turns: 3
+- prefab: 99c702d1198684643a9e163e96133bcb
+  x: 14
+  y: 37
+  level: 0
+  turns: 3
+- prefab: 99c702d1198684643a9e163e96133bcb
+  x: 12
+  y: 36
+  level: 0
+  turns: 3
+- prefab: 99c702d1198684643a9e163e96133bcb
+  x: 14
+  y: 36
+  level: 0
+  turns: 3
+- prefab: 99c702d1198684643a9e163e96133bcb
+  x: 12
+  y: 36
+  level: 0
+  turns: 3
+- prefab: 99c702d1198684643a9e163e96133bcb
+  x: 19
+  y: 36
+  level: 0
+  turns: 3
+- prefab: 99c702d1198684643a9e163e96133bcb
+  x: 25
+  y: 37
+  level: 0
+  turns: 3
+- prefab: 99c702d1198684643a9e163e96133bcb
+  x: 21
+  y: 35
+  level: 0
+  turns: 3
+- prefab: 99c702d1198684643a9e163e96133bcb
+  x: 35
+  y: 37
+  level: 0
+  turns: 3
+- prefab: 99c702d1198684643a9e163e96133bcb
+  x: 33
+  y: 37
+  level: 0
+  turns: 3
+- prefab: 99c702d1198684643a9e163e96133bcb
+  x: 38
+  y: 33
+  level: 0
+  turns: 3
+- prefab: 99c702d1198684643a9e163e96133bcb
+  x: 37
+  y: 34
+  level: 0
+  turns: 3
+- prefab: 9a0b9f0c6d2239b479c89d39a85d6cfa
+  x: 13
+  y: 36
+  level: 0
+  turns: 3
+- prefab: 9a0b9f0c6d2239b479c89d39a85d6cfa
+  x: 4
+  y: 36
+  level: 0
+  turns: 3
+- prefab: 9a0b9f0c6d2239b479c89d39a85d6cfa
+  x: 7
+  y: 36
+  level: 0
+  turns: 3
+- prefab: 9a0b9f0c6d2239b479c89d39a85d6cfa
+  x: 1
+  y: 29
+  level: 0
+  turns: 3
+- prefab: 9a0b9f0c6d2239b479c89d39a85d6cfa
+  x: 1
+  y: 33
+  level: 0
+  turns: 3
+- prefab: 9a0b9f0c6d2239b479c89d39a85d6cfa
+  x: 3
+  y: 26
+  level: 0
+  turns: 3
+- prefab: 9a0b9f0c6d2239b479c89d39a85d6cfa
+  x: 2
+  y: 20
+  level: 0
+  turns: 3
+- prefab: 9a0b9f0c6d2239b479c89d39a85d6cfa
+  x: 3
+  y: 17
+  level: 0
+  turns: 3
+- prefab: 9a0b9f0c6d2239b479c89d39a85d6cfa
+  x: 2
+  y: 12
+  level: 0
+  turns: 3
+- prefab: 9a0b9f0c6d2239b479c89d39a85d6cfa
+  x: 0
+  y: 12
+  level: 0
+  turns: 3
+- prefab: 9a0b9f0c6d2239b479c89d39a85d6cfa
+  x: 0
+  y: 16
+  level: 0
+  turns: 3
+- prefab: 9a0b9f0c6d2239b479c89d39a85d6cfa
+  x: 0
+  y: 3
+  level: 0
+  turns: 3
+- prefab: 9a0b9f0c6d2239b479c89d39a85d6cfa
+  x: 2
+  y: 1
+  level: 0
+  turns: 3
+- prefab: 74b51ff1d0604b743ab7cfd6ab58ca97
+  x: 0
+  y: 5
+  level: 0
+  turns: 3
+- prefab: 74b51ff1d0604b743ab7cfd6ab58ca97
+  x: 0
+  y: 1
+  level: 0
+  turns: 3
+- prefab: 74b51ff1d0604b743ab7cfd6ab58ca97
+  x: 0
+  y: 7
+  level: 0
+  turns: 3
+- prefab: 74b51ff1d0604b743ab7cfd6ab58ca97
+  x: 1
+  y: 14
+  level: 0
+  turns: 3
+- prefab: 74b51ff1d0604b743ab7cfd6ab58ca97
+  x: 0
+  y: 18
+  level: 0
+  turns: 3
+- prefab: 74b51ff1d0604b743ab7cfd6ab58ca97
+  x: 0
+  y: 24
+  level: 0
+  turns: 3
+- prefab: 74b51ff1d0604b743ab7cfd6ab58ca97
+  x: 3
+  y: 27
+  level: 0
+  turns: 3
+- prefab: 74b51ff1d0604b743ab7cfd6ab58ca97
+  x: 11
+  y: 35
+  level: 0
+  turns: 3
+- prefab: 74b51ff1d0604b743ab7cfd6ab58ca97
+  x: 14
+  y: 37
+  level: 0
+  turns: 3
+- prefab: edf7464b805ee9d479affa00c7edf0e6
+  x: 1
+  y: 22
+  level: 0
+  turns: 1
+- prefab: 0f292f02ab5eaf847aad47955938b4a9
+  x: 27
+  y: 35
+  level: 0
+  turns: 2
+- prefab: f2030021c1c4b5746a3fc8cc4299c548
+  x: 15
+  y: 38
+  level: 0
+  turns: 2
+- prefab: f032589ddd4789c4eb2e4cfd4c5d734d
+  x: 15
+  y: 38
+  level: 0
+  turns: 2
+- prefab: f032589ddd4789c4eb2e4cfd4c5d734d
+  x: 33
+  y: 37
+  level: 0
+  turns: 0
+- prefab: f032589ddd4789c4eb2e4cfd4c5d734d
+  x: 1
+  y: 32
+  level: 0
+  turns: 0
+- prefab: ec2f7a14938850a40862ee611193abed
+  x: 1
+  y: 27
+  level: 0
+  turns: 0
+- prefab: ec2f7a14938850a40862ee611193abed
+  x: 1
+  y: 22
+  level: 0
+  turns: 0
+- prefab: ec2f7a14938850a40862ee611193abed
+  x: 16
+  y: 37
+  level: 0
+  turns: 0
+- prefab: ec2f7a14938850a40862ee611193abed
+  x: 1
+  y: 20
+  level: 0
+  turns: 0
+- prefab: ec2f7a14938850a40862ee611193abed
+  x: 2
+  y: 17
+  level: 0
+  turns: 0
+- prefab: ec2f7a14938850a40862ee611193abed
+  x: 0
+  y: 14
+  level: 0
+  turns: 0
+- prefab: ec2f7a14938850a40862ee611193abed
+  x: 1
+  y: 12
+  level: 0
+  turns: 1
+- prefab: 873d9d3f356950849929600442995fac
+  x: 1
+  y: 24
+  level: 0
+  turns: 1
+- prefab: 873d9d3f356950849929600442995fac
+  x: 0
+  y: 31
+  level: 0
+  turns: 1
+- prefab: c6a5de14dce314b44b74956313947daf
+  x: 2
+  y: 30
+  level: 0
+  turns: 1
+- prefab: c6a5de14dce314b44b74956313947daf
+  x: 2
+  y: 34
+  level: 0
+  turns: 1
+- prefab: c6a5de14dce314b44b74956313947daf
+  x: 6
+  y: 38
+  level: 0
+  turns: 1
+- prefab: c6a5de14dce314b44b74956313947daf
+  x: 29
+  y: 37
+  level: 0
+  turns: 2
+- prefab: ec2f7a14938850a40862ee611193abed
+  x: 25
+  y: 36
+  level: 0
+  turns: 2
+- prefab: dc52b56e58eb8d34fa570194833a5229
+  x: 23
+  y: 37
+  level: 0
+  turns: 2
+- prefab: 52e62ffbd4e7d0947a8218063f059749
+  x: 1
+  y: 6
+  level: 0
+  turns: 2
+- prefab: 52e62ffbd4e7d0947a8218063f059749
+  x: 1
+  y: 2
+  level: 0
+  turns: 1
+- prefab: 52e62ffbd4e7d0947a8218063f059749
+  x: 31
+  y: 2
+  level: 0
+  turns: 1
+- prefab: 52e62ffbd4e7d0947a8218063f059749
+  x: 34
+  y: 1
+  level: 2
+  turns: 0
+- prefab: 52e62ffbd4e7d0947a8218063f059749
+  x: 30
+  y: 5
+  level: 0
+  turns: 0
+- prefab: f2030021c1c4b5746a3fc8cc4299c548
+  x: 34
+  y: 4
+  level: 2
+  turns: 0
+- prefab: 52e62ffbd4e7d0947a8218063f059749
+  x: 34
+  y: 3
+  level: 2
+  turns: 0
+- prefab: 52e62ffbd4e7d0947a8218063f059749
+  x: 34
+  y: 5
+  level: 2
+  turns: 0
+- prefab: 16c81fa24e6fa9447b9adbe912fc7a03
+  x: 34
+  y: 4
+  level: 4
+  turns: 0
+- prefab: dc52b56e58eb8d34fa570194833a5229
+  x: 34
+  y: 2
+  level: 4
+  turns: 0
+- prefab: dc52b56e58eb8d34fa570194833a5229
+  x: 35
+  y: 0
+  level: 0
+  turns: 0
 - prefab: 4b85063eb55e2f245bfc494227f53a41
-  id: 6abab31f-14a9-4c9f-91ba-7bc22829d928
+  id: d366415a-6d04-4bb7-a762-7b0f08e560ca
   x: 10
   y: 33
   level: 0
+  turns: 0
+- prefab: d13b018697c887d4699c713ab8f2c25a
+  x: 4
+  y: 29
+  level: 0
+  turns: 0
+- prefab: d13b018697c887d4699c713ab8f2c25a
+  x: 12
+  y: 37
+  level: 0
+  turns: 0
+- prefab: c76f008be5fbcb743b90158418ee8941
+  x: 15
+  y: 36
+  level: 0
+  turns: 0
+- prefab: 65f79652747e1d743a363e74b7dd7823
+  x: 4
+  y: 24
+  level: 0
+  turns: 0
+- prefab: c6a5de14dce314b44b74956313947daf
+  x: 31
+  y: 34
+  level: 0
+  turns: 0
+- prefab: cecc6e6e28568b54aa7ead7c24cf4454
+  x: 39
+  y: 13
+  level: 0
+  turns: 0
+- prefab: cecc6e6e28568b54aa7ead7c24cf4454
+  x: 39
+  y: 16
+  level: 0
+  turns: 0
+- prefab: c22b6eb0f04fd8c4fbcfecf68c232afe
+  x: 35
+  y: 7
+  level: 0
+  turns: 0
+- prefab: fbb4f57b2f50c7d4b8ff2ed8900ca531
+  x: 37
+  y: 24
+  level: 0
+  turns: 3
+- prefab: 26f1afca608fd944fb9d5248e969bc93
+  x: 36
+  y: 23
+  level: 0
+  turns: 3
+- prefab: 52e62ffbd4e7d0947a8218063f059749
+  x: 38
+  y: 33
+  level: 0
+  turns: 3
+- prefab: 52e62ffbd4e7d0947a8218063f059749
+  x: 34
+  y: 35
+  level: 0
+  turns: 3
+- prefab: ec2f7a14938850a40862ee611193abed
+  x: 38
+  y: 39
+  level: 0
+  turns: 3
+- prefab: ec2f7a14938850a40862ee611193abed
+  x: 35
+  y: 37
+  level: 0
+  turns: 3
+- prefab: ec2f7a14938850a40862ee611193abed
+  x: 37
+  y: 38
+  level: 0
+  turns: 3
+- prefab: ec2f7a14938850a40862ee611193abed
+  x: 39
+  y: 29
+  level: 0
+  turns: 3
+- prefab: ec2f7a14938850a40862ee611193abed
+  x: 39
+  y: 27
+  level: 0
+  turns: 3
+- prefab: ec2f7a14938850a40862ee611193abed
+  x: 39
+  y: 11
+  level: 0
+  turns: 3
+- prefab: ec2f7a14938850a40862ee611193abed
+  x: 38
+  y: 8
+  level: 0
+  turns: 3
+- prefab: ac0861bcbf947964dba16d0f243a7309
+  x: 17
+  y: 27
+  level: 4
   turns: 0
 decorations:
 - prefab: 95da3df9e150dc741bb01dfcda9f3d32
@@ -2742,7 +3977,7 @@ decorations:
   rx: 0
   ry: 180
   rz: 0
-  scale: 1
+  scale: 2.065
 - prefab: 82ce92c4ad627b34b857ea60a10f4def
   x: -0.655
   y: 0.005
@@ -3328,7 +4563,7 @@ decorations:
   rz: 90
   scale: 1
 - prefab: dc5b12dcafaa6574ba9210d735a6163e
-  x: 6.214
+  x: 5.817
   y: 1.335
   z: 12.308
   rx: 0
@@ -3365,6 +4600,134 @@ decorations:
   z: -13.75
   rx: 0
   ry: 180
+  rz: 0
+  scale: 1
+- prefab: 714afa14da2e5c5468b6b5965fe5a395
+  x: 3.615
+  y: 4.993
+  z: 7.25
+  rx: 0
+  ry: 180
+  rz: 0
+  scale: 1
+- prefab: 1adb4bb3540ae134c9af0e54bce9b5d1
+  x: 11.107
+  y: 2.815
+  z: 14.088
+  rx: 0
+  ry: 180
+  rz: 0
+  scale: 1
+- prefab: d483fc43943b8f7469e55566c8dfc1be
+  x: 11.812
+  y: 2.661
+  z: 16.573
+  rx: 330.523
+  ry: 47.291
+  rz: 0
+  scale: 1
+- prefab: 01d853f30d5a34247ae1759f6df057d3
+  x: 8.578
+  y: 0.005
+  z: 10.621
+  rx: 0
+  ry: 0
+  rz: 0
+  scale: 1
+- prefab: 9cdfff33e56d3e54091480178298917e
+  x: 14.197
+  y: 0.005
+  z: 8.897
+  rx: 0
+  ry: 0
+  rz: 0
+  scale: 1
+- prefab: 95da3df9e150dc741bb01dfcda9f3d32
+  x: -1.702
+  y: 0.457
+  z: -19.61
+  rx: 0
+  ry: 180
+  rz: 0
+  scale: 1
+- prefab: ff6e0de837f35c744bda8dc8b43f6540
+  x: -0.441
+  y: 0.232
+  z: -19.617
+  rx: 0
+  ry: 180
+  rz: 0
+  scale: 1
+- prefab: 95da3df9e150dc741bb01dfcda9f3d32
+  x: -4.403
+  y: 0.589
+  z: -19.75
+  rx: 0
+  ry: 180
+  rz: 0
+  scale: 1
+- prefab: dc5b12dcafaa6574ba9210d735a6163e
+  x: 10.65
+  y: 0.282
+  z: -19.9
+  rx: 0
+  ry: 180
+  rz: 0
+  scale: 1
+- prefab: ff6e0de837f35c744bda8dc8b43f6540
+  x: 3.172
+  y: 0.035
+  z: -19.821
+  rx: 0
+  ry: 180
+  rz: 0
+  scale: 1
+- prefab: ff6e0de837f35c744bda8dc8b43f6540
+  x: -10.94
+  y: -0.088
+  z: -19.773
+  rx: 0
+  ry: 180
+  rz: 0
+  scale: 1
+- prefab: 95da3df9e150dc741bb01dfcda9f3d32
+  x: 5.38
+  y: 0.727
+  z: -19.784
+  rx: 0
+  ry: 180
+  rz: 0
+  scale: 0.781
+- prefab: ff6e0de837f35c744bda8dc8b43f6540
+  x: 10.355
+  y: 1.087
+  z: -15.361
+  rx: 0
+  ry: 270
+  rz: 0
+  scale: 1
+- prefab: 95da3df9e150dc741bb01dfcda9f3d32
+  x: 11.113
+  y: 1.193
+  z: -16.574
+  rx: 0
+  ry: 180
+  rz: 0
+  scale: 1
+- prefab: dc150cd2d78f35548bcf8833d679d8fe
+  x: 1.419
+  y: 3.851
+  z: 7.272
+  rx: 0
+  ry: 180
+  rz: 0
+  scale: 2.22
+- prefab: 1e1874f1a1a0e5745896531f1afb1635
+  x: -2.75
+  y: 3.883
+  z: 10.003
+  rx: 0
+  ry: 270
   rz: 0
   scale: 1
 spawnZones:

@@ -44,7 +44,20 @@ encounter interaction1 on interact() {                      // @44,46
     cutsceneDialogue {                                      // @289.326538,269.554443
         page(text: "Ihr sucht DRAGONIS? Dann seit ihr auf dem Richtigen Weg. \nIch habe ihn weiter vorne in der Ruine gesehen. \nFolgt mir, ich zeige euch, wo er haust.\nAber bleibt dicht hinter mir - hier wimmelt es nur so von Gefahren", speaker: InteractedPiece, seconds: 7);
     }
-    giveCard(cards: [PotionOfFireImmunity], target: AllHeroes); // @965.847656,314.577148
+    parallel {                                              // @618.7657,142.665039
+        lane {
+            applyStatusEffects(effects: [FireImmunity], actors: [HeroMain], duration: rounds, rounds: 4); // @810.3042,-31.588974
+        }
+        lane {
+            applyStatusEffects(effects: [FireImmunity], actors: [HeroSubA], duration: rounds, rounds: 4); // @830.7492,110.741913
+        }
+        lane {
+            applyStatusEffects(effects: [FireImmunity], actors: [HeroSubB], duration: rounds, rounds: 4); // @829.6843,261.5757
+        }
+        lane {
+            applyStatusEffects(effects: [FireImmunity], actors: [HeroSubC], duration: rounds, rounds: 4); // @849.5331,418.725037
+        }
+    }
     movePieces {                                            // @1208.41748,344.227783
         move(actorId: InteractedPiece, at: [[23, 26], [20, 26], [18, 25], [15, 25]]);
     }
@@ -130,11 +143,11 @@ encounter interaction3 on interact() {                      // @44,46
     end;
 }
 
-encounter event_6 "skill check feuerresistenz" on tileEntered(round: 1, tiles: [[30, 19], [10, 20], [15, 22]]) { // @44,46
+encounter event_6 "skill check feuerresistenz" on tileEntered(round: 1, tiles: [[30, 19], [10, 20], [15, 22], [10, 21], [12, 17], [29, 5], [33, 25]]) { // @44,46
 
     popup {                                                 // @231,41
         page(text: "In der Wand sind verblasste Runen gemeißelt. Ein Teil ist noch lesbar, der Rest vom Zahn der Zeit zerfressen");
-        option(check: ability, ability: Wisdom, dc: 13) {
+        option(text: "Versuche die Runen zu entziffern", check: ability, ability: Wisdom, dc: 13) {
             popup {                                         // @41,230
                 page(text: "Du enzifferst die Warnung der alten Erbauer:\n\nWer den Drachen weckt, soll nicht mit leeren Händen  kommen.");
             }
@@ -150,11 +163,11 @@ encounter event_6 "skill check feuerresistenz" on tileEntered(round: 1, tiles: [
     }
 }
 
-encounter event_7 "skill brunnen" on tileEntered(round: 1, tiles: [[34, 12], [35, 12], [35, 13], [34, 13], [36, 12]]) { // @44,46
+encounter event_7 "skill brunnen" on tileEntered(round: 1, tiles: [[34, 12], [35, 12], [36, 12]]) { // @44,46
 
     popup {                                                 // @46,144
         page(text: "„Ein alter Brunnen, halb eingestürzt. Unten glitzert Wasser – und vielleicht mehr als das.“");
-        option(check: ability, ability: Dexterity, dc: 12) {
+        option(text: "Untersuche den Brunnen", check: ability, ability: Dexterity, dc: 12) {
             popup {                                         // @313,105
                 page(text: "„Du lässt dich an der Kette hinab und findest am Rand einen alten Beutel.“");
             }
@@ -168,4 +181,15 @@ encounter event_7 "skill brunnen" on tileEntered(round: 1, tiles: [[34, 12], [35
             end;
         }
     }
+}
+
+encounter event_8 "regen" on startRound(round: 1) {         // @44,46
+
+    parallel {                                              // @-164.767517,256.148315
+        lane {
+            playVfx(vfx: VFXD_Status_Cold, at: tile, tile: [12, 33]); // @49.3181763,509.540771
+        }
+    }
+    playVfx(vfx: VFXD_Status_Cold, at: tile, tile: [11, 33]); // @-36.5665741,628.0703
+    end;
 }

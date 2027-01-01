@@ -22,7 +22,9 @@ encounter event_4 "boss" on tileEntered(round: 1, tiles: [[15, 7], [14, 8], [14,
     }
     facePieces(actors: [Toter_Rieße], targetActor: Necrogeist); // @-2055.36938,-1952.57593
     wait();                                                 // @-1805.73438,-1939.97913
-    facePieces(actors: [Toter_Rieße], towards: tile, at: [17, 7]); // @-3489.45776,-756.73584
+    facePieces(actors: [Toter_Rieße], towards: tile, at: [17, 7]); // @-3426.95776,-1769.23584
+    wait();                                                 // @-3161.47632,-1602.35791
+    triggerEncounter(target: event_6);                      // @-2960.665,-1667.41431
     end;
 }
 
@@ -143,37 +145,37 @@ encounter event_8 "Teleport marker" on startRound(round: 1) { // @44,46
     end;
 }
 
-encounter event_6 "boss tot check" on tileEntered(round: 1, tiles: [[22, 9], [21, 9], [20, 8], [19, 8], [18, 8], [18, 7], [17, 7], [17, 6], [18, 9], [19, 9], [20, 9], [21, 8], [22, 8], [22, 7], [21, 5], [21, 4], [22, 5], [22, 6], [20, 4], [19, 4], [19, 5], [18, 5], [18, 6], [19, 6], [19, 7], [20, 5], [20, 6], [20, 7], [21, 7], [21, 6]]) { // @44,46
+encounter event_9 "boss tot" on repeatingRound(round: 1, every: 1, letterbox: false) { // @-114.481155,18.03252
 
-    triggerEncounter(target: event_9);                      // @312,76
-    end;
-}
-
-encounter event_9 "boss tot" on repeatingRound(round: 4, every: 1, letterbox: false) { // @19,46
-
-    if piecesOnBoard(piece: piece_8, comparison: FewerThan) { // @257,53
-        despawnEnemies();                                   // @560,43
-        playVfx(vfx: VFXD_Forstmourn_Wind, at: tile, tile: [26, 7]); // @99,270
-        playVfx(vfx: VFXD_Forstmourn_Wind, at: tile, tile: [19, 4], waitForFinish: true); // @367,387
+    if flags(flags: [flag_4]) {                             // @95.51886,-56.9674835
+        if piecesOnBoard(piece: piece_8, comparison: FewerThan) { // @328,0
+            despawnEnemies();                               // @560,43
+            playVfx(vfx: VFXD_Forstmourn_Wind, at: tile, tile: [26, 7]); // @99,270
+            playVfx(vfx: VFXD_Forstmourn_Wind, at: tile, tile: [19, 4], waitForFinish: true); // @367,387
+            end;
+        }
         end;
     }
     end;
 }
 
-encounter event_10 "skill loot" on tileEntered(round: 1, tiles: [[10, 4], [11, 4], [11, 5], [10, 5]]) { // @44,46
+encounter event_10 "skill loot" on tileEntered(round: 1, tiles: [[10, 4], [11, 4], [11, 5], [10, 5], [18, 16], [14, 13], [5, 28]]) { // @-329.9068,-253.947235
 
-    popup {                                                 // @261,36
+    popup {                                                 // @2.141449,-233.130737
         page(text: "„Schwere Ketten sind in die Wand gemauert. Dahinter klingt die Wand hohl, als wäre ein Hohlraum versteckt.“");
-        option(check: ability, ability: Strength, dc: 12) {
-            popup {                                         // @38,218
+        option(text: "Untersuch die Wand", check: ability, ability: Strength, dc: 12) {
+            popup {                                         // @396.2738,-229.3703
                 page(text: "„Du stemmst dich dagegen und reißt die Ketten samt Mauerwerk heraus. Dahinter liegt ein versteckter Beutel.“");
             }
-            giveCard(cards: [PotionOfHealing]);             // @315,311
+            giveCard(cards: [PotionOfHealing]);             // @636.437134,-186.53363
             end;
         } else {
-            popup {                                         // @526,219
+            popup {                                         // @359.590942,-0.824325562
                 page(text: "„Die Ketten halten. Deine Arme brennen, aber die Wand gibt nicht nach.“");
             }
+            end;
+        }
+        option(text: "Geh weiterr") {
             end;
         }
     }
@@ -183,7 +185,7 @@ encounter event_11 "sklill rutschig" on tileEntered(round: 1, tiles: [[19, 36], 
 
     popup {                                                 // @270,27
         page(text: "„Der Steinboden ist nass und glatt wie Eis. Von der Decke tropft es unaufhörlich.“");
-        option(check: ability, ability: Dexterity, dc: 12) {
+        option(text: "Versuch das Gleichgewicht zu halten", check: ability, ability: Dexterity, dc: 12) {
             popup {                                         // @554,112
                 page(text: "„Mit kleinen, vorsichtigen Schritten balancierst du sicher hinüber.“");
             }
@@ -203,11 +205,11 @@ encounter event_11 "sklill rutschig" on tileEntered(round: 1, tiles: [[19, 36], 
     }
 }
 
-encounter event_12 "skill angst" on tileEntered(round: 1, tiles: [[10, 9], [12, 9], [14, 9], [14, 8], [12, 8], [10, 8], [19, 16]]) { // @44,46
+encounter event_12 "skill angst" on tileEntered(round: 1, tiles: [[10, 9], [12, 9], [14, 9], [14, 8], [12, 8], [10, 8], [19, 16], [11, 8], [13, 8], [15, 4]]) { // @44,46
 
     popup {                                                 // @256,12
         page(text: "„Aus einer der Zellen dringt ein Flüstern. Es ist kaum zu hören – aber es kennt deinen Namen.“");
-        option(check: ability, ability: Wisdom, dc: 14) {
+        option(text: "Hör genau hin", check: ability, ability: Wisdom, dc: 14) {
             popup {                                         // @526,170
                 page(text: "„Du erkennst die Täuschung und bleibst ruhig. Das Flüstern verstummt, als hätte es nie existiert.“");
             }
@@ -222,7 +224,7 @@ encounter event_12 "skill angst" on tileEntered(round: 1, tiles: [[10, 9], [12, 
     }
 }
 
-encounter event_13 "skill pilze" on tileEntered(round: 1, tiles: [[2, 35], [33, 20]]) { // @-291,-299
+encounter event_13 "skill pilze" on tileEntered(round: 1, tiles: [[2, 35], [33, 20], [2, 27], [34, 19]]) { // @-291,-299
 
     popup {                                                 // @-34,-287.5
         page(text: "„An der Wand wachsen Pilze, die schwach leuchten.“");
@@ -243,4 +245,10 @@ encounter event_13 "skill pilze" on tileEntered(round: 1, tiles: [[2, 35], [33, 
             end;
         }
     }
+}
+
+encounter event_6 "tot check" on custom(round: 1) {         // @44,46
+
+    flags(set: [flag_4]);                                   // @333,112
+    end;
 }

@@ -1,10 +1,25 @@
-encounter piece_3 on interact() {                           // @-19,17
+encounter piece_3 on interact() {                           // @-841.5,-418
 
-    faceEachOther();                                        // @195,28
-    popup {                                                 // @412,31
+    faceEachOther();                                        // @-799.684265,-170.884918
+    popup {                                                 // @-582.684265,-167.884918
         page(text: "Ihr wollt in die Ruine Drachenstein? \nViele Abenteurer sind schon vor euch gegangen, doch keiner ist zurückgekehrt.\nIn den alten Hallen haust der Drache DRAGONIS. Er hat die Burg verbrannt und alle getötet, die ihn herausforderten. \nBesiegt ihn, damit dieser Ort endlich wieder Frieden findet.", speaker: InteractedPiece);
     }
-    wait(seconds: 2);                                       // @630,33
-    despawnPiece(actor: InteractedPiece, vfx: VFXD_VortexProp_Blast); // @831,53
+    wait();                                                 // @-559.367,-285.3662
+    parallel {                                              // @-691.7473,17.3200989
+        lane {
+            applyStatusEffects(effects: [BattleCry], actors: [HeroMain]); // @-423.656555,166.714081
+        }
+        lane {
+            applyStatusEffects(effects: [BattleCry], actors: [HeroSubA]); // @-620.791138,251.895737
+        }
+        lane {
+            applyStatusEffects(effects: [BattleCry], actors: [HeroSubB]); // @-97.5326,87.61684
+        }
+        lane {
+            applyStatusEffects(effects: [BattleCry], actors: [HeroSubC]); // @-415.1384,15.8209229
+        }
+    }
+    wait(seconds: 2);                                       // @-317.779938,-146.7403
+    despawnPiece(actor: InteractedPiece, vfx: VFXD_VortexProp_Blast); // @-109.122047,-155.457245
     end;
 }
