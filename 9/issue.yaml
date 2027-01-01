@@ -1,0 +1,9 @@
+title: '[SPEC] Castle reference update — Ruine_Drachenstein_German 2027-01-01 download absorbed (corpus re-sync + redeploy)'
+status: open
+labels:
+- spec
+- approved-for-implementation
+body: 'Implements the standing two-way sync (spec #7 R-3/R-12) for a downloaded reference update: the community author of the byte-fidelity reference book Ruine_Drachenstein_German shipped a revised castle campaign (2027-01-01 zip, revision 21→58). Absorbed wholesale into the committed corpus (no repair, byte-fidelity), re-validated (116 errors / 13 notes, was 121/21), redeployed to the live instance byte-identically, provenance README updated. In-game reload + verify remains the completing condition (R-6). Implementation in PR #12.'
+created_at: '2027-01-01T18:46:02+00:00'
+updated_at: '2027-01-01T18:46:02+00:00'
+remote_url: https://github.com/michael-conrad/demeo-battlemarked-gamebooks/issues/11

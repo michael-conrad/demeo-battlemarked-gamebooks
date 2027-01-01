@@ -1,0 +1,9 @@
+- |
+  Developer directive (2027-01-01, session): "file a spec and PR to capture the
+  updated castle map (use a worktree as needed to leave other pending changes
+  alone)". Work was already landed + verified on the instance session-side
+  before the spec: absorb (byte-fidelity, README excepted), validate 116/13,
+  deploy + diff-verified byte-identical. Branch
+  `feature/10-castle-reference-update` cut from `origin/main` in a worktree and
+  cherry-picked (books absorb + lessons) so the in-flight
+  `feature/9-galath-town-fix-pass` work stays untouched.
